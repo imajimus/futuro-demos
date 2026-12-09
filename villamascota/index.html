@@ -37,6 +37,47 @@
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
+<div id="futuro-portada" role="dialog" aria-label="Muestra privada">
+  <div class="fp-caja">
+    <p class="fp-eyebrow">muestra privada</p>
+    <h1 class="fp-titulo">Esto lo preparamos para<br><strong>Villa Mascota Veterinaria</strong></h1>
+    <p class="fp-texto">Está en línea solo para que usted la vea: no es pública, no aparece en Google y nadie más tiene este enlace.</p>
+    <p class="fp-texto">Si le gusta, la terminamos con sus fotos y sus textos. Si no, la bajamos y listo.</p>
+    <button class="fp-boton" id="fp-entrar">Ver la página</button>
+    <p class="fp-pie">Futuro · páginas web para negocios que ya se ganaron a su gente</p>
+  </div>
+</div>
+<style>
+#futuro-portada{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;
+  background:#0d0f10;padding:24px;animation:fpIn .5s ease both}
+@keyframes fpIn{from{opacity:0}to{opacity:1}}
+#futuro-portada .fp-caja{max-width:30rem;text-align:center;color:#f4f1ec}
+#futuro-portada .fp-eyebrow{margin:0 0 18px;font:600 11px/1 ui-sans-serif,system-ui;
+  letter-spacing:.22em;text-transform:uppercase;color:#8a9199}
+#futuro-portada .fp-titulo{margin:0 0 20px;font:400 clamp(26px,5.2vw,40px)/1.22 Georgia,'Times New Roman',serif}
+#futuro-portada .fp-titulo strong{font-weight:600}
+#futuro-portada .fp-texto{margin:0 0 14px;font:400 15.5px/1.65 ui-sans-serif,system-ui;color:#c3c8cd}
+#futuro-portada .fp-boton{margin-top:22px;padding:15px 38px;border:0;border-radius:999px;
+  background:#f4f1ec;color:#0d0f10;font:600 15px/1 ui-sans-serif,system-ui;cursor:pointer;
+  transition:transform .18s ease,opacity .18s ease}
+#futuro-portada .fp-boton:hover{transform:translateY(-2px)}
+#futuro-portada .fp-pie{margin:30px 0 0;font:400 12.5px/1.5 ui-sans-serif,system-ui;color:#6f767d}
+html.fp-bloqueado{overflow:hidden}
+</style>
+<script>
+(function(){
+  document.documentElement.classList.add('fp-bloqueado');
+  var p=document.getElementById('futuro-portada'),b=document.getElementById('fp-entrar');
+  function entrar(){
+    p.style.transition='opacity .45s ease';p.style.opacity='0';
+    setTimeout(function(){p.remove();document.documentElement.classList.remove('fp-bloqueado');},460);
+  }
+  b.addEventListener('click',entrar);
+  // Si el dueño no toca nada, igual entra solo: la portada informa, no es un peaje.
+  setTimeout(entrar,9000);
+})();
+</script>
+
   <a class="saltar" href="#contenido" data-i18n="a11y.saltar">Saltar al contenido</a>
 
   <!-- Iconos lineales propios (trazo 1.75) -->
