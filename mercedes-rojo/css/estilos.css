@@ -37,6 +37,11 @@
   --fs-titulo: clamp(1.8rem, 1rem + 2.6vw, 3.4rem);
   --fs-lead: clamp(0.95rem, 0.86rem + 0.3vw, 1.12rem);
 
+  /* Un solo valor de aire vertical para TODOS los bloques: arriba y abajo lo
+     mismo. Antes cada sección traía su propio par de números y por eso unos
+     bloques se sentían pegados al piso y otros flotando. */
+  --aire: clamp(3.4rem, 8.5vh, 5.6rem);
+
   --ancho: 1240px;
   --curva: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -106,6 +111,15 @@ h1, h2, h3 {
 }
 .linea.viva::after { transform: scaleX(1); }
 .linea--corta { --linea-alto: 120px; }
+/* La línea de cierre: baja desde el último texto del bloque y entrega al
+   siguiente. Es lo que le faltaba a la cita de Julio para no quedar pegada
+   al piso. */
+.linea--cierre { --linea-alto: 110px; margin-top: clamp(2rem, 5vh, 3.2rem); }
+.firma .linea--cierre { color: var(--crema); }
+.mesa > .envoltura > .linea, .precios > .envoltura > .linea {
+  color: var(--rojo);
+  margin-bottom: clamp(1.8rem, 4.5vh, 2.8rem);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .linea, .linea::after { transition: none; transform: none; }
@@ -128,16 +142,19 @@ h1, h2, h3 {
   justify-content: flex-start;
   padding: 2rem 1.5rem 0;
 }
-/* Los margenes automaticos centran el sello en el espacio libre y dejan la
-   linea pegada al borde inferior: en cuanto termina, empieza el rojo. */
-.sello-circulo { margin: auto 0 clamp(1.2rem, 3.5vh, 2.6rem); }
-.sello .linea { margin-bottom: 0; }
+/* El sello ocupa TODO el espacio que queda por encima de la línea y se centra
+   dentro de él: mismo aire arriba que abajo. Antes iba empujado contra la
+   línea con un margen automático y se leía bajo, nunca centrado. */
 .sello-circulo {
   position: relative;
-  width: clamp(290px, 26vw + 14vh, 520px);
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
   display: grid;
   place-items: center;
 }
+.sello .linea { margin-bottom: 0; }
 .sello-circulo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sello-circulo svg text {
   font-family: var(--texto);
@@ -146,7 +163,7 @@ h1, h2, h3 {
   letter-spacing: 2.1px;
   fill: var(--tinta);
 }
-.sello-marca { width: 100%; }
+.sello-marca { width: clamp(240px, 21vw + 11vh, 420px); }
 
 /* ===========================================================================
    2B · EL SELLO SE ABRE — foto circular que crece a pantalla completa.
@@ -190,7 +207,7 @@ h1, h2, h3 {
   color: var(--crema);
 }
 .manifiesto {
-  padding: clamp(3.5rem, 9vh, 6rem) 0 clamp(4.5rem, 11vh, 7.5rem);
+  padding: var(--aire) 0;
   text-align: center;
 }
 .manifiesto .linea { color: var(--crema); margin-bottom: clamp(3rem, 7vh, 4.8rem); }
@@ -252,7 +269,7 @@ h1, h2, h3 {
 .carta {
   position: relative;
   background: var(--crema);
-  padding: clamp(4rem, 11vh, 7rem) 0 clamp(3.4rem, 9vh, 6rem);
+  padding: var(--aire) 0;
   overflow: hidden;
   text-align: center;
 }
@@ -293,9 +310,11 @@ h1, h2, h3 {
   position: absolute; z-index: 1; pointer-events: none;
   transition: transform 0.1s linear;
 }
-.flota:nth-of-type(1) { left: -3%;  top: 4%;   width: min(27vw, 330px); }
-.flota:nth-of-type(2) { right: -4%; top: 50%;  width: min(29vw, 360px); margin-top: -16%; }
-.flota:nth-of-type(3) { left: -5%;  bottom: 2%; width: min(24vw, 290px); }
+.flota--croissant { left: -3%;   top: 3%;     width: min(25vw, 310px); }
+.flota--brioche   { right: -4%;  top: 8%;     width: min(27vw, 340px); }
+.flota--pan       { left: -5%;   bottom: 2%;  width: min(23vw, 280px); }
+/* La bebida: en Mercedes también se vende café y jugo, no solo pan. */
+.flota--copa      { right: -1%;  bottom: 1%;  width: min(15vw, 185px); }
 
 /* 5 · FOTO A SANGRE */
 .sangre { display: block; width: 100%; }
@@ -306,7 +325,7 @@ h1, h2, h3 {
 .sangre--ancha img { width: 100%; height: clamp(340px, 62vh, 720px); object-fit: cover; }
 
 /* 6 · LA MESA — tres fotos verticales y el texto al costado */
-.mesa { background: var(--crema); padding: clamp(3rem, 7vh, 5rem) 0; }
+.mesa { background: var(--crema); padding: var(--aire) 0; }
 .mesa-cabeza { max-width: 46ch; margin: 0 auto clamp(2rem, 4vh, 3rem); text-align: center; }
 .mesa-cabeza .rotulo { color: var(--rojo); display: block; margin-bottom: 0.8rem; }
 .mesa-cabeza h2 { font-size: var(--fs-titulo); color: var(--tinta); margin-bottom: 0.9rem; }
@@ -325,7 +344,7 @@ h1, h2, h3 {
 }
 
 /* 7 · PRECIOS — lista seca, sin tarjetas */
-.precios { background: var(--crema-2); padding: clamp(3rem, 7vh, 5rem) 0; }
+.precios { background: var(--crema-2); padding: var(--aire) 0; }
 .precios-grilla { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 4rem); }
 .precios h3 {
   font-family: var(--texto);
@@ -349,7 +368,7 @@ h1, h2, h3 {
 .nota { margin-top: 1.2rem; font-size: 0.8rem; color: #6d6668; max-width: 62ch; }
 
 /* 8 · LA FIRMA — cita del fundador sobre rojo */
-.firma { padding: clamp(3rem, 8vh, 5.4rem) 0; text-align: center; }
+.firma { padding: var(--aire) 0; text-align: center; }
 .firma .linea { color: var(--crema); margin-bottom: clamp(2rem, 5vh, 3.2rem); }
 .firma p {
   font-family: var(--display); font-stretch: 62.5%;
@@ -385,7 +404,7 @@ h1, h2, h3 {
 .rojo--producto img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
 
 /* 12 · LA HISTORIA — capítulos, título con el desvanecido repetido de la referencia */
-.historia { background: var(--crema); padding: clamp(3.4rem, 9vh, 6rem) 0 clamp(4rem, 10vh, 6.6rem); }
+.historia { background: var(--crema); padding: var(--aire) 0; }
 .historia-titulo {
   font-size: clamp(2.4rem, 1.4rem + 4vw, 5.2rem);
   color: var(--rojo-vivo);
@@ -403,7 +422,7 @@ h1, h2, h3 {
 .borrador { font-style: italic; color: #8a8385 !important; }
 
 /* 14 · HASHTAG */
-.hashtag { background: var(--crema); padding: clamp(3.4rem, 9vh, 6rem) 0; text-align: center; }
+.hashtag { background: var(--crema); padding: var(--aire) 0; text-align: center; }
 .hashtag .linea { color: var(--rojo); margin-bottom: clamp(1.6rem, 4vh, 2.6rem); }
 .hashtag .rotulo { color: var(--rojo); display: block; margin-bottom: 0.8rem; }
 .hashtag h2 {
@@ -497,7 +516,7 @@ footer { background: var(--rojo-vivo); color: var(--crema); padding: clamp(2.6re
    =========================================================================== */
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-.bloque-gigante { background: var(--crema); padding: clamp(3rem, 8vh, 5.4rem) 0 0; }
+.bloque-gigante { background: var(--crema); padding: var(--aire) 0 0; }
 .gigante {
   font-size: clamp(3rem, 0.5rem + 9.5vw, 11rem);
   line-height: 0.9;
@@ -527,7 +546,7 @@ footer { background: var(--rojo-vivo); color: var(--crema); padding: clamp(2.6re
 /* ===========================================================================
    LA HISTORIA — "Hubo una vez", capítulos en tarjetas blancas, sello y foto
    =========================================================================== */
-.historia { background: var(--crema); padding: clamp(3.4rem, 9vh, 6rem) 0 clamp(4rem, 10vh, 6.6rem); }
+.historia { background: var(--crema); padding: var(--aire) 0; }
 .historia-grilla { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 3.4rem); align-items: start; }
 .historia-titulo {
   font-size: clamp(2.4rem, 1.2rem + 4.4vw, 5.4rem);
@@ -558,7 +577,7 @@ footer { background: var(--rojo-vivo); color: var(--crema); padding: clamp(2.6re
 /* ===========================================================================
    RESEÑAS SOBRE ROJO — con foto, estrellas y el logotipo de Google
    =========================================================================== */
-.resenas { background: var(--rojo-vivo); color: var(--crema); padding: clamp(3.4rem, 8vh, 5.6rem) 0; }
+.resenas { position: relative; overflow: hidden; background: var(--rojo-vivo); color: var(--crema); padding: var(--aire) 0; }
 .resenas-cabeza { text-align: center; margin-bottom: clamp(2rem, 5vh, 3rem); }
 .resenas-cabeza h2 { font-size: var(--fs-titulo); color: var(--crema); }
 .estrellas {
@@ -584,6 +603,13 @@ footer { background: var(--rojo-vivo); color: var(--crema); padding: clamp(2.6re
 .resena-pie b { font-size: 0.86rem; font-weight: 600; }
 .g-logo { width: 54px; height: 18px; margin-left: auto; flex: none; }
 
+/* Un solo objeto de la casa adornando el bloque, sin tapar texto: entra por
+   el borde y se va. Sobre el rojo basta con uno. */
+.adorno { position: absolute; z-index: 0; pointer-events: none; }
+.adorno--resenas { right: -6%; top: -8%; width: min(14vw, 185px); transform: rotate(18deg); opacity: .96; }
+.resenas .envoltura { position: relative; z-index: 1; }
+@media (max-width: 1039px) { .adorno--resenas { display: none; } }
+
 @media (min-width: 720px) {
   .bloque-gigante-cuerpo { grid-template-columns: 1.55fr 1fr; gap: 3rem; align-items: center; }
   .dibujo { justify-self: end; }
@@ -598,6 +624,25 @@ footer { background: var(--rojo-vivo); color: var(--crema); padding: clamp(2.6re
 }
 
 /* El panetón real de Mercedes, recortado, en vez de un dibujo */
-.bloque-gigante--producto { padding-bottom: clamp(2rem, 5vh, 3.4rem); }
+.bloque-gigante--producto { padding-bottom: var(--aire); }
 .producto-suelto { width: clamp(190px, 26vw, 330px); justify-self: center; filter: drop-shadow(0 18px 30px rgba(0,0,0,.22)); }
 @media (min-width: 720px) { .producto-suelto { justify-self: end; } }
+
+/* El segundo objeto de la casa, en el bloque del hashtag: entra por la
+   izquierda, detrás del texto, sin taparlo. Dos en toda la página es
+   "una que otra", no una guarnición. */
+.hashtag { position: relative; overflow: hidden; }
+.hashtag .envoltura { position: relative; z-index: 1; }
+.adorno--hashtag { left: -4%; bottom: -14%; width: min(15vw, 200px); transform: rotate(-12deg); }
+@media (max-width: 1039px) { .adorno--hashtag { display: none; } }
+
+/* ===========================================================================
+   QA 390px · la página no se corre de lado
+   Dos causas medidas: (1) el título "Hubo una vez…" va en una sola línea y,
+   dentro de una grilla, su ancho mínimo empujaba TODO el documento a 467px en
+   un teléfono de 390; (2) los recortes que sangran el borde sumaban scroll.
+   =========================================================================== */
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+.historia-grilla > * { min-width: 0; }
+.historia-titulo { max-width: 100%; }

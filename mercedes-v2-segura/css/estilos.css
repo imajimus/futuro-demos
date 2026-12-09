@@ -1082,3 +1082,91 @@
 .resena-google { width: 3.3rem; height: auto; flex: none; margin-top: 0.15rem; }
 
 .resenas__pie { position: relative; z-index: 1; margin-top: clamp(2.5rem, 5vw, 3rem); text-align: center; }
+
+/* ===========================================================================
+   9-dic (tarde) · LA ELEGANCIA DE MERCEDES
+   Sin capa: pisa a todo lo anterior a propósito.
+   Tres cosas: la tipografía de titulares deja de ser una grotesca de
+   plantilla y pasa a la misma familia que el logotipo real de Mercedes (una
+   didona de alto contraste) · los colores salen del celeste frío, el amarillo
+   y el verde (que leían a clínica) y pasan a pasteles sobre blanco · el
+   logotipo muestra sólo la palabra MERCEDES, al máximo.
+   =========================================================================== */
+@font-face{
+  font-family:"Playfair Display";
+  src:url(../assets/fonts/playfair-display-var.woff2) format("woff2");
+  font-weight:400 800;font-style:normal;font-display:swap;
+}
+:root{
+  --f-display:"Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* pasteles: el teal de la marca se mantiene como ancla porque es el color
+     real del logotipo, pero todo lo que lo rodea baja de saturación */
+  --azul:#cfe4e7;
+  --azul-profundo:#8fc2c6;
+  --ocre:#d9b08c;
+  --mantequilla:#f6e7da;
+  --oliva:#c9a78c;
+  --salvia:#e6d3c6;
+  --salmon:#edc4ba;
+  --terracota:#c98773;
+  --crema:#faf7f4;
+  --crema-2:#f1eae3;
+}
+
+/* Los titulares de una pastelería no se leen igual que los de una clínica:
+   más contraste de trazo, menos peso, un pelo más de aire entre letras. */
+h1,h2,h3,.hero__titulo,.pie__titulo,.lockup__nombre{letter-spacing:-0.012em}
+.hero__titulo{font-weight:600}
+h2{font-weight:600}
+h3{font-weight:600}
+
+/* N6 · los botones: la tipografía venía en 19px/700 y se veía gorda */
+.btn{font-size:1.02rem;font-weight:600;letter-spacing:.012em}
+.btn--grande{font-size:1.06rem}
+
+/* N3 · el logotipo: sólo la palabra, y por eso ahora entra más grande
+   en el mismo espacio (la imagen pasó de 1350×383 a 1312×190) */
+.nav__logo img{height:38px;width:auto;border-radius:0}
+.nav--compacta .nav__logo img{height:30px}
+.pie__marca img{height:44px;width:auto;border-radius:0}
+
+/* ---- N4 + N5 · LA PORTADA ----
+   Antes eran dos recortes apoyados en el piso de la cinta. Ahora es UN solo
+   producto, grande y suculento, y como es un recorte sin fondo no necesita
+   apoyarse en nada: flota centrado en vertical del lado derecho y crece hacia
+   arriba, no hacia abajo. */
+.hero__producto{
+  position:absolute;right:-2%;top:50%;translate:0 -50%;
+  width:112%;max-width:none;height:auto;
+  filter:drop-shadow(0 26px 40px rgb(42 54 56 / .18));
+}
+@media (min-width:960px){
+  .hero__producto{right:-6%;width:124%}
+  /* la caja del hero ya no se hunde el alto de la cinta: nada se apoya en ella */
+  .hero__visual{margin-bottom:0}
+}
+@media (max-width:639px){
+  .hero__producto{position:relative;top:auto;translate:none;right:auto;width:100%;margin-inline:auto}
+}
+
+/* ---- N9 · "Cómo trabajamos" ----
+   El pan estaba con margin-top:auto, o sea empujado contra el piso de la
+   columna sin ninguna razón. Sube a la altura del tercer punto de la lista. */
+@media (min-width:960px){
+  .principios__husky{
+    margin-top:clamp(2.5rem,16vh,9rem);padding-top:0;
+    width:min(62%,250px);align-self:start;
+  }
+}
+
+/* ---- N10 · la estrella dorada delante del 4.9 ---- */
+.estrella-oro{
+  width:1.05em;height:1.05em;fill:#FBBC05;
+  display:inline-block;vertical-align:-0.1em;margin-right:0.34em;
+}
+
+/* QA 390px: ni la cinta de valores ni el recorte de portada abren scroll lateral */
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+.marquesina { overflow: hidden; }

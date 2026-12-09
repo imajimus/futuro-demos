@@ -1150,3 +1150,102 @@
 /* Más aire en "Cuatro pasos, cero sorpresas": los elementos respiraban pegados */
 .visita .pasos { gap: clamp(1.4rem, 3vw, 2.4rem); }
 .visita .contenedor { padding-inline: clamp(1.5rem, 4vw, 3rem); }
+
+/* ===========================================================================
+   AJUSTES 9-dic (tarde) · correcciones de Jim sobre la v2
+   Sin capa: lo que va acá pisa a todo lo anterior a propósito.
+   =========================================================================== */
+
+/* ---- La paleta deja de tener celeste y verde ----
+   Los tres tonos nuevos salen de la misma foto de gimnasio que manda en la v1
+   (#a38b79 el ámbar de las luces, #6f5b4c la sombra cálida): el sitio queda en
+   negro + rojo + ámbar, que es lo que es un gimnasio, y no en celeste de
+   clínica. Los hex sueltos de las manchas del HTML se cambiaron igual. */
+:root{
+  --azul:#a38b79;
+  --azul-profundo:#6f5b4c;
+  --salvia:#c9b29b;
+}
+
+/* ---- Q2 · el isotipo, más chico ----
+   El lockup estaba bien de tamaño total; el símbolo era el que pesaba de más. */
+.nav__logo img{height:46px}
+.nav--compacta .nav__logo img{height:38px}
+.pie__marca img{height:56px}
+.pie__lockup img{height:38px}
+.nosotros__simbolo{width:clamp(74px,7vw,104px);height:auto}
+
+/* ---- Q1 · el personaje de la portada, más a la derecha ----
+   La caja del recorte venía centrada en su columna y dejaba un hueco muerto a
+   su derecha: por eso el cuerpo se leía corrido a la izquierda. Ahora la caja
+   se alinea al final de la columna y el recorte sobresale menos, para no
+   meterse debajo del botón flotante de WhatsApp. */
+@media (min-width:960px){
+  /* La caja se alinea al final de la columna y el recorte sale hacia el
+     margen: así queda aire libre entre el texto y el cuerpo, y el botón de
+     WhatsApp deja de tener la figura encima. El alto baja un 5% (680→645px),
+     que es lo justo para que el ancho entre sin tocar el botón ni salirse. */
+  .hero__visual{justify-self:end;margin-right:0}
+  .hero__objeto--grande{right:-20%;height:min(72vh,645px)}
+}
+
+/* ---- Q3 · "Cómo entrena Carlos": sin pesa, con la alumna más grande ---- */
+.vitrina__imagen{width:96%}
+
+/* ---- Q4 · la pesa rusa, aislada en el rojo de Carlos ----
+   El recorte está entero (no cortado), así que no necesita piso: se centra
+   dentro de un contenedor de color que lo resalta. */
+.instalaciones__objeto--caja{
+  display:grid;place-items:center;
+  width:min(100%,300px);aspect-ratio:1/1;margin-bottom:0;
+  background:var(--marca);border-radius:var(--r-l,28px);
+  box-shadow:0 18px 40px color-mix(in srgb,var(--pizarra-900) 26%,transparent);
+}
+.instalaciones__objeto--caja img{
+  position:static;translate:none;width:48%;height:auto;
+  filter:drop-shadow(0 14px 18px rgb(0 0 0 / .28));
+}
+
+/* ---- Q6 · "Sobre Carlos" habla de Carlos ---- */
+.nosotros__credenciales{
+  display:grid;gap:.7rem;margin:0 0 2.25rem;padding:0;list-style:none;max-width:42ch;
+}
+.nosotros__credenciales li{
+  position:relative;padding-left:1.6rem;font-size:1.02rem;line-height:1.45;opacity:.92;
+}
+.nosotros__credenciales li::before{
+  content:"";position:absolute;left:0;top:.62em;width:.6rem;height:.6rem;
+  border-radius:50%;background:var(--crema);opacity:.85;
+}
+
+/* ---- Q7 · el cierre: otra persona, y un poco más grande ---- */
+.banda__objeto{width:min(44%,380px)}
+@media (min-width:768px){.banda__objeto{width:min(40%,430px)}}
+
+/* ---- Q9 · la franja antes del pie: moderna y viva ----
+   Era un degradé de cuatro colores de plantilla (celeste, mantequilla, salvia)
+   y estaba quieto. Ahora son dos capas del color de marca y el ámbar, que
+   derivan a distinta velocidad, más un barrido de luz que cruza cada 9s. */
+.pie__franja{
+  position:relative;overflow:hidden;
+  height:clamp(64px,9vw,118px);
+  background:
+    radial-gradient(ellipse 46% 150% at 10% 55%, color-mix(in srgb, var(--rojo) 72%, transparent) 0%, transparent 68%),
+    radial-gradient(ellipse 38% 150% at 38% 42%, color-mix(in srgb, #a38b79 58%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 160% at 68% 60%, color-mix(in srgb, var(--rojo) 58%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 42% 150% at 94% 44%, color-mix(in srgb, #a38b79 46%, transparent) 0%, transparent 70%),
+    #140d0f;
+  background-size:190% 100%;
+  animation:franja-deriva 22s ease-in-out infinite alternate;
+}
+.pie__franja::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 38%,rgb(255 255 255 / .16) 50%,transparent 62%);
+  background-size:220% 100%;
+  animation:franja-barrido 9s linear infinite;
+}
+@keyframes franja-deriva{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes franja-barrido{from{background-position:-120% 0}to{background-position:220% 0}}
+@media (prefers-reduced-motion:reduce){
+  .pie__franja,.pie__franja::after{animation:none}
+}

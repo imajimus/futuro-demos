@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Display:ital,wdth,wght@0,62.5,400..600;1,62.5,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=7">
+<link rel="stylesheet" href="css/estilos.css?v=10">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Bakery","name":"Mercedes Pastelería Café","foundingDate":"1992","description":"Desde 1992 preparamos las mejores recetas de pastelería, panadería y café para las familias de Puno.","address":{"@type":"PostalAddress","streetAddress":"Jr. Arequipa 144","addressLocality":"Puno","postalCode":"21001","addressCountry":"PE"},"telephone":"+5151354904","servesCuisine":"Pastelería, panadería, café","priceRange":"S/","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"182"}}
 </script>
@@ -96,9 +96,10 @@
     <span class="linea linea--corta" data-linea></span>
     <span class="carta-linea-texto">Estamos aquí para ti</span>
   </div>
-  <img class="flota" data-flota="-1" src="assets/img/p-croissant.png?v=1" alt="" width="760" height="575" aria-hidden="true">
-  <img class="flota" data-flota="1" src="assets/img/p-brioche.png?v=1" alt="" width="820" height="695" aria-hidden="true">
-  <img class="flota" data-flota="-1" src="assets/img/p-pan.png?v=1" alt="" width="820" height="817" aria-hidden="true">
+  <img class="flota flota--croissant" data-flota="-1" src="assets/img/p-croissant.png?v=1" alt="" width="760" height="575" aria-hidden="true">
+  <img class="flota flota--brioche" data-flota="1" src="assets/img/obj-brioches-del-mese.png" alt="" width="1067" height="654" aria-hidden="true">
+  <img class="flota flota--pan" data-flota="-1" src="assets/img/p-pan.png?v=1" alt="" width="820" height="817" aria-hidden="true">
+  <img class="flota flota--copa" data-flota="1" src="assets/img/obj-cocktail.png" alt="" width="770" height="1029" aria-hidden="true">
   <div class="envoltura">
     <h2>Empanadas,<br>pan,<br>tortas,<br>café<br>y mucho más</h2>
   </div>
@@ -111,6 +112,7 @@
       <div class="linea linea--corta" data-linea></div>
       <p data-revelar>Los esperamos con nuevos productos y la calidad de siempre. Así como cada harina deja su carácter en la masa, cada familia de Puno dejó algo en esta casa.</p>
       <cite>Julio Castro</cite>
+      <div class="linea linea--cierre" data-linea></div>
     </div>
   </div>
 </section>
@@ -118,6 +120,7 @@
 <!-- 8 · LA MESA -->
 <section class="mesa">
   <div class="envoltura">
+    <div class="linea linea--corta" data-linea></div>
     <div class="mesa-cabeza">
       <span class="rotulo">Desde 1992</span>
       <h2>34 años dando sabor a las familias de Puno</h2>
@@ -162,6 +165,7 @@
 <!-- 10 · PRECIOS -->
 <section class="precios" id="precios">
   <div class="envoltura">
+    <div class="linea linea--corta" data-linea></div>
     <div class="precios-grilla">
       <div>
         <h3>Pan salado y empanadas</h3>
@@ -189,7 +193,7 @@
     <h2 class="gigante">PANETÓN</h2>
     <div class="bloque-gigante-cuerpo">
       <p>En el mundo dulce de Mercedes, el panetón es el que más se espera. La misma masa madre de 34 años, fruta confitada de verdad y una miga que solo da la fermentación lenta. Se hornea por temporada y se vende por encargo: cada diciembre, media Puno pasa por Jr. Arequipa 144 a recoger el suyo.</p>
-      <img class="producto-suelto" src="assets/img/p-panettone.png" alt="Panetón artesanal de Mercedes" width="820" height="891">
+      <img class="producto-suelto" src="assets/img/paneton-olly.webp" alt="Panetón artesanal de Mercedes" width="1362" height="1155">
     </div>
   </div>
 </section>
@@ -234,6 +238,7 @@
 
 <!-- 14 · RESEÑAS, sobre rojo, con foto y el logotipo de Google -->
 <section class="rojo resenas" id="resenas">
+  <img class="adorno adorno--resenas" src="assets/img/obj-pane.png" alt="" width="984" height="1382" aria-hidden="true" loading="lazy">
   <div class="envoltura">
     <div class="resenas-cabeza">
       <h2>Lo que dice Puno</h2>
@@ -303,6 +308,7 @@
 
 <!-- 15 · HASHTAG — después de las reseñas, sin logo (el logo cierra abajo) -->
 <section class="hashtag">
+  <img class="adorno adorno--hashtag" src="assets/img/obj-siciliano.png" alt="" width="1200" height="1196" aria-hidden="true" loading="lazy">
   <div class="linea" data-linea></div>
   <div class="envoltura">
     <span class="rotulo">Sabores compartidos</span>
@@ -342,6 +348,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a>
 
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>

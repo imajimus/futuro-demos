@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="css/estilos.css?v=20261208h"/>
+<link rel="stylesheet" href="css/estilos.css?v=20261209c"/>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -110,15 +110,16 @@ html.fp-bloqueado{overflow:hidden}
 <main id="top">
 
   <!-- ============ HERO ============
-       ASUMIDO (temporal): foto de referencia (The Body Coach) tal cual, por instrucción
-       explícita de Jim — misma posición/tamaño/encuadre, se recrea después con la cara
-       real de Carlos (fotos en clientes/carlos-edu/cara/). No tocar el crop/object-position
-       hasta tener el swap de cara: así calza pixel a pixel con la referencia. -->
+       La foto es hero-gym-centrado.jpg: el original tenía al atleta al 61% del ancho y
+       quedaba corrido a la derecha del botón. Se midió el centro real del cuerpo (x=1475
+       de 2400) y se extendió el lienzo hasta 2950 con la penumbra del propio borde, así
+       el sujeto cae EXACTO al 50% en cualquier pantalla, sin recortar la cabeza.
+       No lleva cara visible (gorra + mirada abajo): no hace falta reemplazo de rostro. -->
   <header class="hero">
     <div class="hero-imagen">
       <picture>
-        <source media="(min-width:48rem)" srcset="assets/coach/hero-gym.jpg"/>
-        <img src="assets/coach/hero-gym.jpg" alt="Gimnasio en penumbra, con un atleta entrenando" loading="eager"/>
+        <source media="(min-width:48rem)" srcset="assets/coach/hero-gym-centrado.jpg"/>
+        <img src="assets/coach/hero-gym-centrado.jpg" alt="Gimnasio en penumbra, con un atleta entrenando" loading="eager"/>
       </picture>
     </div>
     <div class="hero-contenido">
@@ -168,54 +169,30 @@ html.fp-bloqueado{overflow:hidden}
             <div class="feature-highlights">
               <div class="feature-highlight">
                 <div class="highlight-icon"><img src="assets/icons/icon_win.svg" alt=""/></div>
-                <p class="texto texto-md peso-400"><strong>Elige tu punto de partida</strong> — principiante, intermedio o avanzado, la rutina se arma para tu cuerpo</p>
+                <p class="texto texto-md peso-400"><strong>Tu punto de partida</strong> — principiante o avanzado, la rutina se arma para tu cuerpo</p>
               </div>
               <div class="feature-highlight">
                 <div class="highlight-icon"><img src="assets/icons/icon_trainer.svg" alt=""/></div>
-                <p class="texto texto-md peso-400"><strong>Un plan para cada momento</strong> — fuerza, resistencia, movilidad y recuperación, todo guiado</p>
+                <p class="texto texto-md peso-400"><strong>Un plan para cada momento</strong> — fuerza, resistencia, movilidad y recuperación</p>
               </div>
             </div>
-            <a href="https://wa.me/51925713315" class="boton">Escríbeme</a>
           </div>
         </div>
 
         <div class="feature">
-          <div class="feature-media foto-marca">
-            <img src="assets/carlos/kettlebell.jpg" alt="Alumna entrenando con mancuernas en el vestidor del gimnasio"/>
-          </div>
-          <div class="feature-contenido">
-            <h2>Seguimiento que no te suelta</h2>
-            <div class="feature-highlights">
-              <div class="feature-highlight">
-                <div class="highlight-icon"><img src="assets/icons/icon_star.svg" alt=""/></div>
-                <p class="texto texto-md peso-400"><strong>Ajustes sesión a sesión</strong> — tu plan cambia contigo, no se queda estático</p>
-              </div>
-              <div class="feature-highlight">
-                <div class="highlight-icon"><img src="assets/icons/icon_trainer.svg" alt=""/></div>
-                <p class="texto texto-md peso-400"><strong>Siempre el mismo entrenador</strong> — Carlos te acompaña de principio a fin, no un instructor distinto cada vez</p>
-              </div>
-            </div>
-            <a href="https://wa.me/51925713315" class="boton">Escríbeme</a>
-          </div>
-        </div>
-
-        <div class="feature">
-          <!-- El original (The Body Coach) usa <video> aquí (easy-start.mp4). No existe video propio
-               de Carlos todavía: en vez de simular un reproductor que no funciona, se usa foto fija
-               real — más honesto que un ícono de play que no lleva a ningún video. -->
           <div class="feature-media foto-marca">
             <img src="assets/carlos/box-jump.jpg" alt="Entrenamiento funcional con salto al cajón, en Gimnasio Enzo"/>
           </div>
           <div class="feature-contenido">
-            <h2>Empezar es más simple de lo que crees</h2>
+            <h2>Empezar es simple, y nadie te suelta</h2>
             <div class="feature-highlights">
               <div class="feature-highlight">
                 <div class="highlight-icon"><img src="assets/icons/icon_goal.svg" alt=""/></div>
-                <p class="texto texto-md peso-400"><strong>¿No sabes por dónde arrancar?</strong> — una primera sesión de evaluación te ordena el camino</p>
+                <p class="texto texto-md peso-400"><strong>Una primera sesión te ordena el camino</strong> — evaluamos dónde estás y avanzas por metas concretas</p>
               </div>
               <div class="feature-highlight">
-                <div class="highlight-icon"><img src="assets/icons/icon_challenge.svg" alt=""/></div>
-                <p class="texto texto-md peso-400"><strong>Avanza en pasos pequeños</strong> — metas concretas, una por una, sin quemarte en el intento</p>
+                <div class="highlight-icon"><img src="assets/icons/icon_star.svg" alt=""/></div>
+                <p class="texto texto-md peso-400"><strong>Siempre el mismo entrenador</strong> — Carlos ajusta tu plan sesión a sesión, de principio a fin</p>
               </div>
             </div>
             <a href="https://wa.me/51925713315" class="boton">Escríbeme</a>
@@ -294,7 +271,7 @@ html.fp-bloqueado{overflow:hidden}
   <section class="testimonios" id="testimonios">
     <div class="page-width">
       <div class="testimonios-header">
-        <div><h2 class="h2">Entrena con<br/>resultados reales</h2></div>
+        <div><h2 class="h2">Algunos de mis<br/>clientes satisfechos</h2></div>
         <div class="resultados-flechas" style="margin:0">
           <button class="carousel-arrow" aria-label="Anterior" disabled>
             <svg viewBox="0 0 18 14" fill="none"><path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 7H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -474,7 +451,7 @@ html.fp-bloqueado{overflow:hidden}
           <h3 class="tip-titulo">Antes de sumar peso, arregla tu técnica</h3>
         </article>
         <article class="tip-card">
-          <div class="tip-imagen"><img src="assets/carlos/gym-interior.jpg" alt="Entrenamiento funcional — foto real de Instagram @carlos_edu_entrenador"/></div>
+          <div class="tip-imagen"><img src="assets/carlos/coach-flex.jpg" alt="Entrenamiento funcional — foto real de Instagram @carlos_edu_entrenador"/></div>
           <p class="tip-tag texto texto-xs">Constancia</p>
           <h3 class="tip-titulo">Por qué el descanso también es entrenamiento</h3>
         </article>
@@ -492,7 +469,7 @@ html.fp-bloqueado{overflow:hidden}
     <div class="page-width">
       <div class="newsletter-card">
         <div>
-          <div class="newsletter-img"><img src="assets/carlos/box-jump.jpg" alt="Carlos entrenando — foto real de Instagram"/></div>
+          <div class="newsletter-img"><img src="assets/carlos/coach-amarillo.jpg" alt="Carlos entrenando — foto real de Instagram"/></div>
           <h3 class="h3 newsletter-titulo">Recibe rutinas gratis cada semana</h3>
           <p class="texto texto-sm peso-400 newsletter-sub">Déjame tu correo y te mando tips de entrenamiento de Carlos cada semana. Puedes darte de baja cuando quieras.</p>
         </div>
@@ -534,7 +511,7 @@ html.fp-bloqueado{overflow:hidden}
             <span class="recurso-tag">Guía</span>
             <h3 class="recurso-titulo">Guía de 5 días para empezar sin miedo</h3>
           </div>
-          <div class="recurso-media"><img src="assets/carlos/machine.jpg" alt="Guía para principiantes — foto de Instagram @carlos_edu_entrenador"/></div>
+          <div class="recurso-media"><img src="assets/carlos/gym-sacos.jpg" alt="Guía para principiantes — foto de Instagram @carlos_edu_entrenador"/></div>
         </div>
       </div>
       <div class="card-stack">
@@ -544,7 +521,7 @@ html.fp-bloqueado{overflow:hidden}
             <span class="recurso-tag">Checklist</span>
             <h3 class="recurso-titulo">15 ejercicios para hacer en casa</h3>
           </div>
-          <div class="recurso-media"><img src="assets/carlos/gym-interior.jpg" alt="Checklist de ejercicios — foto de Instagram @carlos_edu_entrenador"/></div>
+          <div class="recurso-media"><img src="assets/carlos/gym-plancha.jpg" alt="Checklist de ejercicios — foto de Instagram @carlos_edu_entrenador"/></div>
         </div>
       </div>
       <div class="card-stack">
@@ -554,7 +531,7 @@ html.fp-bloqueado{overflow:hidden}
             <span class="recurso-tag">Plantilla</span>
             <h3 class="recurso-titulo">Plantilla para registrar tu progreso</h3>
           </div>
-          <div class="recurso-media"><img src="assets/carlos/kettlebell.jpg" alt="Plantilla de seguimiento — foto de Instagram @carlos_edu_entrenador"/></div>
+          <div class="recurso-media"><img src="assets/carlos/gym-sombra.jpg" alt="Plantilla de seguimiento — foto de Instagram @carlos_edu_entrenador"/></div>
         </div>
       </div>
     </div>
@@ -565,8 +542,8 @@ html.fp-bloqueado{overflow:hidden}
     <div class="page-width">
       <div class="gimnasio-grid">
         <div class="gimnasio-fotos">
-          <figure><img src="assets/carlos/box-jump.jpg" alt="Interior de Gimnasio Enzo — foto real de Instagram @carlos_edu_entrenador"/></figure>
-          <figure><img src="assets/carlos/machine.jpg" alt="Entrenamiento funcional en Gimnasio Enzo — foto real de Instagram @carlos_edu_entrenador"/></figure>
+          <figure><img src="assets/carlos/coach-retrato.jpg" alt="Interior de Gimnasio Enzo — foto real de Instagram @carlos_edu_entrenador"/></figure>
+          <figure><img src="assets/carlos/gym-barra.jpg" alt="Entrenamiento funcional en Gimnasio Enzo — foto real de Instagram @carlos_edu_entrenador"/></figure>
         </div>
         <div>
           <h2 class="gimnasio-titulo h2">Entrena en Gimnasio Enzo</h2>

@@ -585,29 +585,59 @@ h4,.h4{font-size:1.125rem;line-height:1.25}
   background:linear-gradient(160deg,rgba(255,56,85,.16),rgba(0,0,0,.1));mix-blend-mode:multiply}
 
 /* ===========================================================================
-   9-dic · Paleta de entrenador: negro + rojo de marca. Fuera el verde limón
-   y el celeste, que peleaban con el rojo. El blanco se mantiene donde suma
-   (resultados), pero el sitio baja de temperatura.
+   9-dic (tarde) · LA PALETA SALE DE LA FOTO, NO DE LA PLANTILLA
+   Los tres colores se midieron sobre assets/coach/hero-gym-centrado.jpg con un
+   contador de píxeles: #050014 (la penumbra, 48% de la imagen) · #3c2f2e (la
+   sombra cálida del cuerpo) · #a38b79 (el ámbar de las luces y la piel).
+   Con eso se reemplazan las tres familias que venían de la plantilla y que no
+   tenían nada que ver con un gimnasio: el verde limón (zest), el celeste
+   (aqua) y el azul marino de los grises (neutral). El rojo de marca #FF3855
+   no se toca: es el único acento.
+   Y el blanco vuelve a ser blanco — bajarlo a gris apagaba el sitio entero;
+   lo que baja la temperatura son las bandas negras, no el fondo.
    =========================================================================== */
 :root{
-  --tinta:#0b0d0f;        /* negro de marca, no el azul marino */
-  --tinta-800:#15181c;
-  --humo:#f3f1ef;         /* el blanco baja un punto: deja de ser clínico */
+  --tinta:#0B0A0C;        /* la penumbra de la foto */
+  --tinta-800:#17151A;
+  --bronce:#A38B79;       /* el ámbar: ocupa el lugar del verde limón */
+  --acero:#3C2F2E;        /* la sombra cálida: ocupa el lugar del celeste */
+  --humo:#FFFFFF;
+
+  /* grises CÁLIDOS: los de la plantilla eran azules (#2f4b73, #00193c) y por eso
+     el sitio se leía frío, de clínica, no de gimnasio */
+  --neutral-50:#FBF9F8;--neutral-100:#F5F1EE;--neutral-200:#EBE5E0;--neutral-300:#DED6CF;
+  --neutral-400:#B5AAA2;--neutral-500:#7A6F69;--neutral-600:#534A46;--neutral-700:#3C3431;
+  --neutral-800:#2A2422;--neutral-900:#1A1614;--neutral-950:#0B0A0C;
+
+  --zest-50:#FBF5EE;--zest-100:#F5E9D9;--zest-200:#EBD6BB;--zest-300:#DFC09A;--zest-400:#CBA67D;
+  --zest-500:#A38B79;--zest-600:#8C7462;--zest-700:#6F5B4C;--zest-800:#524338;--zest-900:#372D26;--zest-950:#241D18;
+
+  --aqua-50:#F6F2EF;--aqua-100:#EFE8E2;--aqua-200:#DFD3C9;--aqua-300:#C6B6A9;--aqua-400:#9C8C80;
+  --aqua-500:#7A6A5E;--aqua-600:#5F5248;--aqua-700:#463C35;--aqua-800:#332C27;--aqua-900:#241F1B;--aqua-950:#171311;
+
+  --blush-50:#FFF7F7;--blush-100:#FDEDEC;--blush-200:#FADCDA;--blush-300:#F3C6C3;--blush-400:#E3A9A5;
+  --blush-500:#C98A86;--blush-600:#A56C68;--blush-700:#7E514E;--blush-800:#5B3A38;--blush-900:#3E2827;--blush-950:#291A19;
 }
-body{background:var(--humo)}
+body{background:#fff}
 
 /* Botón principal: negro, con el rojo reservado al acento */
 .boton--tinta{background:var(--tinta);color:#fff}
 .boton--tinta:hover{background:var(--rojo-600);color:#fff}
 
-/* El verde limón que quedaba en la tarjeta de newsletter pasa a negro */
+/* La tarjeta de newsletter, en negro */
 .newsletter-card{background-color:var(--tinta) !important;color:#fff}
 .newsletter-card .h3,.newsletter-card .texto{color:#fff}
 
 /* Portada: la foto manda, el texto se lee sobre un degradado desde la izquierda */
+/* Dos velos, no uno. El de ARRIBA es el que importa: el atleta quedó centrado
+   (que es lo que se pidió) y su gorra caía justo detrás del titular. Oscurecer
+   el tercio superior devuelve el titular a fondo limpio sin mover la figura.
+   El lateral sólo cierra los bordes. */
 .hero-imagen::after{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(11,13,15,.92) 0%,rgba(11,13,15,.72) 38%,rgba(11,13,15,.18) 70%,rgba(11,13,15,0) 100%);
+  background:
+    linear-gradient(180deg,rgba(11,10,12,.94) 0%,rgba(11,10,12,.80) 24%,rgba(11,10,12,.34) 44%,rgba(11,10,12,0) 62%),
+    linear-gradient(90deg,rgba(11,10,12,.55) 0%,rgba(11,10,12,.10) 32%,rgba(11,10,12,0) 58%,rgba(11,10,12,.30) 100%);
 }
 .hero-imagen{position:relative}
 .hero-contenido{position:relative;z-index:2}
@@ -615,7 +645,28 @@ body{background:var(--humo)}
 .hero h1 em{font-style:normal;color:var(--rojo-500);border-bottom:3px solid var(--rojo-500)}
 .hero .texto,.hero p{color:rgba(255,255,255,.88)}
 
+/* ---- ARRIBA TAMBIÉN FALTABA NEGRO ----
+   La franja que sostiene la foto de portada era roja y chocaba con la barra.
+   En negro, la página abre oscura (igual que cierra) y el rojo queda sólo
+   donde decide algo: los botones y el subrayado del titular. */
+.hero{background:linear-gradient(180deg,var(--tinta),var(--tinta) 50%,transparent 0,transparent)}
+
 /* Secciones oscuras: el sitio deja de ser todo blanco */
 .gimnasio,.tips{background:var(--tinta);color:#fff}
 .gimnasio .h2,.gimnasio .texto,.tips .h2,.tips .tip-titulo,.tips .texto{color:#fff}
 .tips-titulo{color:#fff}
+
+/* ---- LECTURA MÁS ÁGIL ----
+   Los párrafos de los bloques venían en tamaño de titular corto: mucho cuerpo
+   para una frase de apoyo. Bajan un punto y se aprietan. */
+.feature-highlight .texto-md{font-size:1.02rem;line-height:1.38}
+@media (min-width:48rem){.feature-highlight .texto-md{font-size:1.08rem}}
+@media (min-width:90rem){.feature-highlight .texto-md{font-size:1.14rem}}
+.feature-contenido{gap:1.9rem}
+.feature-highlights{gap:1rem}
+.feature-highlight{padding-bottom:1rem}
+.features-lista{gap:3rem}
+@media (min-width:48rem){.features-lista{gap:5rem;margin-bottom:5rem}}
+
+/* última sombra azul de la plantilla */
+.recurso-card:hover{box-shadow:0 .5rem 1.5rem rgba(42,36,34,.18)}
