@@ -1,0 +1,625 @@
+/* ===========================================================================
+   MUDANZAS BYF — Tu Transporte Seguro · Miraflores, Lima
+   Muestra de Futuro Precontent. Molde SERVICIO A DOMICILIO — el cuarto de la
+   fábrica: no es un LUGAR que se visita, es un equipo que llega a tu casa.
+
+   CALCO: atelier-metal.com, la referencia aprobada para este bloque de
+   oficios. Lo que se obedece de ella (medido en vivo, no de memoria):
+     · color-blocking por sección — cada sección su propio fondo; es su firma
+     · botón píldora de contorno, 2px, border-radius 900px
+     · mosaico de alturas desiguales, nunca tarjetas iguales en fila
+     · dos familias tipográficas dentro de la MISMA frase
+     · pie blanco puro sobre cuerpo oscuro: el único quiebre total, al final
+     · fotos sin esquinas redondeadas y sin filtro (border-radius 0, filter none)
+
+   PALETA — derivada, no elegida (HiperArte §2). Los dos colores salen del
+   logotipo REAL de este negocio, su camión: amarillo #FEEB40 y azul #0B5193,
+   medidos con k-means sobre el archivo de su propia ficha de Google. Atelier
+   saca su paleta del material que vende; acá el material es ese camión.
+   Todo lo demás se deriva moviendo SOLO la luminosidad, nunca el matiz — la
+   regla que salió de Carlos Edu, donde dos rojos a 7° leían como dos marcas.
+
+   TIPOGRAFÍA — Big Shoulders Display (gótico industrial) + Saira (texto) +
+   Fraunces light para la palabra que carga el argumento. Prohibidas
+   Inter/Roboto/system-ui como fuente de marca (HiperArte §1).
+   =========================================================================== */
+
+:root {
+  /* --- los dos colores REALES del logotipo --- */
+  --amarillo:        oklch(0.928 0.178 102.7);   /* #FEEB40 */
+  --azul:            oklch(0.433 0.126 252.8);   /* #0B5193 */
+
+  /* --- derivados: mismo matiz, solo cambia la luminosidad --- */
+  --tinta:           oklch(0.165 0.045 252.8);
+  --tinta-2:         oklch(0.225 0.058 252.8);
+  --borde:           oklch(0.320 0.062 252.8);
+  --azul-claro:      oklch(0.720 0.110 252.8);
+  --amarillo-hondo:  oklch(0.855 0.172 102.7);
+  --negro:           oklch(0.115 0.022 252.8);
+  --papel:           oklch(0.975 0.010 252.8);
+  --papel-tenue:     oklch(0.770 0.020 252.8);
+  --sobre-amarillo:  oklch(0.230 0.055 252.8);   /* texto sobre el amarillo */
+
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --texto:   "Saira", system-ui, sans-serif;
+  --serif:   "Fraunces", Georgia, serif;
+
+  /* Escala que responde al ANCHO Y AL ALTO (HiperArte §12). El término vh es
+     lo que hace que en una laptop de 1280x720 el titular encoja en vez de
+     empujar la cinta fuera de la pantalla. */
+  --fs-hero:  clamp(2.5rem, 1.0rem + 3.3vw + 2.9vh, 6.8rem);
+  --fs-lead:  clamp(0.96rem, 0.82rem + 0.40vw + 0.52vh, 1.26rem);
+  --fs-h2:    clamp(1.9rem, 1.2rem + 2.4vw, 3.5rem);
+  --fs-cifra: clamp(2.4rem, 1.4rem + 3.4vw, 4.8rem);
+
+  --nav-h: 66px;
+  --ancho: 1180px;
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  background: var(--tinta);
+  color: var(--papel);
+  font-family: var(--texto);
+  font-size: clamp(15px, 1.02vw, 17px);
+  line-height: 1.62;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; border-radius: 0; filter: none; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.envoltura { width: min(var(--ancho), 100% - 2.6rem); margin-inline: auto; }
+
+.rotulo {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--azul-claro);
+}
+
+/* Grano: saca el azul plano de default. Nunca visible como textura. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+}
+
+/* ===========================================================================
+   LAS LÍNEAS DE VELOCIDAD — el grafismo propio de esta marca. Su logo tiene
+   rayas inclinadas saliendo del camión y detrás de cada letra; se reconstruyen
+   en CSS y se usan como costura entre bloques de color. No es decoración
+   importada: es su propio dibujo.
+   =========================================================================== */
+.velocidad {
+  height: 13px;
+  background-image: repeating-linear-gradient(102deg, var(--amarillo) 0 3px, transparent 3px 11px);
+}
+.velocidad--azul {
+  background-image: repeating-linear-gradient(102deg, var(--azul) 0 3px, transparent 3px 11px);
+}
+
+/* ===========================================================================
+   BOTONES — píldora de contorno de 2px (radio 900px), el molde de Atelier.
+   El sólido amarillo queda para la acción principal.
+   =========================================================================== */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--texto);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  padding: 0.72rem 1.5rem;
+  border-radius: 900px;
+  border: 2px solid var(--amarillo);
+  background: var(--amarillo);
+  color: var(--sobre-amarillo);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.22s var(--curva), background 0.22s var(--curva), color 0.22s var(--curva);
+}
+.boton:hover { background: var(--amarillo-hondo); border-color: var(--amarillo-hondo); transform: translateY(-1px); }
+.boton:active { transform: translateY(0); }
+
+.boton--contorno {
+  background: transparent;
+  border-color: var(--papel);
+  color: var(--papel);
+}
+.boton--contorno:hover { background: var(--papel); color: var(--tinta); border-color: var(--papel); }
+
+.boton--oscuro {
+  background: var(--sobre-amarillo);
+  border-color: var(--sobre-amarillo);
+  color: var(--amarillo);
+}
+.boton--oscuro:hover { background: var(--tinta); border-color: var(--tinta); color: var(--amarillo); }
+
+/* ===========================================================================
+   BARRA DE MARCA
+   =========================================================================== */
+.marca {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  background: color-mix(in oklch, var(--tinta) 84%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.35s var(--curva), border-color 0.35s var(--curva);
+}
+.marca.pegada { background: color-mix(in oklch, var(--tinta) 97%, transparent); border-bottom-color: var(--borde); }
+.marca .envoltura { display: flex; align-items: center; gap: 1.1rem; }
+
+.marca-id { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+/* EL CHIP: su logotipo es azul sobre amarillo. Sobre el fondo oscuro de la
+   pagina ese azul desaparece, asi que en vez de recolorear su marca se le
+   devuelve su propio fondo en un chip. El logo real nunca se retoca. */
+.marca-chip {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--amarillo);
+  border-radius: 4px;
+  padding: 4px 6px;
+  flex: 0 0 auto;
+}
+.marca-chip { padding: 0; overflow: hidden; }
+.marca-chip img { height: 19px; width: auto; }
+.marca-nombre {
+  font-family: var(--display);
+  font-size: 1.16rem;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.marca-estrella { font-size: 0.82rem; font-weight: 700; color: var(--amarillo); white-space: nowrap; }
+@media (max-width: 439px) { .marca-nombre { display: none; } }
+
+.marca-enlaces { display: none; gap: 1.6rem; margin-left: auto; }
+.marca-enlaces a { font-size: 0.82rem; font-weight: 500; color: var(--papel-tenue); transition: color 0.2s var(--curva); }
+.marca-enlaces a:hover { color: var(--papel); }
+.marca .boton { margin-left: auto; padding: 0.55rem 1.15rem; font-size: 0.82rem; }
+
+/* ===========================================================================
+   PRIMER PANTALLAZO — cabe entero en cualquier pantalla (HiperArte §12).
+   El contenedor mide 100svh exactos; el hero es flex:1 y la cinta tiene alto
+   propio, así que el hero se achica lo justo para que la cinta cierre DENTRO
+   de la ventana. Se verifica con navegador en 5 alturas, no a ojo.
+   =========================================================================== */
+.pantallazo {
+  height: 100vh;    /* respaldo */
+  height: 100svh;   /* svh descuenta la barra del navegador en móvil */
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+}
+.pantallazo > .cinta, .pantallazo > .velocidad { flex: none; }
+
+.hero {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--nav-h);
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: repeating-linear-gradient(102deg, color-mix(in oklch, var(--amarillo) 55%, transparent) 0 2px, transparent 2px 26px);
+  opacity: 0.085;
+}
+.hero .envoltura { position: relative; z-index: 1; }
+
+/* EL PANEL DEL CAMION — el recurso de Atelier (hero con panel angosto, no
+   foto a sangre completa) resuelto con la superficie propia de la marca.
+   Por que un panel y no un recorte flotando: en su logotipo el furgon ya sale
+   cortado por el borde del rectangulo amarillo. Recortarlo contra el fondo
+   oscuro dejaba un halo amarillo en cada borde y un corte en el aire; dentro
+   de su propio rectangulo el corte vuelve a leerse como lo que es, el borde
+   de su marca, y no hay mascara que limpiar. */
+.hero-panel {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  margin: 0;              /* <figure> trae margen propio del navegador: 1em 40px */
+  width: 44%;
+  background: var(--amarillo);
+  overflow: hidden;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+}
+/* El furgon sale cortado arriba en el dibujo original. Alineado al borde
+   superior del panel, ese corte deja de flotar: se vuelve un sangrado. */
+.hero-panel img {
+  width: 178%;
+  max-width: none;
+  margin: 0 0 0 4%;
+  flex: none;
+}
+.hero-panel figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.2rem, 2.1vw, 2.2rem);
+  line-height: 0.95;
+  color: var(--azul);
+  padding: 0 clamp(1rem, 2vw, 2rem) clamp(1.4rem, 4vh, 2.8rem) 16%;
+  letter-spacing: -0.01em;
+}
+/* El texto nunca se mete debajo del panel: se le pone techo de ancho en
+   funcion de donde empieza la diagonal. Medido, no a ojo. */
+@media (min-width: 740px) {
+  .hero-rotulo, .hero h1, .hero-bajada, .hero-acciones { max-width: 46%; }
+}
+@media (min-width: 1100px) {
+  .hero-rotulo, .hero h1, .hero-bajada, .hero-acciones { max-width: 54%; }
+}
+@media (max-width: 1099px) {
+  .hero-panel { width: 50%; }
+  .hero-panel img { width: 168%; }
+}
+@media (max-width: 739px) {
+  /* En celular el panel vertical no cabe: el camion pasa a ser una franja
+     baja, detras del bloque de texto, con el mismo amarillo. */
+  /* En celular el camion entero no cabe de pie: pasa a ser una franja baja.
+     El alto de la franja lo manda la foto, no un porcentaje inventado — asi
+     se ve el camion completo y no un primer plano de la cabina. */
+  .hero-panel {
+    top: auto; left: 0; right: 0; bottom: 0;
+    width: 100%; height: auto;
+    clip-path: polygon(0 22%, 100% 0, 100% 100%, 0 100%);
+    justify-content: flex-end;
+  }
+  .hero-panel img { width: 124%; margin: 0 0 0 -12%; }
+  .hero-panel figcaption { display: none; }
+  .hero { justify-content: flex-start; padding-top: calc(var(--nav-h) + 1.2rem); }
+  .hero .envoltura { padding-bottom: 140px; }
+}
+
+.hero-rotulo { display: flex; align-items: center; gap: 0.7rem; margin-bottom: clamp(0.7rem, 1.5vh, 1.5rem); }
+.hero-punto {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--amarillo);
+  animation: latido 2.4s infinite;
+}
+@keyframes latido {
+  0%   { box-shadow: 0 0 0 0 color-mix(in oklch, var(--amarillo) 60%, transparent); }
+  70%  { box-shadow: 0 0 0 9px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.hero h1 { font-size: var(--fs-hero); max-width: 16ch; margin-bottom: clamp(0.6rem, 1.4vh, 1.3rem); }
+/* Dos familias dentro de la misma frase — el recurso de Atelier. Acá la
+   palabra que carga el argumento del negocio va en serif ligera: lo que
+   venden no es el camión, es el cuidado. */
+.hero h1 em {
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--amarillo);
+}
+.hero-bajada {
+  font-size: var(--fs-lead);
+  color: var(--papel-tenue);
+  max-width: 50ch;
+  margin: 0 0 clamp(0.9rem, 2vh, 1.9rem);
+}
+.hero-bajada strong { color: var(--papel); font-weight: 600; }
+.hero-acciones { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+.hero-telefono { font-family: var(--display); font-size: 1.45rem; letter-spacing: 0.02em; }
+
+/* La cinta: último elemento del primer pantallazo. Su alto real cierra la
+   cuenta de 100svh. */
+.cinta {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--borde);
+  background: var(--tinta-2);
+  overflow: hidden;
+  padding: 0.6rem 0;
+}
+.cinta-pista { display: flex; gap: 2.4rem; width: max-content; animation: correr 38s linear infinite; }
+.cinta:hover .cinta-pista { animation-play-state: paused; }
+.cinta-pista span {
+  font-family: var(--display);
+  font-size: 0.98rem;
+  letter-spacing: 0.08em;
+  color: var(--papel-tenue);
+  white-space: nowrap;
+}
+.cinta-pista span::after { content: "·"; margin-left: 2.4rem; color: var(--amarillo); }
+@keyframes correr { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .cinta-pista { animation: none; }
+  .hero-punto { animation: none; }
+}
+
+/* ===========================================================================
+   BLOQUE AMARILLO — su color de marca como superficie, con su propio camión.
+   El camión sangra el borde superior igual que en el logotipo original: así
+   está dibujado, y el calco no se corrige "a favor".
+   =========================================================================== */
+.banda-camion {
+  position: relative;
+  background: var(--amarillo);
+  color: var(--sobre-amarillo);
+  overflow: hidden;
+  padding: clamp(2.6rem, 6vw, 4.2rem) 0 clamp(1.8rem, 4vw, 2.6rem);
+}
+.banda-camion .envoltura { position: relative; z-index: 1; }
+.banda-camion h2 { font-size: var(--fs-h2); max-width: 20ch; }
+.banda-camion p { max-width: 46ch; margin: 0.9rem 0 0; color: color-mix(in oklch, var(--sobre-amarillo) 82%, transparent); }
+.banda-camion .rotulo { color: var(--sobre-amarillo); }
+
+/* CIFRAS — van sobre el amarillo, con el número en azul de marca */
+.cifras { background: var(--amarillo); color: var(--sobre-amarillo); padding: 0 0 clamp(2.4rem, 5vw, 3.6rem); }
+.cifras-grilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.4rem, 4vw, 2.6rem); }
+.cifra b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: var(--fs-cifra);
+  line-height: 0.88;
+  color: var(--azul);
+}
+.cifra span { display: block; margin-top: 0.3rem; font-size: 0.86rem; font-weight: 500; }
+
+/* ===========================================================================
+   SECCIONES
+   =========================================================================== */
+section { padding: clamp(3.4rem, 8vw, 6rem) 0; }
+.seccion-cabeza { max-width: 54ch; margin-bottom: clamp(1.8rem, 4vw, 3rem); }
+.seccion-cabeza h2 { font-size: var(--fs-h2); margin: 0.55rem 0 0.85rem; }
+.seccion-cabeza p { color: var(--papel-tenue); margin: 0; }
+
+/* SERVICIOS — mosaico de alturas desiguales (el recurso de Atelier), nunca
+   tres tarjetas iguales en fila, que es el tell de plantilla de HiperArte §1.
+   El primero pesa más porque es el que de verdad se contrata. */
+.servicios { background: var(--negro); }
+.servicios-mosaico { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.servicio {
+  position: relative;
+  background: var(--tinta);
+  border: 1px solid var(--borde);
+  padding: clamp(1.3rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.25s var(--curva), transform 0.25s var(--curva);
+}
+.servicio:hover { border-color: var(--amarillo); transform: translateY(-2px); }
+.servicio-num { font-family: var(--display); font-size: 0.92rem; color: var(--azul-claro); letter-spacing: 0.1em; }
+.servicio h3 { font-size: clamp(1.25rem, 2.2vw, 1.85rem); }
+.servicio p { margin: 0; color: var(--papel-tenue); font-size: 0.92rem; }
+.servicio-precio {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--borde);
+  font-family: var(--display);
+  font-size: 1.45rem;
+  color: var(--amarillo);
+}
+.servicio-precio small {
+  display: block;
+  font-family: var(--texto);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--papel-tenue);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.servicio-incluye {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.42rem;
+}
+.servicio-incluye li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.89rem;
+  color: var(--papel-tenue);
+}
+.servicio-incluye li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.62em;
+  width: 7px; height: 2px;
+  background: var(--amarillo);
+}
+
+/* El quinto servicio cierra el mosaico a lo ancho: en vez de dejar dos huecos
+   en la ultima fila, se tumba y pone el precio al costado. */
+.servicio--fila { gap: 1rem; }
+@media (min-width: 960px) {
+  .servicio--fila { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .servicio--fila > div:first-child { max-width: 46ch; }
+  .servicio--fila .servicio-precio { margin: 0; padding-top: 0; border-top: 0; text-align: right; flex: 0 0 auto; }
+  .servicio--fila .servicio-precio small { text-align: right; }
+}
+
+.nota-precio {
+  margin-top: 1.4rem;
+  font-size: 0.82rem;
+  color: var(--papel-tenue);
+  border-left: 2px solid var(--amarillo);
+  padding-left: 0.9rem;
+  max-width: 60ch;
+}
+
+/* PASOS — sobre el azul de marca */
+.pasos-bloque { background: var(--azul); }
+.pasos-bloque .rotulo { color: color-mix(in oklch, var(--papel) 78%, transparent); }
+.pasos-bloque .seccion-cabeza p { color: color-mix(in oklch, var(--papel) 82%, transparent); }
+.pasos { display: grid; grid-template-columns: 1fr; gap: 1.6rem; counter-reset: paso; }
+.paso { position: relative; padding-left: 3.3rem; }
+.paso::before {
+  counter-increment: paso;
+  content: counter(paso);
+  position: absolute;
+  left: 0; top: -0.4rem;
+  font-family: var(--display);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: color-mix(in oklch, var(--amarillo) 85%, transparent);
+}
+.paso h3 { font-size: 1.2rem; margin-bottom: 0.25rem; }
+.paso p { margin: 0; color: color-mix(in oklch, var(--papel) 82%, transparent); font-size: 0.92rem; }
+
+/* RESEÑAS — las de verdad, con nombre y apellido. Nada inventado. */
+.resenas-grilla { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.resena {
+  background: var(--tinta-2);
+  border: 1px solid var(--borde);
+  padding: clamp(1.2rem, 3vw, 1.9rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.resena--respuesta { background: transparent; border-style: dashed; }
+/* La respuesta del dueno no es una resena mas: cierra el bloque a lo ancho.
+   Asi no queda una tarjeta huerfana en la ultima fila. */
+@media (min-width: 960px) {
+  .resena--respuesta {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.4rem;
+  }
+  .resena--respuesta p { flex: 1; }
+  .resena--respuesta .resena-pie { margin: 0; flex: 0 0 auto; text-align: right; }
+}
+.resena-estrellas { color: var(--amarillo); font-size: 0.9rem; letter-spacing: 0.12em; }
+.resena p { margin: 0; font-size: 0.94rem; }
+.resena-pie { margin-top: auto; font-size: 0.79rem; color: var(--papel-tenue); }
+.resena-pie b { display: block; color: var(--papel); font-weight: 600; font-size: 0.87rem; }
+.google-sello { display: block; font-size: 0.82rem; color: var(--papel-tenue); margin-top: 1.3rem; }
+.google-sello b { color: var(--papel); }
+
+/* COBERTURA */
+.cobertura-caja { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--borde); border: 1px solid var(--borde); }
+.cobertura-caja > div { background: var(--tinta); padding: clamp(1.2rem, 3vw, 1.9rem); }
+.cobertura-caja h3 { font-size: 1.12rem; margin-bottom: 0.35rem; }
+.cobertura-caja p { margin: 0; color: var(--papel-tenue); font-size: 0.92rem; }
+
+/* CIERRE */
+.cierre { text-align: center; background: var(--negro); }
+.cierre h2 { font-size: var(--fs-h2); margin-bottom: 0.9rem; }
+.cierre h2 em { font-family: var(--serif); font-style: normal; font-weight: 300; text-transform: none; color: var(--amarillo); }
+.cierre p { color: var(--papel-tenue); max-width: 46ch; margin: 0 auto 1.7rem; }
+
+/* ===========================================================================
+   PIE BLANCO — el único quiebre total de contraste, reservado al cierre.
+   Es el recurso de Atelier y acá además le devuelve al logotipo el fondo
+   claro donde mejor se lee.
+   =========================================================================== */
+footer { background: var(--papel); color: var(--sobre-amarillo); padding: clamp(2.6rem, 6vw, 4rem) 0 1.8rem; }
+.pie-top { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+.pie-marca img { width: 230px; height: auto; margin-bottom: 0.9rem; }
+.pie-marca p { font-size: 0.9rem; margin: 0; max-width: 38ch; color: color-mix(in oklch, var(--sobre-amarillo) 78%, transparent); }
+.pie-col h4 { font-family: var(--display); font-size: 1.05rem; text-transform: uppercase; margin: 0 0 0.6rem; }
+.pie-col a, .pie-col span { display: block; font-size: 0.9rem; margin-bottom: 0.3rem; color: color-mix(in oklch, var(--sobre-amarillo) 78%, transparent); }
+.pie-col a:hover { color: var(--azul); }
+.pie-abajo {
+  margin-top: 2.2rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid color-mix(in oklch, var(--sobre-amarillo) 18%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  justify-content: space-between;
+  font-size: 0.79rem;
+  color: color-mix(in oklch, var(--sobre-amarillo) 65%, transparent);
+  padding-right: 9rem;   /* el boton flotante vive en esa esquina */
+}
+
+/* Botón flotante: en un oficio el contacto no se busca, se tropieza. */
+.flotante {
+  position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 70;
+  box-shadow: 0 10px 28px oklch(0.1 0.04 252.8 / 0.5);
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity 0.3s var(--curva), transform 0.3s var(--curva), visibility 0.3s;
+}
+.flotante.visible { opacity: 1; visibility: visible; transform: none; }
+
+/* ===========================================================================
+   ESCALONES
+   =========================================================================== */
+@media (min-width: 680px) {
+  .cifras-grilla { grid-template-columns: repeat(4, 1fr); }
+  .pasos { grid-template-columns: repeat(3, 1fr); }
+  .cobertura-caja { grid-template-columns: repeat(3, 1fr); }
+  .resenas-grilla { grid-template-columns: repeat(2, 1fr); }
+  .pie-top { grid-template-columns: 1.6fr 1fr 1fr; }
+}
+
+@media (min-width: 960px) {
+  .marca-enlaces { display: flex; }
+  .marca .boton { margin-left: 0; }
+
+  /* EL MOSAICO DESIGUAL — tres columnas, alturas distintas por fila,
+     calcadas del escalonado de Atelier. Ninguna tarjeta mide lo mismo
+     que su vecina. */
+  .servicios-mosaico {
+    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-auto-rows: minmax(210px, auto);
+  }
+  .servicio:nth-child(1) { grid-row: span 2; }
+  .servicio:nth-child(4) { grid-column: span 2; }
+  .servicio:nth-child(5) { grid-column: 1 / -1; }
+
+  .resenas-grilla { grid-template-columns: repeat(3, 1fr); }
+  .resena:nth-child(2) { grid-row: span 2; }
+}
+
+/* ===========================================================================
+   TECHO DE ANCHO DEL TEXTO DEL HERO — va al final a proposito: tiene que
+   ganarle a los max-width en ch de los bloques de arriba. Sin esto, la bajada
+   se mete por debajo del panel amarillo en 1024 y 1366. Medido con navegador.
+   =========================================================================== */
+@media (min-width: 740px) {
+  .hero .hero-rotulo,
+  .hero h1,
+  .hero .hero-bajada,
+  .hero .hero-acciones { max-width: 44%; }
+}
+@media (min-width: 1100px) {
+  .hero .hero-rotulo,
+  .hero h1,
+  .hero .hero-bajada,
+  .hero .hero-acciones { max-width: 50%; }
+}
