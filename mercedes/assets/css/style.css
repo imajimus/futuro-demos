@@ -117,10 +117,15 @@ p { margin: 0 0 1em; }
 .progress-bar { height: 6px; background: var(--color-accent); width: 0%; }
 
 /* ============================================================
-   1 · INTRO — pantalla completa, logo centrado + línea de scroll
-   El original cierra su min-height:100vh exacto en el borde: el logo
-   centrado + la línea de 50vh + el label caben siempre dentro del
-   viewport porque la línea se calcula en vh, no en px fijos.
+   1 · INTRO — pantalla completa, SOLO el logo (calco real del
+   original). Jim, 9-dic: "si es que es minimalista la referencia,
+   cálcala". Medido con Playwright headless sobre el original
+   publicado a 1280×800: el logo ocupa 37.5% del alto, con 25.6% de
+   aire arriba y 36.9% abajo (queda por ENCIMA del centro, no al
+   medio exacto). Por eso NO se usa justify-content:center (eso
+   daría el mismo aire arriba y abajo) — se posiciona con
+   padding-top proporcional en vh y se deja que el resto del alto
+   fluya solo, abajo, como en el original.
    ============================================================ */
 .intro {
   position: relative;
@@ -129,20 +134,24 @@ p { margin: 0 0 1em; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  /* 27vh ≈ el 25.6% de aire superior medido en el original, redondeado
+     hacia la proporción de un logo ancho (wordmark) en vez de un ícono
+     circular — mismo principio (asimetría), no el mismo pixel. */
+  padding-top: 27vh;
   /* Pedido de Jim 8-dic: portada en el azul oscuro "súper elegante" que ya
-     usa el footer (--color-accent), no en crema. Minimalista: logo + claim +
-     proof + CTA, nada más — no amontonar la primera impresión. */
+     usa el footer (--color-accent), no en crema. Minimalista: SOLO el
+     logo — nada más en la primera impresión. */
   background: var(--color-accent);
   overflow: hidden;
   text-align: center;
-  padding: 90px 24px 0;
+  padding-left: 24px;
+  padding-right: 24px;
 }
 .intro__content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(14px, 3vh, 26px);
   max-width: 720px;
 }
 .intro__wordmark {
@@ -152,9 +161,36 @@ p { margin: 0 0 1em; }
   gap: 10px;
 }
 .intro__wordmark img {
-  width: clamp(240px, 48vw, 520px);
+  /* Más chico que antes (era 48vw/520px): con el logo solo en pantalla,
+     no necesita cargar tanto peso visual — el aire alrededor ES el
+     diseño, igual que en el original. Con esta ancho el alto del logo
+     nunca pasa de ~20% del viewport (tope pedido: máx 1/3). */
+  width: clamp(200px, 34vw, 460px);
   height: auto;
   display: block;
+}
+/* ============================================================
+   1.5 · CLAIM — segunda pantalla (titular + dirección/años + CTA,
+   bajados de la portada). Mismo fondo oscuro que el intro: se lee
+   como continuación del mismo momento de apertura, no un salto.
+   ============================================================ */
+.intro-claim {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent);
+  overflow: hidden;
+  text-align: center;
+  padding: 90px 24px;
+}
+.intro-claim__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 3vh, 26px);
+  max-width: 720px;
 }
 .intro__claim {
   font-size: clamp(1.8rem, 6vw, 4.2rem);
@@ -178,76 +214,23 @@ p { margin: 0 0 1em; }
 .intro__proof-dot { opacity: .5; }
 .intro__cta { margin-top: 2px; }
 /* El botón por defecto (.btn) es fondo --color-accent — invisible sobre un
-   fondo del mismo color. Se invierte SOLO acá: botón claro, texto oscuro. */
-.intro .btn {
+   fondo del mismo color. Se invierte SOLO acá: botón claro, texto oscuro.
+   Aplica en las dos pantallas oscuras (intro ya no lleva botón, pero se
+   deja el selector por si vuelve a necesitarse ahí). */
+.intro .btn, .intro-claim .btn {
   background: var(--color-ink-on-primary);
   color: var(--color-accent);
   border-color: var(--color-ink-on-primary);
 }
-.intro .btn:hover {
+.intro .btn:hover, .intro-claim .btn:hover {
   background: transparent;
   color: var(--color-ink-on-primary) !important;
   border-color: var(--color-ink-on-primary);
 }
 @media only screen and (max-width: 520px) {
-  .intro { padding-top: 60px; }
-  .intro__content { gap: 12px; }
+  .intro-claim { padding: 60px 24px; }
+  .intro-claim__content { gap: 12px; }
   .intro__proof { font-size: 12px; }
-}
-
-/* indicador de scroll: línea vertical que se "dibuja" infinito (elasticus) */
-#scroll-wrapper {
-  position: absolute;
-  inset: 0;
-  display: table;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-#scroll-wrapper-inner {
-  display: table-cell;
-  vertical-align: bottom;
-  width: 100%; height: 100%;
-}
-#scroll-down {
-  display: block;
-  position: relative;
-  padding-top: 110px;
-  text-align: center;
-}
-#scroll-title {
-  font-family: var(--font-ui);
-  letter-spacing: 0.35em;
-  font-size: 11px;
-  font-weight: 600;
-  /* antes --color-accent: mismo tono que el nuevo fondo oscuro, invisible */
-  color: var(--color-ink-on-primary);
-  opacity: .8;
-  text-transform: uppercase;
-}
-#scroll-down::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 50%;
-  margin-left: -1px;
-  width: 2px;
-  height: 46vh;
-  background: var(--color-ink-on-primary);
-  opacity: .7;
-  animation: elasticus 3.9s cubic-bezier(1,0,0,1) infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  #scroll-down::before { animation: none; transform: scale(1,1); }
-}
-@keyframes elasticus {
-  0%   { transform-origin: 0% 0%;   transform: scale(1,0); }
-  50%  { transform-origin: 0% 0%;   transform: scale(1,1); }
-  50.1%{ transform-origin: 0% 100%; transform: scale(1,1); }
-  100% { transform-origin: 0% 100%; transform: scale(1,0); }
-}
-@media only screen and (max-width: 768px) {
-  #scroll-down::before { height: 240px; }
-  #scroll-title { font-size: 9px; }
 }
 
 /* ============================================================

@@ -91,7 +91,18 @@ html.fp-bloqueado{overflow:hidden}
 </div>
 
 <!-- ============================================================
-     1 · INTRO — pantalla completa, logo centrado + línea de scroll
+     1 · INTRO — pantalla completa, SOLO el logo (calco real de
+     theolly.it). Jim, 9-dic: "si es que es minimalista la referencia,
+     cálcala. No tienes que meter todo en la primera impresión" — la
+     referencia tiene un único elemento en su primera pantalla (el logo
+     circular + aire), nada de titular/dirección/botón/"desliza".
+     "DESDE 1992" no cuenta como segundo elemento: va HORNEADO dentro
+     del propio PNG (logo-mercedes-paper.png), no es texto aparte.
+     Medido con Playwright headless sobre el original publicado
+     (1280×800): el logo ocupa 37.5% del alto, con 25.6% de aire
+     arriba y 36.9% abajo — queda un poco por ENCIMA del centro, no
+     exacto a la mitad. Por eso NO se centra parejo: se posiciona con
+     padding-top proporcional (ver .intro en style.css).
      ============================================================ -->
 <section class="intro" id="intro">
   <div class="intro__content">
@@ -101,13 +112,23 @@ html.fp-bloqueado{overflow:hidden}
            "paper" (letras claras), igual que al pie — no uno nuevo. -->
       <img src="assets/img/logo-mercedes-paper.png?v=e374ae64" alt="Mercedes — Desde 1992" width="1350" height="383">
     </div>
-    <!-- Decisión de Jim: el intro SÍ lleva titular (no se queda mudo como
-         theolly.it) porque a diferencia de ellos, a Mercedes la encuentra
-         gente que no la busca por nombre. Sin líder verificable en ningún
-         ranking, el superlativo se sostiene en los activos reales: 34 años
-         en Jr. Arequipa 144. Replanteo 8-dic: el proof pill ya NO finge un
-         4.9/182 de Google (no se pudo verificar, BRIEF.md) — ahora es solo
-         dirección + años, lo único que la primera pantalla necesita. -->
+  </div>
+</section>
+
+<!-- ============================================================
+     1.5 · CLAIM — segunda pantalla. Nada de lo que tenía la portada
+     se borró: el titular, la dirección y el botón de pedido se
+     mudaron acá, con su propio respiro, un scroll después del logo.
+     Decisión de Jim: el sitio SÍ lleva titular (no se queda mudo como
+     theolly.it) porque a diferencia de ellos, a Mercedes la encuentra
+     gente que no la busca por nombre. Sin líder verificable en ningún
+     ranking, el superlativo se sostiene en los activos reales: 34 años
+     en Jr. Arequipa 144. El proof pill ya NO finge un 4.9/182 de
+     Google (no se pudo verificar, BRIEF.md) — ahora es solo
+     dirección + años.
+     ============================================================ -->
+<section class="intro-claim" id="introClaim">
+  <div class="intro-claim__content">
     <h1 class="intro__claim">La pastelería más querida de Puno</h1>
     <div class="intro__proof">
       <span>Jr. Arequipa 144, Puno</span>
@@ -115,13 +136,6 @@ html.fp-bloqueado{overflow:hidden}
       <span>34 años horneando</span>
     </div>
     <a href="#local" class="btn intro__cta">Haz tu pedido</a>
-  </div>
-  <div id="scroll-wrapper" aria-hidden="true">
-    <div id="scroll-wrapper-inner">
-      <div id="scroll-down">
-        <span id="scroll-title">Desliza</span>
-      </div>
-    </div>
   </div>
 </section>
 
