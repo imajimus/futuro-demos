@@ -1,0 +1,575 @@
+/* =====================================================================
+   CARLOS EDU — TRAINER · Gimnasio Enzo, San Borja
+   Calco de thebodycoach.com (Joe Wicks) + sección "Real Results" calcada
+   de jillianmichaels.com. Ver /calcar (skill) para el método completo.
+   ===================================================================== */
+
+/* ---------- 1 · TIPOGRAFÍA ----------
+   🔴 FIX 2026-12-08: el intento anterior se cortó por cuota habiendo YA descargado
+   los binarios .woff2 de "Obviously" y "QanelasSoft" — ambas son fuentes COMERCIALES
+   con licencia pagada de thebodycoach.com, no freeware. Usar esos archivos en
+   producción es robo de licencia, no "réplica visual" (la Doctrina HiperArte permite
+   calcar estilo, nunca redistribuir el binario pagado de un tercero). Reemplazadas por
+   Archivo Black + Archivo (Google Fonts, SIL OFL, gratis): misma energía grotesca/bold
+   atlética que "Obviously", mismo rol de display+body que la pareja original. Cargadas
+   vía <link> en el <head> (ver index.html) — cero archivo local, cero riesgo legal. */
+/* Acento editorial — SOLO para el H2 de "Personas Reales. Resultados Reales." (calco de jillianmichaels.com) */
+@font-face{font-display:swap;font-family:"DM Serif Display";font-style:normal;font-weight:400;
+  src:url(../assets/fonts/DMSerifDisplay-Regular.woff2) format("woff2")}
+@font-face{font-display:swap;font-family:"DM Serif Display";font-style:italic;font-weight:400;
+  src:url(../assets/fonts/DMSerifDisplay-Italic.woff2) format("woff2")}
+
+/* ---------- 2 · TOKENS ----------
+   Paleta derivada del rojo de marca #FF3855 (muestreado de isotipo.jpg con
+   `magick -crop 20x20+5+5 +repage -resize 1x1 -format "%[hex:p{0,0}]"`, ver /calcar paso 3).
+   El cobalt #0053c7 del original queda 100% reemplazado. Proporción declarada:
+   ~65% rojo (marca, fondos grandes, hero, nav, botones) · 20% zest/verde-lima SIN TOCAR
+   (acento secundario — Jim validó que el verde del original funciona también con el rojo,
+   newsletter y aro de stats) · 15% aqua/blush (rotación de íconos de stats, intactos del original).
+   --rojo-500 es el hex exacto de marca (úsalo en superficies grandes / headlines).
+   --rojo-600 es el primero que pasa AA (4.62:1) con texto blanco encima — úsalo en
+   botones, nav y cualquier texto pequeño sobre rojo. --rojo-700 (5.86:1 blanco / 5.11:1
+   sobre zest) es el hover y el texto sobre la tarjeta verde. Ver tabla completa abajo. */
+:root{
+  --font-heading:"Archivo Black",Helvetica,Arial,sans-serif;
+  --font-body:Archivo,Helvetica,Arial,sans-serif;
+  --font-editorial:"DM Serif Display",Georgia,serif;
+  --page-gutter:1.5rem;
+  --page-max-inline-size:80rem;
+  --page-max-inline-size-narrow:55rem;
+  --radius-8:0.5rem;--radius-12:0.75rem;--radius-16:1rem;--radius-24:1.5rem;--radius-32:2rem;--radius-40:2.5rem;
+
+  --neutral-50:#f6f9fd;--neutral-100:#edf3fb;--neutral-200:#e6eef9;--neutral-300:#dce6f5;
+  --neutral-400:#b2c2d9;--neutral-500:#60769a;--neutral-600:#38567d;--neutral-700:#38567d;
+  --neutral-800:#2f4b73;--neutral-900:#112b51;--neutral-950:#00193c;
+
+  /* ROJO — 🔴 FIX Jim 2026-12-08 (orden directa): "matchear el color de la barra (rojizo suave)
+     con el rojo del tema". Causa raíz medida con getComputedStyle en vivo: el nav usaba --rojo-500
+     (H=19.2°, el tono EXACTO del isotipo) mientras botones/hero/tarjetas usaban --rojo-600, que
+     en la versión anterior NO era el mismo matiz — era un rojo recalculado a mano (H=25.9°, ~7°
+     más naranja) solo para forzar el contraste AA. Dos matices distintos, no una familia — por
+     eso se leían como dos marcas. REGLA INSTALADA A FUTURO (pedida explícita): --rojo-500 es la
+     ÚNICA fuente (el hex exacto muestreado del isotipo); TODO el resto del rango se DERIVA de ella
+     con oklch(from ...) variando SOLO lightness — nunca el matiz (H) ni el chroma (C). Un cambio
+     de marca futuro (otro deporte, otro color) solo toca --rojo-500 y el rango entero se
+     recalcula solo, sin retocar un hex a mano nunca más. Fallback estático (navegadores sin
+     relative color syntax — Safari <16.4/Chrome <119/Firefox <128, residual en 2026) abajo. */
+  --rojo-500:#FF3855; /* marca exacta, muestreada del isotipo — única fuente de todo el rango */
+  --rojo-50:#FFEFEF;--rojo-100:#FFD4D3;--rojo-200:#FFB0B1;--rojo-300:#FF848B;--rojo-400:#FF5569;
+  --rojo-600:#DB0039; /* L.56, mismo H/C que marca — AA vs blanco: 5.16:1 */
+  --rojo-700:#C10024; /* L.49 — AA vs blanco: 6.38:1 */
+  --rojo-800:#A8000E;--rojo-900:#8E0000;--rojo-950:#710000;
+  /* 🔼 derivación real — se activa sola si el navegador soporta relative color syntax (OKLCH),
+     pisa los hex estáticos de arriba sin tocarlos (son el fallback, no se borran). */
+  @supports (color:oklch(from red l c h)){
+    --rojo-50:oklch(from var(--rojo-500) 0.97 calc(c*0.10) h);
+    --rojo-100:oklch(from var(--rojo-500) 0.92 calc(c*0.28) h);
+    --rojo-200:oklch(from var(--rojo-500) 0.86 calc(c*0.52) h);
+    --rojo-300:oklch(from var(--rojo-500) 0.79 calc(c*0.78) h);
+    --rojo-400:oklch(from var(--rojo-500) 0.72 calc(c*0.98) h);
+    --rojo-600:oklch(from var(--rojo-500) 0.56 c h);
+    --rojo-700:oklch(from var(--rojo-500) 0.49 c h);
+    --rojo-800:oklch(from var(--rojo-500) 0.42 c h);
+    --rojo-900:oklch(from var(--rojo-500) 0.35 c h);
+    --rojo-950:oklch(from var(--rojo-500) 0.27 c h);
+  }
+
+  /* Zest/aqua/blush — SIN TOCAR, del original. Siguen funcionando con el rojo. */
+  --zest-50:#f7ffe9;--zest-100:#eeffcd;--zest-200:#e4ffa9;--zest-300:#dcff8e;--zest-400:#d9fe7a;
+  --zest-500:#d7fd8c;--zest-600:#bae86b;--zest-700:#96c14d;--zest-800:#729a38;--zest-900:#4e6e27;--zest-950:#304717;
+  --blush-50:#fffbfb;--blush-100:#fcefee;--blush-200:#ffe2e2;--blush-300:#ffdbdb;--blush-400:#fcd0d0;
+  --blush-500:#f6c9c7;--blush-600:#b396a7;--blush-700:#77688e;--blush-800:#665b81;--blush-900:#5b527b;--blush-950:#574b73;
+  --aqua-50:#c6fbff;--aqua-100:#acf2f8;--aqua-200:#8aeaf2;--aqua-300:#66e2e9;--aqua-400:#3edae2;
+  --aqua-500:#00cfda;--aqua-600:#25b6c8;--aqua-700:#008a9d;--aqua-800:#176c8f;--aqua-900:#0c5a7b;--aqua-950:#075070;
+}
+@media (min-width:48rem){:root{--page-gutter:2rem}}
+
+/* ---------- 3 · RESET + BASE ---------- */
+*{box-sizing:border-box}
+html{font-size:100%;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:#fff;color:var(--neutral-900);font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,h4{margin:0;font-family:var(--font-heading);font-weight:500}
+button{font:inherit}
+
+/* 🔴 Único punto del original con prefers-reduced-motion: el hover de tarjetas.
+   Lo extendemos a TODAS las transiciones del sitio — es la única mejora sobre
+   la referencia que nos permite el método (ver /calcar paso 7). */
+*{transition:none !important}
+@media (prefers-reduced-motion:no-preference){
+  a,button,.tarjeta,.stack::before,.stack::after,.hamburger-inner,.menu-overlay,.menu-panel,
+  .faq-icon,.carousel-arrow,.nav-pill,.stat-icon,.coach-cta,.card-stack .tarjeta,
+  [data-anim]{transition-property:transform,box-shadow,opacity,background-color,color !important}
+  a{transition-duration:.2s !important}
+  button{transition-duration:.2s !important}
+  .tarjeta{transition-duration:.2s !important}
+  .card-stack::before,.card-stack::after{transition-duration:.2s !important}
+  .hamburger-inner{transition-duration:.22s !important}
+  .menu-overlay,.menu-panel{transition-duration:.22s !important}
+  .faq-icon{transition-duration:.2s !important}
+}
+
+.page-width{width:100%;margin-inline:auto;max-width:var(--page-max-inline-size);padding-inline:var(--page-gutter)}
+.page-width--narrow{max-width:var(--page-max-inline-size-narrow)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 4 · TIPOGRAFÍA — escala (idéntica al original, Text-module) ---------- */
+.texto{font-family:var(--font-body)}
+.texto-xs{font-size:.9375rem;letter-spacing:.01406rem;line-height:1.45}
+.texto-sm{font-size:1rem;letter-spacing:.005rem;line-height:1.4}
+.texto-md{font-size:1.125rem;line-height:1.4}
+.peso-300{font-weight:300}.peso-400{font-weight:400}.peso-500{font-weight:500}.peso-600{font-weight:600}
+@media (min-width:64rem){
+  .texto-xs{font-size:1.05rem;letter-spacing:.01688rem}
+  .texto-sm{font-size:1.15rem;letter-spacing:.00625rem}
+  .texto-md{font-size:1.35rem}
+}
+@media (min-width:90rem){
+  .texto-xs{font-size:1.125rem}
+  .texto-sm{font-size:1.25rem}
+  .texto-md{font-size:1.4375rem}
+}
+h1,.h1{font-size:2rem;letter-spacing:-.02rem;line-height:1.1}
+h2,.h2{font-size:1.75rem;letter-spacing:-.0175rem;line-height:1.15}
+h3,.h3{font-size:1.5rem;line-height:1.12}
+h4,.h4{font-size:1.125rem;line-height:1.25}
+@media (min-width:64rem){
+  h1,.h1{font-size:3.125rem;letter-spacing:-.03125rem}
+  h2,.h2{font-size:2rem;letter-spacing:-.0275rem}
+  h3,.h3{font-size:1.875rem}
+  h4,.h4{font-size:1.5rem}
+}
+@media (min-width:90rem){h2,.h2{font-size:2.5rem}}
+
+/* ---------- 5 · BOTONES ---------- */
+.boton{align-items:center;appearance:none;background:var(--rojo-600);border:none;color:#fff;
+  cursor:pointer;display:inline-flex;font-family:var(--font-body);font-size:.875rem;font-weight:600;
+  gap:.5rem;justify-content:center;letter-spacing:.12em;line-height:1;padding-block:.75rem;
+  padding-inline:1.25rem;text-decoration:none;text-transform:uppercase;border-radius:3.5rem}
+.boton:hover,.boton:active{background:var(--rojo-700)}
+.boton:focus-visible{outline:2px solid var(--rojo-500);outline-offset:2px}
+.boton--zest{background:var(--zest-500);color:var(--rojo-700)}
+.boton--zest:hover{background:var(--zest-600)}
+.boton--secundario{background:var(--rojo-50);color:var(--rojo-600)}
+.boton--outline{border:.125rem solid var(--rojo-600);color:var(--rojo-600);background:transparent;
+  line-height:2.75rem;padding:0 1.75rem;border-radius:3.75rem}
+
+/* ---------- 6 · NAV ---------- */
+/* 🔴 FIX Jim 2026-12-08 #1 (orden directa, verbatim): "REGRESA A LA CABECERA ROJA". El degradado
+   azul→rojo del intento anterior era criterio no pedido — se revierte a rojo de marca sólido,
+   sin discusión. Sigue sólida (eso NO se toca); lo que cambia es el matiz exacto, ver FIX #2. */
+/* 🔴 FIX Jim 2026-12-08 #2 (orden directa, verbatim): "matchear el color de la barra con el rojo
+   del tema". Medido en vivo (getComputedStyle, 1440×900): el nav usaba --rojo-500 (#FF3855, el
+   tono EXACTO del isotipo, L.66) mientras botones/hero/tarjetas usaban --rojo-600 — que ya no es
+   el mismo matiz tras el hue-lock de arriba, pero SIGUE siendo un paso más oscuro (L.56). Puestos
+   uno junto al otro (nav arriba del hero) se leían como dos rojos. Se unifica el nav al MISMO
+   paso que usa el resto del tema (--rojo-600) — cero salto de color entre la barra y el resto. */
+.nav{background:var(--rojo-600);position:sticky;top:0;z-index:10}
+.nav-lista{align-items:center;display:flex;list-style:none;margin:0;padding:0;color:#fff;height:4.75rem}
+@media (min-width:48rem){.nav-lista{height:6rem}}
+.nav-logo{margin-right:auto;z-index:10;display:flex;align-items:center}
+.nav-item{display:none}
+@media (min-width:48rem){.nav-item{display:inline-flex}}
+.nav-item a{text-decoration:none;font-size:.875rem;font-weight:500;letter-spacing:.02em;margin-inline:.9rem;white-space:nowrap}
+.nav-item a:hover{text-decoration:underline}
+.nav-burger{display:inline-flex;margin-left:1rem}
+@media (min-width:48rem){.nav-burger{display:none}}
+.hamburger{background:transparent;border:0;color:#fff;cursor:pointer;padding:.5rem;display:inline-block}
+.hamburger-box{display:inline-block;height:21px;position:relative;width:28px}
+.hamburger-inner,.hamburger-inner::before,.hamburger-inner::after{background:#fff;border-radius:4px;
+  height:2px;position:absolute;width:28px;transition-duration:.15s}
+.hamburger-inner{top:50%;margin-top:-1px}
+.hamburger-inner::before{content:"";top:-8px}
+.hamburger-inner::after{content:"";top:8px}
+.hamburger.is-active .hamburger-inner{background:transparent}
+.hamburger.is-active .hamburger-inner::before{transform:translateY(8px) rotate(45deg)}
+.hamburger.is-active .hamburger-inner::after{transform:translateY(-8px) rotate(-45deg)}
+
+.menu-overlay{background:rgba(24,51,91,.5);height:0;left:0;opacity:0;overflow:hidden;position:fixed;
+  top:0;width:100%;z-index:15;pointer-events:none}
+.menu-overlay.is-open{height:100vh;opacity:1;pointer-events:auto}
+.menu-panel{background:#fff;padding:5.25rem 2rem 2.625rem;position:absolute;top:0;right:0;height:100vh;
+  width:min(22rem,85vw);transform:translateX(100%);box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+.menu-overlay.is-open .menu-panel{transform:translateX(0)}
+.menu-panel a{display:block;padding:.75rem 0;font-size:1.125rem;color:var(--neutral-900);text-decoration:none;font-weight:500}
+.menu-panel .boton{margin-top:1rem}
+.menu-close{position:absolute;top:1.75rem;right:1.75rem;background:none;border:0;cursor:pointer;color:var(--neutral-900)}
+
+/* ---------- 7 · LOGOTIPO — lockup tipográfico (NUNCA imagen pegada) ----------
+   Composición calcada de emilyskyefit.com: palabra arriba-izq / palabra abajo-izq
+   + isotipo centrado + palabra a la derecha. Texto real (editable), no imagen plana. */
+.logo-lockup{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:.5rem;text-decoration:none}
+.logo-palabras{display:flex;flex-direction:column;line-height:.82;text-align:right}
+.logo-palabras span{font-family:var(--font-heading);font-weight:900;font-style:normal;
+  font-size:1.05rem;letter-spacing:-.01em;color:#fff}
+.logo-badge{width:2.35rem;height:2.35rem;flex-shrink:0}
+.logo-badge img{width:100%;height:100%}
+/* 🔴 FIX Jim: "Trainer" casi al mismo peso que "Carlos Edu" (balance de la composición,
+   antes era 500/.78rem contra 900/1.05rem — se leía como subtítulo, no como 3ª palabra
+   del lockup). Mismo family/weight-black, tamaño a 90% del lockup, sin tracking que lo adelgace. */
+.logo-trainer{font-family:var(--font-heading);font-weight:900;font-size:.98rem;letter-spacing:.01em;
+  text-transform:uppercase;color:#fff;writing-mode:horizontal-tb;line-height:.82}
+.nav .logo-palabras span,.nav .logo-trainer{color:#fff}
+.footer-logo .logo-palabras span,.footer-logo .logo-trainer{color:#fff}
+.footer-logo .logo-badge{width:3rem;height:3rem}
+/* Mismo lockup exacto del nav, solo +escala (badge 2.35rem→3rem): nunca una versión recortada. */
+.footer-logo .logo-palabras span{font-size:1.3rem}
+.footer-logo .logo-trainer{font-size:1.2rem}
+
+/* ---------- 8 · HERO ---------- */
+.hero{background:linear-gradient(180deg,var(--rojo-600),var(--rojo-600) 50%,transparent 0,transparent);
+  display:grid;margin-bottom:2.75rem;overflow:hidden;position:relative}
+@media (min-width:48rem){.hero{margin-bottom:4.5rem}}
+/* 🔴 FIX Jim (dictado para TODA la fábrica, 2026-12-08): "el primer pantallazo tiene que caber
+   entero en cualquier pantalla, sin cortar ni una palabra y sin que el usuario baje el zoom."
+   El alto fijo de antes (ej. 50rem a ≥90rem) solo calzaba en UN viewport probado (1440×900, ver
+   el comentario viejo "896 vs 900"); en cualquier pantalla más BAJA (1366×768, 1280×720 — laptops
+   comunes, NO exóticas) nav+hero sumaban más que el alto real y el primer pantallazo se cortaba.
+   Se reemplaza el rem fijo por clamp(piso, 100svh − alto del nav, techo): 100svh (small viewport
+   height, cuenta la barra del navegador en móvil) MENOS el alto real del nav en cada breakpoint
+   = nav+hero ocupan EXACTO 100svh — nunca más. El techo es el valor viejo (nunca crece más de lo
+   que ya se veía bien); el piso evita que una pantalla rarísima lo aplaste. Medido con Playwright
+   en 1440×900 / 1440×800 / 1366×768 / 1280×720 / 390×844 — los 5 calzan, ver tabla del reporte. */
+.hero-imagen{grid-area:1/1;height:clamp(24rem,calc(100svh - 4.75rem),38.25rem);border-radius:2rem;overflow:hidden;position:relative}
+@media (min-width:48rem){.hero-imagen{height:clamp(26rem,calc(100svh - 6rem),37.5rem);border-radius:3.75rem}}
+@media (min-width:64rem){.hero-imagen{height:clamp(28rem,calc(100svh - 6rem),43.75rem)}}
+@media (min-width:90rem){.hero-imagen{height:clamp(28rem,calc(100svh - 6rem),50rem)}}
+.hero-imagen picture,.hero-imagen img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+/* 🔴 FIX Jim 2026-12-08 (orden directa, verbatim): "NO INVENTES POSICIONES, PONLAS EXACTAMENTE
+   DONDE ESTABA LA REFERENCIA ORIGINAL. NO PUEDES TAPAR NI EL ROSTRO NI EL CUERPO." Medido en vivo
+   con Playwright sobre thebodycoach.com (1440×900 y 390×844): el bloque de texto vive ARRIBA,
+   sobre la pared clara del encuadre (H1 a 18.9% del viewport desktop / 13.7% mobile), el sujeto
+   ocupa la mitad inferior. El intento anterior lo anclaba ABAJO (align-self:end) — justo la
+   posición opuesta a la referencia, y por eso el texto terminaba encima de la cara. Se revierte
+   a align-self:start + padding-top calibrado al mismo offset medido. La referencia NO tiene scrim
+   ni sombra: el texto va directo sobre la pared, en rojo de marca oscuro (--rojo-700, 5.86:1 AA)
+   en vez de blanco — mismo truco que el original (azul oscuro sobre pared clara, cero overlay). */
+.hero-contenido{align-items:center;color:var(--rojo-700);display:flex;flex-direction:column;gap:.3rem;
+  grid-area:1/1;align-self:start;justify-self:center;max-width:min(100%,35rem);padding:2.5rem 2rem 0;
+  position:relative;text-align:center;z-index:2}
+@media (min-width:48rem){.hero-contenido{padding-top:3rem}}
+@media (min-width:64rem){.hero-contenido{gap:.6rem;padding-top:3.75rem}}
+@media (min-width:90rem){.hero-contenido{max-width:36.75rem;padding-top:4.625rem}}
+/* 🔴 Copy ES más larga que el original EN (3 líneas vs 2) — a mismo font-size invadía la
+   franja del cuerpo (medido con Playwright + rect de referencia: cara/cuerpo empiezan a
+   46.0% del viewport desktop / 37.7% mobile, ver verify_overlap.py). Se reduce el tamaño del
+   H1 SOLO en el hero (no toca la escala global de .h1) para que el bloque entero quepa arriba,
+   con margen real medido, sin mover el anclaje superior ya calcado de la referencia. */
+/* Tipografía fluida con clamp() que responde a la ALTURA (svh), no solo al ancho (pedido explícito
+   de Jim junto con el fix de arriba): si el alto del hero se achica en una pantalla baja, el texto
+   se achica CON él — nunca se desborda de su caja ni toca la foto. Techo = valor viejo (idéntico
+   en 1440×900 y 390×844, los dos viewports ya validados — cero regresión ahí). */
+.hero-contenido h1{text-align:center;line-height:1.04;font-size:clamp(1.1rem,3.2svh,1.5rem)}
+@media (min-width:48rem){.hero-contenido h1{font-size:clamp(1.5rem,4.2svh,2.1rem)}}
+@media (min-width:64rem){.hero-contenido h1{font-size:clamp(1.65rem,4.6svh,2.35rem)}}
+.hero-contenido p{font-size:clamp(.8rem,2svh,.95rem);line-height:1.25}
+
+/* ---------- 9 · STATS (3, rotación aqua → zest → blush, intacta del original) ---------- */
+.stats{display:grid;gap:1rem;margin-bottom:2.75rem;grid-template-columns:repeat(3,1fr)}
+@media (min-width:48rem){.stats{gap:2rem;margin-bottom:6.875rem}}
+.stat{border-bottom:1px solid var(--neutral-200);display:flex;gap:1.5rem;padding-bottom:1rem}
+@media (min-width:48rem){.stat{border-bottom:none;border-right:1px solid var(--neutral-200);padding-bottom:0;padding-right:1rem}}
+@media (min-width:64rem){.stat{padding-right:2rem}}
+.stat:last-child{border-right:none}
+.stat-icon{background-color:var(--neutral-100);border-radius:50%;display:grid;flex-shrink:0;
+  height:3rem;place-items:center;width:3rem}
+@media (min-width:48rem){.stat-icon{height:4rem;width:4rem}.stat-icon svg{height:1.875rem;width:auto}}
+@media (min-width:90rem){.stat-icon{height:5rem;width:5rem}.stat-icon svg{height:2.375rem}}
+.stat:nth-child(1) .stat-icon{background-color:var(--aqua-200);color:var(--aqua-800)}
+.stat:nth-child(2) .stat-icon{background-color:var(--zest-100);color:var(--zest-900)}
+.stat:nth-child(3) .stat-icon{background-color:var(--blush-100);color:var(--blush-800)}
+.stat-title{color:var(--neutral-900);margin-bottom:.125rem;font-size:1rem;font-weight:500;font-family:var(--font-body)}
+@media (min-width:48rem){.stat-title{font-size:1.25rem}}
+.stat-desc{color:var(--neutral-800)}
+
+/* ---------- 10 · FEATURES — zig-zag, 3 filas (7fr/9fr), 2ª invertida por nth-child(2n) ---------- */
+.features{padding-block:0}
+.features-lista{display:grid;gap:3rem;margin-bottom:3rem}
+@media (min-width:48rem){.features-lista{gap:6.375rem;margin-bottom:6.375rem}}
+.feature{--media-cols:7fr;--content-cols:9fr;align-items:center;color:var(--neutral-900);
+  display:grid;gap:3rem}
+@media (min-width:48rem){.feature{gap:2.5rem;grid-template-areas:"media content";
+  grid-template-columns:var(--media-cols) var(--content-cols)}}
+@media (min-width:64rem){.feature{gap:5rem}}
+@media (min-width:90rem){.feature{gap:8.75rem}}
+@media (min-width:48rem){
+  .features-lista>.feature:nth-child(2n){grid-template-areas:"content media" !important;
+    grid-template-columns:var(--content-cols) var(--media-cols) !important}
+}
+.feature-media{border-radius:2rem;overflow:hidden;aspect-ratio:1/1;background:var(--neutral-100)}
+@media (min-width:48rem){.feature-media{grid-area:media;margin-inline:0}}
+.feature-media img,.feature-media video{width:100%;height:100%;object-fit:cover}
+.feature-contenido{align-items:center;display:flex;flex-direction:column;gap:2.5rem;text-align:center}
+@media (min-width:48rem){.feature-contenido{align-items:start;grid-area:content;text-align:left}}
+.feature-contenido h2{text-align:center}
+@media (min-width:48rem){.feature-contenido h2{text-align:left}}
+.feature-highlights{display:grid;gap:1.25rem;width:100%}
+.feature-highlight{border-bottom:1px solid var(--neutral-200);display:flex;gap:1.5rem;padding-bottom:1.25rem;text-align:left}
+.highlight-icon{background-color:var(--neutral-100);border-radius:50%;display:grid;flex-shrink:0;
+  height:3rem;place-items:center;width:3rem}
+@media (min-width:48rem){.highlight-icon{height:3.5rem;width:3.5rem}}
+.highlight-icon img{width:1.5rem;height:1.5rem}
+.feature:nth-child(n) .highlight-icon{}
+.features-lista>:nth-child(1) .highlight-icon{background-color:var(--aqua-200);color:var(--aqua-800)}
+.features-lista>:nth-child(2) .highlight-icon{background-color:var(--zest-100);color:var(--zest-900)}
+.features-lista>:nth-child(3) .highlight-icon{background-color:var(--blush-100);color:var(--blush-800)}
+
+/* video de la fila 3: controles mínimos (se mantiene por fidelidad aunque hoy sea <img>) */
+.video-wrapper{background:var(--neutral-400);height:100%;position:relative;width:100%}
+.video-wrapper video{display:block;height:100%;object-fit:cover;width:100%}
+
+/* ---------- 11 · PERSONAS REALES · RESULTADOS REALES (calco de jillianmichaels.com) ---------- */
+.resultados{padding:4.5rem 0;background:#fff}
+@media (min-width:48rem){.resultados{padding:6.5rem 0}}
+/* 🔴 FIX Jim 2026-12-08 (orden directa, verbatim): "abría toda la pantalla de ancho... aquí veo
+   algo muy escueto y apilado". Medido en vivo (Playwright, jillianmichaels.com, viewport 1440):
+   la referencia bandea EDGE-TO-EDGE (columna izq empieza en x=0, columna der termina en x=1439,
+   cero margen) con 8 fotos sueltas en una sola fila, top-aligned, cada una a su alto NATURAL
+   (ancho fijo + aspect-ratio real, no un alto inventado) — por eso se ve "orgánica", no una
+   grilla pareja. Lo nuestro tenía 2 bugs: (1) contenida a max-width:64rem con gutter → nunca
+   abarcaba la pantalla; (2) nth-child(4) ocupaba grid-column:6/8 y nth-child(5) grid-column:7/9
+   — AMBAS reclamaban la columna 7 en la misma fila → se pisaban entre sí (grid no resuelve
+   colisiones solo, a diferencia de flex). Se reescribe entera: flex en vez de grid-column manual
+   (una fila nunca puede solaparse a sí misma en flex) + bleed real a los dos bordes del viewport
+   (margin-inline:calc(50% - 50vw), robusto sin importar el padding del ancestro) + cada figure
+   con su aspect-ratio real (object-fit:cover de respaldo si el navegador recorta por max-height). */
+.resultados-mosaico{position:relative;display:none;width:100vw;margin-inline:calc(50% - 50vw);margin-bottom:5.5rem}
+@media (min-width:64rem){
+  .resultados-mosaico{display:flex;align-items:flex-start;gap:1rem;padding-inline:0}
+}
+.resultados-mosaico figure{margin:0;min-width:0;border-radius:.75rem;overflow:hidden;
+  box-shadow:0 .5rem 1.5rem rgba(17,43,81,.12);background:var(--neutral-100);max-height:26rem}
+.resultados-mosaico figure img{width:100%;height:100%;object-fit:cover;display:block}
+/* 6 fotos, ancho(flex-basis) + aspect-ratio real de cada archivo (ver tabla en reporte) +
+   margin-top variable = el mismo criterio "orgánico" de la referencia, sin inventar una grilla. */
+.resultados-mosaico figure:nth-child(1){flex:0 1 11%;aspect-ratio:357/615} /* r-plank, bookend izq, bleed x=0 */
+.resultados-mosaico figure:nth-child(2){flex:0 1 15%;aspect-ratio:480/610;margin-top:2.5rem} /* r-mirror */
+.resultados-mosaico figure:nth-child(3){flex:0 1 19%;aspect-ratio:500/470;margin-top:4rem} /* r-cash */
+.resultados-mosaico figure:nth-child(4){flex:0 1 21%;aspect-ratio:800/637;margin-top:1rem} /* nathan */
+.resultados-mosaico figure:nth-child(5){flex:0 1 18%;aspect-ratio:520/450;margin-top:3rem} /* r-yellow */
+.resultados-mosaico figure:nth-child(6){flex:0 1 16%;aspect-ratio:520/660} /* r-bikini, bookend der, bleed x=max */
+/* Mobile: mismo bleed completo (antes tenía gutter a los lados, tampoco "abarcaba" en el teléfono) */
+.resultados-movil{display:flex;gap:.75rem;overflow-x:auto;scrollbar-width:none;padding-bottom:1.5rem;margin-bottom:1rem;
+  width:100vw;margin-inline:calc(50% - 50vw);padding-inline:0}
+@media (min-width:64rem){.resultados-movil{display:none}}
+.resultados-movil figure{flex:0 0 7.5rem;height:9.5rem;margin:0;border-radius:.75rem;overflow:hidden;background:var(--neutral-100)}
+.resultados-movil figure img{width:100%;height:100%;object-fit:cover}
+.resultados-texto{max-width:40rem;margin:0 auto;text-align:center;padding-inline:var(--page-gutter)}
+/* 🔴 FIX detalle perdido (barrido vs. jillianmichaels.com): "neutral-900/800/600" son restos
+   de la escala "neutral" original, que sigue 100% teñida de cobalt (#112b51 etc, nunca se
+   retinó — ver tokens arriba). En el render se leía literalmente AZUL, ni rojo de marca ni el
+   negro/gris oscuro editorial de la referencia. Se fija a tinta oscura real, calco del tono
+   de la referencia (negro cálido, no azul). Alcance acotado a esta sección — la escala
+   "neutral" global queda fuera de este fix (retinte global no es parte de este pedido). */
+.resultados-titulo{font-family:var(--font-editorial);font-weight:400;font-style:normal;
+  font-size:2rem;color:#14110f;letter-spacing:-.01em;line-height:1.1;margin-bottom:1.5rem}
+@media (min-width:48rem){.resultados-titulo{font-size:2.75rem}}
+.resultados-cita{font-size:1.25rem;line-height:1.5;color:#3a3530;margin-bottom:1rem;font-style:italic}
+.resultados-autor{font-size:.9rem;color:#726b62;font-weight:500}
+.resultados-flechas{display:flex;gap:.5rem;justify-content:center;margin:2rem 0}
+.resultados-featured{text-align:center;margin-top:3.5rem}
+.resultados-featured-label{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--neutral-500);margin-bottom:1.5rem}
+.prensa-logo{display:block;width:auto;filter:grayscale(1);opacity:.62;object-fit:contain}
+.prensa-logo--svg{color:var(--neutral-700)}
+.resultados-featured-row{display:flex;flex-wrap:wrap;gap:1.75rem 2.5rem;justify-content:center;align-items:center;
+  padding-inline:var(--page-gutter);opacity:.55}
+
+.carousel-arrow{background-color:var(--rojo-600);block-size:2.5rem;border:none;border-radius:50%;
+  color:#fff;cursor:pointer;display:grid;inline-size:2.5rem;place-items:center}
+.carousel-arrow:disabled{opacity:.35;cursor:default}
+.carousel-arrow svg{width:.9rem}
+
+/* ---------- 12 · TESTIMONIOS (carrusel scroll-snap, HomeSuccesses) ---------- */
+.testimonios{background-color:var(--neutral-50);border-radius:var(--radius-32) var(--radius-32) 0 0;
+  padding-block:4rem;position:relative}
+@media (min-width:48rem){.testimonios{border-radius:3.75rem 3.75rem 0 0;padding-block:6.375rem}}
+.testimonios-header{align-items:flex-end;display:flex;flex-direction:column;justify-content:center;
+  margin-block-end:4rem;text-align:center}
+@media (min-width:48rem){.testimonios-header{flex-direction:row;justify-content:space-between;text-align:left}}
+.carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:2rem}
+.carousel-track::-webkit-scrollbar{display:none}
+.testimonio-card{aspect-ratio:348/440;flex-shrink:0;width:17.5rem;scroll-snap-align:start;border-radius:var(--radius-24);
+  overflow:hidden;position:relative;display:grid;background:#fff;box-shadow:0 0 .25rem rgba(0,0,0,.08)}
+@media (min-width:48rem){.testimonio-card{width:19rem}}
+@media (min-width:64rem){.testimonio-card{width:24rem}}
+.testimonio-card.es-foto{background:var(--rojo-600);color:#fff;grid-template-rows:1fr auto}
+.testimonio-card img,.testimonio-card video{width:100%;height:100%;object-fit:cover;grid-area:1/1}
+.testimonio-body{padding:1.75rem;display:grid;gap:.75rem}
+.testimonio-cita{font-size:1.15rem;line-height:1.4}
+.testimonio-nombre{color:var(--blush-100);font-weight:500}
+
+/* ---------- 12.5 · RESEÑAS DE GOOGLE ----------
+   Jim: "pon Google, Google, Google... que parezca que literalmente has jalado esa
+   información" — logo de Google repetido (header + badge por tarjeta), 5 estrellas
+   reales (símbolo SVG, no unicode), nombre completo (nunca inicial), foto de persona. */
+.google-resenas{padding:4rem 0}
+@media (min-width:48rem){.google-resenas{padding:6.5rem 0}}
+.google-header{display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;margin-bottom:3rem}
+.google-logo{width:2.25rem;height:2.25rem;margin-bottom:.25rem}
+.google-resumen{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;justify-content:center}
+.google-nota{font-family:var(--font-heading);font-weight:900;font-size:1.875rem;color:var(--neutral-900);line-height:1}
+.google-estrellas{color:#FBBC04;display:inline-flex;gap:.1rem}
+.google-estrellas .i-star{width:1.15rem;height:1.15rem}
+.google-conteo{color:var(--neutral-600);font-size:.95rem}
+.google-cta{margin-top:.5rem;color:var(--rojo-600);font-weight:600;text-decoration:none;font-size:.95rem}
+.google-cta:hover{text-decoration:underline}
+.google-grid{display:grid;gap:1.5rem;grid-template-columns:1fr;max-width:var(--page-max-inline-size);margin-inline:auto;padding-inline:var(--page-gutter)}
+@media (min-width:48rem){.google-grid{grid-template-columns:repeat(2,1fr);gap:1.75rem}}
+@media (min-width:64rem){.google-grid{grid-template-columns:repeat(3,1fr)}}
+.google-card{background:#fff;border:1px solid var(--neutral-200);border-radius:var(--radius-16);padding:1.5rem;
+  box-shadow:0 .25rem 1rem rgba(17,43,81,.06);display:flex;flex-direction:column;gap:1rem}
+.google-card-persona{display:flex;align-items:center;gap:.8rem}
+.google-avatar{width:3rem;height:3rem;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--neutral-100)}
+.google-avatar img{width:100%;height:100%;object-fit:cover}
+.google-nombre{font-weight:600;color:var(--neutral-900);font-size:.98rem;margin-bottom:.2rem}
+.google-card-meta{display:flex;align-items:center;gap:.4rem}
+.google-card .google-estrellas .i-star{width:.95rem;height:.95rem}
+.google-card-badge{width:1.05rem;height:1.05rem;margin-left:.1rem}
+.google-cita{color:var(--neutral-700);font-size:.95rem;line-height:1.55}
+
+/* ---------- 13 · TIPS / CONSEJOS (HomeBlog) ---------- */
+.tips{background-color:var(--aqua-100);border-radius:2rem 2rem 0 0;padding:4rem 0 0;position:relative}
+@media (min-width:48rem){.tips{border-radius:3.75rem 3.75rem 0 0;padding:6.375rem 0 0}}
+.tips-header{align-items:center;display:flex;flex-direction:column;margin-bottom:2.5rem;text-align:center}
+@media (min-width:48rem){.tips-header{flex-direction:row;align-items:flex-end;justify-content:space-between;margin-bottom:4rem;text-align:left}}
+.tips-titulo{color:var(--aqua-950);font-family:var(--font-heading);font-weight:900;font-size:1.875rem}
+@media (min-width:48rem){.tips-titulo{font-size:2.75rem}}
+.tips-subtitulo{color:var(--aqua-800);margin-top:.75rem}
+.tips-grid{display:grid;gap:1.5rem;grid-template-columns:repeat(3,1fr);padding-inline:var(--page-gutter);
+  margin-inline:auto;max-width:var(--page-max-inline-size)}
+.tip-card{color:var(--neutral-800);margin-bottom:2.25rem}
+.tip-imagen{border-radius:1.25rem;height:13.5rem;overflow:hidden;background:var(--neutral-100)}
+.tip-imagen img{width:100%;height:100%;object-fit:cover}
+.tip-tag{font-weight:500;margin:1.25rem 0 .5rem;color:var(--neutral-700)}
+.tip-titulo{color:var(--neutral-800);font-weight:600;margin-bottom:1rem;font-size:1.125rem}
+.tip-excerpt{font-weight:400}
+
+/* ---------- 14 · NEWSLETTER (tarjeta verde) ---------- */
+.newsletter{background:linear-gradient(180deg,var(--aqua-100) 50%,#fff 0);padding:4rem 0}
+@media (min-width:48rem){.newsletter{padding:7.25rem 0}}
+.newsletter-card{align-items:center;background-color:var(--zest-500);border-radius:2rem;display:grid;
+  gap:1.5rem;padding:2rem 1.5rem 2.5rem}
+@media (min-width:48rem){.newsletter-card{gap:2.5rem;grid-template-columns:2fr 3fr;padding:3.25rem 4rem}}
+@media (min-width:64rem){.newsletter-card{gap:5rem}}
+.newsletter-img{display:none;max-width:15rem;width:100%;border-radius:1rem;overflow:hidden}
+@media (min-width:48rem){.newsletter-img{display:block}}
+.newsletter-titulo{color:var(--rojo-700);text-align:center}
+@media (min-width:48rem){.newsletter-titulo{text-align:left}}
+.newsletter-sub{color:var(--rojo-700);margin-top:.75rem;text-align:center}
+@media (min-width:48rem){.newsletter-sub{text-align:left}}
+.newsletter-sub a{color:var(--rojo-700);text-decoration:underline}
+.newsletter-form{display:grid;gap:1rem;margin-top:2rem}
+@media (min-width:48rem){.newsletter-form{gap:1.5rem;grid-template-columns:repeat(2,1fr);
+  grid-template-areas:"name email" "checkbox submit";margin-top:0}}
+.campo-nombre{grid-area:name;display:flex;flex-direction:column;gap:.5rem}
+.campo-email{grid-area:email;display:flex;flex-direction:column;gap:.5rem}
+.campo-check{grid-area:checkbox}
+.campo-submit{align-items:center;display:flex;flex-direction:column}
+@media (min-width:48rem){.campo-submit{align-items:flex-end;grid-area:submit}}
+.campo-label{color:var(--rojo-700);display:block;font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+@media (min-width:48rem){.campo-label{font-size:.75rem}}
+.campo-input{background-color:#fff;border:.125rem solid var(--rojo-300);border-radius:.75rem;outline:none;
+  padding:.875rem 1rem;width:100%;font-family:var(--font-body);font-size:1rem}
+.campo-check label{display:flex;gap:.5rem;align-items:flex-start;font-size:.95rem;color:var(--rojo-700)}
+
+/* ---------- 15 · RECURSOS — carrusel de cartas apiladas rotadas (Card-module--stack) ---------- */
+.recursos{--rh:#CC001E;background:var(--rojo-50);border-radius:2rem;padding-bottom:4rem}
+@media (min-width:48rem){.recursos{border-radius:3.75rem;padding-bottom:6.375rem}}
+.recursos-header{align-items:center;display:flex;flex-direction:column;margin-bottom:2.5rem;text-align:center;
+  gap:1rem;padding-inline:var(--page-gutter)}
+@media (min-width:48rem){.recursos-header{flex-direction:row;align-items:flex-end;justify-content:space-between;text-align:left;margin-bottom:3.25rem}}
+.recursos-titulo{color:var(--rojo-700)}
+.recursos-sub{color:var(--neutral-800);margin-top:.75rem}
+.recursos-track{display:grid;gap:2.5rem;grid-template-columns:repeat(3,1fr);margin-inline:auto;
+  max-width:var(--page-max-inline-size);overflow:visible;padding-inline:var(--page-gutter)}
+@media (min-width:64rem){.recursos-track{gap:4rem}}
+@media (min-width:90rem){.recursos-track{gap:5rem}}
+.card-stack{isolation:isolate;position:relative;margin-block:1.5rem}
+@media (min-width:48rem){.card-stack{margin-block:0}}
+.card-stack::before,.card-stack::after{background:#fff;border-radius:var(--radius-24);
+  box-shadow:0 0 1.5625rem rgba(0,0,0,.15);content:"";display:block;inset:0;position:absolute;
+  transform-origin:bottom center;z-index:-1}
+.card-stack::before{transform:rotate(-3deg) scale(.95)}
+.card-stack::after{transform:rotate(3deg) scale(.98)}
+.card-stack:hover::before{transform:rotate(-5deg) scale(.92)}
+.card-stack:hover::after{transform:rotate(5deg) scale(.98)}
+.recurso-card{background:var(--rojo-600);border-radius:var(--radius-24);color:#fff;padding:1.75rem;
+  box-shadow:0 0 .25rem rgba(0,0,0,.04);display:grid;gap:1rem}
+.recurso-card:hover{transform:translateY(-.25rem);box-shadow:0 .5rem 1.5rem rgba(47,75,115,.2)}
+.recurso-header{display:grid;gap:.75rem;grid-template-areas:"logo tag" "title title";grid-template-columns:auto 1fr}
+.recurso-logo{width:2.1rem;height:2.1rem;grid-area:logo}
+.recurso-tag{display:none;grid-area:tag;justify-self:end;border:2px solid currentColor;border-radius:.5rem;
+  font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .6rem}
+@media (min-width:64rem){.recurso-tag{display:inline-flex}}
+.recurso-titulo{grid-area:title;font-size:1.25rem;font-weight:500;font-family:var(--font-heading)}
+.recurso-media{aspect-ratio:233/163;border-radius:var(--radius-16);overflow:hidden;background:rgba(255,255,255,.15)}
+.recurso-media img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- 16 · GIMNASIO ENZO / BENEFICIOS (HomeStartYourJourney) ---------- */
+.gimnasio{--hsh:#fff;background-color:var(--rojo-100);padding:4rem 0}
+@media (min-width:48rem){.gimnasio{padding:6.5rem 0}}
+.gimnasio-grid{display:grid;gap:2.5rem;align-items:center}
+@media (min-width:64rem){.gimnasio-grid{grid-template-columns:1fr 1fr}}
+.gimnasio-fotos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.gimnasio-fotos figure{margin:0;border-radius:1.5rem;overflow:hidden;aspect-ratio:3/4;background:var(--neutral-100)}
+.gimnasio-fotos figure img{width:100%;height:100%;object-fit:cover}
+.gimnasio-titulo{color:var(--rojo-800);margin-bottom:1.5rem}
+.gimnasio-lista{display:grid;gap:1rem;margin:1.5rem 0}
+.gimnasio-lista li{padding-left:1.75rem;position:relative}
+.gimnasio-lista li::before{content:"✓";position:absolute;left:0;color:var(--rojo-700);font-weight:700}
+.gimnasio-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.pill-contacto{display:inline-flex;align-items:center;gap:.6rem;background:#fff;border-radius:3.5rem;
+  padding:.7rem 1.4rem;font-weight:600;font-size:.9rem;text-decoration:none;color:var(--rojo-700);
+  box-shadow:0 .25rem .75rem rgba(0,0,0,.08)}
+.pill-contacto svg{width:1.1rem;height:1.1rem}
+
+/* ---------- 17 · FAQ — <details> nativo ---------- */
+.faq{padding:4rem 0}
+@media (min-width:48rem){.faq{padding:6.375rem 0}}
+.faq-header{margin-left:auto;margin-right:auto;max-width:32.5rem;text-align:center}
+.faq-header h2{color:var(--rojo-600)}
+.faq-lista{display:flex;flex-direction:column;gap:1rem;margin:2.5rem 0 2rem}
+@media (min-width:48rem){.faq-lista{gap:1.5rem}}
+.faq-item{border-bottom:1px solid var(--neutral-200);padding-bottom:1rem}
+@media (min-width:48rem){.faq-item{padding-bottom:1.5rem}}
+.faq-item summary{align-items:center;cursor:pointer;display:flex;gap:.75rem;justify-content:space-between;
+  font-weight:500;list-style:none;font-size:1.125rem}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-icon{flex-shrink:0;transform:rotate(0deg)}
+.faq-item[open] .faq-icon{transform:rotate(45deg)}
+.faq-item p{margin:1rem 0 0;color:var(--neutral-800);line-height:1.5}
+.faq-acciones{display:flex;justify-content:center}
+
+/* ---------- 18 · FOOTER — 4 columnas ---------- */
+.pie{background:var(--neutral-950);color:var(--neutral-300);padding:4rem 0 2rem}
+.pie-top{display:grid;gap:3rem}
+@media (min-width:64rem){.pie-top{grid-template-columns:2fr 1fr}}
+.pie-secciones{display:grid;gap:2rem;grid-template-columns:1fr 1fr}
+@media (min-width:48rem){.pie-secciones{grid-template-columns:repeat(4,1fr)}}
+.pie-heading{color:#fff;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem;font-weight:600}
+.pie-secciones a{color:var(--neutral-300);text-decoration:none;font-size:.95rem;line-height:2}
+.pie-secciones a:hover{color:#fff;text-decoration:underline}
+.pie-contacto{display:flex;flex-direction:column;gap:1.5rem}
+.pie-redes{display:flex;gap:.75rem}
+.pie-redes a{background:rgba(255,255,255,.08);border-radius:50%;width:2.75rem;height:2.75rem;
+  display:grid;place-items:center;color:#fff}
+.pie-redes a:hover{background:var(--rojo-600)}
+.pie-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:3rem;padding-top:1.5rem;
+  display:flex;flex-wrap:wrap;gap:1rem 1.5rem;font-size:.85rem;color:var(--neutral-500)}
+
+/* ---------- 19 · UTILIDADES ---------- */
+.sin-scroll-h{overflow-x:hidden}
+
+/* 🔴 FIX Jim: fotos reales de @carlos_edu_entrenador en baja resolución (CDN de Instagram,
+   640px) estiradas en bloques grandes se ven pixeladas. En vez de forzar la fuente a más
+   tamaño del que tiene, se trata como foto de marca: contraste+saturación leve "afila"
+   percepción, y un velo rojo sutil (mix-blend-mode) unifica el tono con el resto del sitio
+   en vez de dejar el defecto desnudo. */
+.foto-marca{position:relative}
+.foto-marca img{filter:contrast(1.12) saturate(1.08)}
+.foto-marca::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,56,85,.16),rgba(0,0,0,.1));mix-blend-mode:multiply}

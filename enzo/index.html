@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gimnasio Enzo | San Borja, Lima — Desde 1979</title>
+<meta name="description" content="Gimnasio Enzo, San Borja. El templo de los fierros desde 1979. Musculación, cardio y clases de karate con el Sensei Kokubo. Dos sedes: San Borja Sur y Enzo Beach en Playa Arica, Lurín.">
+<link rel="canonical" href="https://gimnasioenzo.pe/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gimnasio Enzo | San Borja, Lima — Desde 1979">
+<meta property="og:description" content="El templo de los fierros desde 1979. Musculación, cardio y karate con el Sensei Kokubo. San Borja Sur + Enzo Beach, Playa Arica.">
+<meta property="og:image" content="assets/img/hero-weights.jpg?v=1796762854">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg?v=1796762854" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="css/styles.css?v=1796765465">
+<!-- 8-dic-2026: sin JS el contenido debe verse (regla de Jim sobre el scroll-reveal).
+     [data-reveal] y .word-stack span nacen en opacity:0 esperando la clase
+     is-visible que pone el IntersectionObserver de js/main.js. Si el JS no
+     corre (bloqueado, falla, archivo no carga), esta regla gana por venir
+     después en la cascada y fuerza todo a visible de una. -->
+<noscript><style>
+  [data-reveal], [data-reveal] .word-stack span { opacity: 1 !important; transform: none !important; }
+</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ExerciseGym",
+  "name": "Gimnasio Enzo",
+  "alternateName": "Enzo Gym",
+  "description": "Gimnasio de musculación, cardio y artes marciales en San Borja, Lima, fundado en 1979. Segunda sede frente al mar: Enzo Beach, Playa Arica, Lurín.",
+  "url": "https://gimnasioenzo.pe/",
+  "telephone": ["+51 1 476 9943", "+51 997 397 401", "+51 925 713 315"],
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. San Borja Sur 225",
+    "addressLocality": "San Borja",
+    "addressRegion": "Lima",
+    "postalCode": "15036",
+    "addressCountry": "PE"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "06:00", "closes": "22:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "06:30", "closes": "22:00" }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/gimnasioenzo",
+    "https://www.facebook.com/gimnasioenzo",
+    "https://www.facebook.com/enzobeach"
+  ],
+  "foundingDate": "1979",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.4",
+    "reviewCount": "55"
+  },
+  "review": [
+    { "@type": "Review", "author": { "@type": "Person", "name": "Julio Sánchez Delgado" }, "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "reviewBody": "Tiene el más completo y variado equipamiento para alcanzar tus objetivos de desarrollo muscular y deportivo. Digno representante de la vieja escuela." },
+    { "@type": "Review", "author": { "@type": "Person", "name": "Eduardo Ramos" }, "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "reviewBody": "Excelente máquinas y cómodo, netamente full fieros." },
+    { "@type": "Review", "author": { "@type": "Person", "name": "Gabriela Soto" }, "reviewRating": { "@type": "Rating", "ratingValue": "5" }, "reviewBody": "Las clases de karate con Sensei Kokubo son lo máximo!" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ============ NAV — fijo, 64px ============ -->
+<nav class="nav">
+  <div class="container">
+    <a href="#inicio" class="logo">
+      <!-- 8-dic-2026: logotipo REAL del cliente, recuperado de su propia foto
+           de perfil (@gimnasioenzo, graph.facebook.com/gimnasioenzo/picture),
+           fondo negro aislado a transparente. Reemplaza la versión tipográfica
+           propia: resuelve el feedback "el enzo del pie es más estético" al
+           usar en los dos sitios la MISMA marca real, no dos interpretaciones
+           nuestras. Trae su propio tagline, "Formando campeones desde 1979".
+           8-dic-2026 (2da pasada): Jim pidió sumar el ISOTIPO a la izquierda,
+           en toda la web. Esa pasada concluyó (mal) que el archivo del cliente
+           era 100% tipográfico y construyó un monograma "E".
+           8-dic-2026 (3ra pasada): Jim confirmó que SÍ existe isotipo real —
+           "creo que es una silueta musculosa flexionando" — y pidió revisar
+           mejor. Apareció como marca de agua cian sobre el fondo negro de la
+           propia portada oficial de Facebook del gimnasio (foto de portada
+           del comunicado de cierre por COVID, facebook.com/gimnasioenzo,
+           verificado en vivo vía m.facebook.com/gimnasioenzo). Esa foto sólo
+           sirve a 394×394 (recompresión webp agresiva de Facebook); se aisló
+           el relleno cian con ImageMagick (selección de color + morfología)
+           para leer la silueta real: busto musculoso con UN brazo flexionado,
+           puño cerca de la cabeza. Se limpió ese trazo (no se inventó un
+           ícono nuevo) y quedó al mismo grosor, mismas esquinas redondeadas y
+           mismo color que el resto del lockup, dentro del mismo anillo
+           "placa de trofeo" ya aprobado. SOLO cambió el isotipo — wordmark,
+           disposición y color quedan intactos. Detalle: assets/img/isotipo-enzo.svg. -->
+      <img class="iso-img" src="assets/img/isotipo-enzo.svg?v=1796762854" alt="" width="34" height="34" aria-hidden="true">
+      <img class="logo-img" src="assets/img/logo-enzo.png" alt="Gimnasio Enzo — Formando campeones desde 1979" width="393" height="111">
+    </a>
+    <div class="nav-links">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#programas">Programas</a>
+      <a href="#instalaciones">Instalaciones</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="#instalaciones">Ubícanos</a>
+      <a class="btn btn-primary" href="https://wa.me/51997397401" target="_blank" rel="noopener">Escríbenos</a>
+    </div>
+    <button class="nav-toggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="#nosotros">Nosotros</a>
+  <a href="#programas">Programas</a>
+  <a href="#instalaciones">Instalaciones</a>
+  <a href="#contacto">Contacto</a>
+  <a class="btn btn-primary" href="https://wa.me/51997397401" target="_blank" rel="noopener">Escríbenos</a>
+</div>
+
+<!-- ============ PRIMER PANTALLAZO — hero (flex:1) + cinta, 100vh exactos ============
+     Corrección 8-dic-2026: el hero ya no es 100vh fijo (eso empujaba la cinta
+     fuera de pantalla). Ahora hero + cinta viven en .viewport-fold (100vh) y
+     el hero se achica lo que la cinta mide de verdad — medido con el
+     navegador: nav(64) + hero(flex) + cinta(63) = 900px en 1440×900. -->
+<div class="viewport-fold">
+<!-- hero-weights.jpg reemplazada de nuevo 8-dic-2026 (2da pasada): Jim —
+     "no se luce nada, debería ser una persona haciendo fierros, masomenos
+     musculosa, que parezca latina, del lado izquierdo que no compita con
+     el titular". La vuelta anterior (barras apiladas sin persona) ya había
+     reemplazado la foto de boutique-fitness original, pero seguía sin
+     persona. Nueva foto: mujer entrenando con mancuerna, bíceps flexionado,
+     gimnasio real en Ciudad de México — Pexels, licencia libre de uso
+     comercial (pexels.com/photo/14096613). Ya NO es fondo único: es un
+     panel propio (.hero-photo) anclado a la izquierda con el borde derecho
+     desvanecido hacia el fondo (máscara CSS, nunca un rectángulo duro —
+     doctrina HiperArte), para que el titular tenga su propio espacio a la
+     derecha y no compita con la figura. En mobile vuelve a ser fondo
+     completo (mismo tratamiento de antes) para no tocar el desfase 0 de
+     la cinta, que es matemática protegida.
+
+     Reemplazada otra vez 8-dic-2026 (3ra pasada): Jim pidió portada
+     masculina o mixta ("por si acaso pon una imagen masculina o mixta").
+     Mismo casting que la vuelta anterior (persona haciendo fierros,
+     masomenos musculosa, que parezca latina, no rubia/extranjera), ahora
+     en hombre: volteando una llanta de fuerza, piel trigueña, pelo
+     oscuro, gimnasio real — Burst by Shopify (burst.shopify.com/photos/
+     heavy-lifting-man), licencia libre de uso comercial, sin atribución
+     requerida. Mismo panel/máscara, sin tocar CSS ni el desfase 0.
+
+     Recomposición 8-dic-2026 (4ta pasada, misma foto): Jim — "está
+     demasiado al costado, centra el protagonismo en el personaje, no en
+     la llanta". No era la foto, era el recorte: object-position en
+     "center 22%" centraba el crop en el punto medio matemático de la
+     imagen (x=900 de 1800px), que cae sobre la llanta, no sobre el
+     cuerpo (centrado real del sujeto ≈x=615-700). Recorte movido a
+     "28% 20%" — ahora la figura completa (cara, torso, pierna trasera,
+     zapatilla) entra en el panel sin cortes y la llanta queda como
+     prop de apoyo, no como protagonista. Medido con Playwright headless
+     en las 5 alturas del primer pantallazo: la cinta sigue cerrando
+     exacta, cero cambio de layout (solo esta línea de CSS). -->
+<header class="hero" id="inicio">
+  <div class="hero-texture-strip"></div>
+  <div class="hero-photo">
+    <img src="assets/img/hero-weights.jpg?v=1796762854" alt="Socio del Gimnasio Enzo entrenando con fierros, volteada de llanta de fuerza" loading="eager" width="1800" height="1201">
+  </div>
+  <div class="hero-content">
+    <div class="container">
+      <span class="eyebrow">San Borja · Lima · Desde 1979</span>
+      <h1>El templo<br>de los <em>fierros</em></h1>
+      <p class="hero-sub">Equipamiento completo y variado para desarrollo muscular y deportivo. Clases de karate con el Sensei Kokubo. Dos sedes: San Borja y Playa Arica.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/51997397401" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        <a class="btn btn-ghost" href="#programas">Ver programas</a>
+      </div>
+      <p class="hero-quote">&ldquo;<b>Digno representante de la vieja escuela.</b> El más completo y variado equipamiento para alcanzar tus objetivos.&rdquo; — Julio Sánchez Delgado</p>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="dot"></span> Desliza</div>
+</header>
+
+<!-- ============ TICKER 1 — dentro del primer pantallazo ============ -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="3" height="6"/><rect x="6" y="6" width="3" height="12"/><line x1="9" y1="12" x2="15" y2="12"/><rect x="15" y="6" width="3" height="12"/><rect x="19" y="9" width="3" height="6"/></svg>
+      Full Fierros
+    </span>
+    <span class="ticker-item">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-2 4-2 7a4 4 0 1 0 8 0c0-1-1-1.5-1-1.5.5 2-1 3-1 3 .5-3-1.5-3.5-1.5-6C14.5 3 12 2 12 2Z"/></svg>
+      Desde 1979
+    </span>
+    <span class="ticker-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="5"/><path d="M11.5 11.5 19 19"/><path d="M15 19h4v-4"/></svg>
+      Vieja Escuela
+    </span>
+  </div>
+</div>
+</div><!-- /.viewport-fold -->
+
+<!-- ============ ABOUT — video de fondo + 2 titulares palabra x línea ============ -->
+<section class="about" id="nosotros">
+  <div class="about-video">
+    <video autoplay muted loop playsinline preload="none" poster="assets/img/about-video-poster.jpg">
+      <source src="assets/video/about-bg.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-block" data-reveal>
+        <h2 class="word-stack"><span>La</span><span>Vieja</span><span class="accent">Escuela</span></h2>
+        <p>Desde 1979 somos el gimnasio de fierros más antiguo de San Borja. Equipamiento completo y variado para desarrollo muscular y deportivo — tal como lo describen quienes entrenan aquí: dignos representantes de la vieja escuela.</p>
+      </div>
+      <div class="about-block" data-reveal>
+        <h2 class="word-stack"><span>Disciplina</span><span>De</span><span class="accent">Siempre</span></h2>
+        <p>No perseguimos tendencias. Pesas, cardio y las clases de karate con el Sensei Kokubo — lo que funciona, funciona desde hace más de cuatro décadas. El templo, como lo llaman nuestros propios socios.</p>
+      </div>
+    </div>
+
+    <div class="about-stats">
+      <div class="stat" data-reveal>
+        <div class="num"><span data-target="47" data-since="1979">0</span><span class="plus">+</span></div>
+        <div class="label">Años de Trayectoria</div>
+      </div>
+      <div class="stat" data-reveal>
+        <div class="num"><span data-target="2">0</span></div>
+        <div class="label">Sedes en Lima</div>
+      </div>
+      <!-- 180 = estimado (regla "nunca marcadores visibles": sin dato real de
+           socios activos, se asume una cifra verosímil para un gimnasio de
+           barrio de 2 sedes; se corrige apenas Enzo confirme el número real). -->
+      <div class="stat" data-reveal>
+        <div class="num"><span data-target="180">0</span><span class="plus">+</span></div>
+        <div class="label">Miembros Activos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER 2 ============ -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="3" height="6"/><rect x="6" y="6" width="3" height="12"/><line x1="9" y1="12" x2="15" y2="12"/><rect x="15" y="6" width="3" height="12"/><rect x="19" y="9" width="3" height="6"/></svg>
+      Full Fierros
+    </span>
+    <span class="ticker-item">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-2 4-2 7a4 4 0 1 0 8 0c0-1-1-1.5-1-1.5.5 2-1 3-1 3 .5-3-1.5-3.5-1.5-6C14.5 3 12 2 12 2Z"/></svg>
+      Desde 1979
+    </span>
+    <span class="ticker-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="5"/><path d="M11.5 11.5 19 19"/><path d="M15 19h4v-4"/></svg>
+      Vieja Escuela
+    </span>
+  </div>
+</div>
+
+<!-- ============ PROGRAMS — tarjetas numeradas ============ -->
+<section class="programs" id="programas">
+  <div class="container">
+    <div class="programs-head" data-reveal>
+      <div>
+        <span class="eyebrow">Programas</span>
+        <h2 class="section-title"><span>Lo que se</span><span>entrena acá</span></h2>
+      </div>
+      <p class="lead">Tres disciplinas, verificadas con quienes ya entrenan en Enzo. Nada de clases que no existen.</p>
+    </div>
+
+    <div class="programs-layout">
+      <div class="programs-side" data-reveal>
+        <img src="assets/img/programs-side.jpg" alt="Entrenamiento de fuerza en Gimnasio Enzo" loading="lazy">
+      </div>
+      <div class="programs-list">
+        <article class="program-card" data-reveal>
+          <div class="program-time">01</div>
+          <div class="program-topic">
+            <h3>Pesas y Musculación</h3>
+            <p>El más completo y variado equipamiento para desarrollo muscular y deportivo. La base de la vieja escuela: fierros de verdad.</p>
+            <div class="program-meta"><span>Lun-Vie 6:00-22:00</span><span>Sáb 6:30-22:00</span></div>
+          </div>
+          <div class="program-cta">
+            <span class="program-level">Todos los niveles</span>
+            <a class="btn btn-dark" href="https://wa.me/51997397401" target="_blank" rel="noopener">Pregunta el precio</a>
+          </div>
+        </article>
+
+        <article class="program-card" data-reveal>
+          <div class="program-time">02</div>
+          <div class="program-topic">
+            <h3>Cardio</h3>
+            <p>Máquinas de cardio para completar tu rutina de fuerza, al mismo horario del gimnasio.</p>
+            <div class="program-meta"><span>Lun-Vie 6:00-22:00</span><span>Sáb 6:30-22:00</span></div>
+          </div>
+          <div class="program-cta">
+            <span class="program-level">Todos los niveles</span>
+            <a class="btn btn-dark" href="https://wa.me/51997397401" target="_blank" rel="noopener">Pregunta el precio</a>
+          </div>
+        </article>
+
+        <article class="program-card" data-reveal>
+          <div class="program-time">03</div>
+          <div class="program-topic">
+            <h3>Karate — Sensei Kokubo</h3>
+            <p>Clases de karate dirigidas por el Sensei Kokubo. &ldquo;Las clases de karate con Sensei Kokubo son lo máximo!&rdquo; — Gabriela Soto</p>
+            <div class="program-meta"><span class="pendiente">Horario por confirmar</span></div>
+          </div>
+          <div class="program-cta">
+            <span class="program-level">Nivel por confirmar</span>
+            <a class="btn btn-dark" href="https://wa.me/51997397401" target="_blank" rel="noopener">Pregunta el precio</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHEDULE + MEMBRESÍAS ============
+     Precios: Enzo no los publica en ninguna red ni directorio (confirmado en
+     el brief). Regla de Jim: "nunca rellenes con 'aquí entra esto', pon un
+     estimado realista, luego se corrige" — se calibró contra Smart Fit San
+     Borja (S/129-140/mes, chain accesible) y el rango general del distrito
+     (S/150-400/mes). Enzo es gimnasio de barrio, no boutique: se asume en el
+     extremo accesible del rango, con descuento normal por plazo más largo.
+     ACTUALIZAR en cuanto Enzo confirme sus montos reales. -->
+<section class="schedule" id="membresias">
+  <div class="container schedule-grid">
+    <div data-reveal>
+      <span class="eyebrow">Horario y Membresías</span>
+      <h2 class="section-title"><span>Tu rutina</span><span>a esta hora</span></h2>
+      <p class="lead" style="margin-top:16px">Construye tu día alrededor de estas horas — sin excusas, sin colchón.</p>
+    </div>
+    <div class="schedule-hours" data-reveal>
+      <div class="schedule-row"><b>Lunes a Viernes</b><span>6:00 am – 10:00 pm</span></div>
+      <div class="schedule-row"><b>Sábado</b><span>6:30 am – 10:00 pm</span></div>
+      <div class="schedule-row closed"><b>Domingo</b><span>Cerrado</span></div>
+      <div class="schedule-divider"><span>Membresías</span></div>
+      <div class="schedule-row"><b>Mensual</b><span>S/ 150</span></div>
+      <div class="schedule-row"><b>Trimestral</b><span>S/ 400</span></div>
+      <div class="schedule-row"><b>Anual</b><span>S/ 1,400</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UBICACIÓN + INSTALACIONES (foto + textura de puntos) ============ -->
+<section class="location" id="instalaciones">
+  <div class="container">
+    <div class="location-head">
+      <div data-reveal>
+        <span class="eyebrow">Nuestra Sede</span>
+        <h2 class="section-title"><span>San</span><span>Borja</span></h2>
+        <div class="location-addr">
+          <span><b>Dirección:</b> Av. San Borja Sur 225, San Borja 15036, Lima</span>
+          <span><b>Teléfono:</b> +51 1 476-9943 · +51 997 397 401</span>
+        </div>
+      </div>
+      <p class="lead" data-reveal>El gimnasio de fierros más antiguo de San Borja. Tres frentes, un solo estándar: vieja escuela.</p>
+    </div>
+
+    <div class="facility-grid">
+      <article class="facility-card" style="background-image:url('assets/img/facility-pesas.jpg')" data-reveal>
+        <span class="facility-tag">Musculación</span>
+        <div class="facility-body">
+          <h3>Fierros de Siempre</h3>
+          <p>Equipamiento completo para desarrollo muscular, al ritmo de la vieja escuela.</p>
+        </div>
+      </article>
+      <article class="facility-card" style="background-image:url('assets/img/facility-cardio.jpg')" data-reveal>
+        <span class="facility-tag">Cardio</span>
+        <div class="facility-body">
+          <h3>Todo El Cardio</h3>
+          <p>Máquinas de cardio para completar cada rutina de fuerza.</p>
+        </div>
+      </article>
+      <article class="facility-card" style="background-image:url('assets/img/facility-karate.jpg')" data-reveal>
+        <span class="facility-tag">Karate</span>
+        <div class="facility-body">
+          <h3>Artes Marciales</h3>
+          <p>Clases de karate con el Sensei Kokubo, en el mismo local.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENZO BEACH — su propio bloque, mismo patrón de ubicación ============ -->
+<section class="beach" id="enzo-beach">
+  <div class="container">
+    <span class="eyebrow" data-reveal>Nuestra Otra Sede</span>
+    <div class="beach-card" data-reveal style="margin-top:18px">
+      <div class="beach-body">
+        <div>
+          <h2 class="word-stack"><span>Enzo</span><span class="accent">Beach</span></h2>
+          <p>&ldquo;El primer gimnasio 100% playero de Sudamérica&rdquo; — así lo describe su propio Facebook. Playa Arica, Lurín.</p>
+          <p class="beach-note">Dirección exacta no publicada aún. Escríbenos para coordinar.</p>
+        </div>
+        <a class="btn btn-primary" href="https://www.facebook.com/enzobeach" target="_blank" rel="noopener">Síguenos en Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER 3 ============ -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="3" height="6"/><rect x="6" y="6" width="3" height="12"/><line x1="9" y1="12" x2="15" y2="12"/><rect x="15" y="6" width="3" height="12"/><rect x="19" y="9" width="3" height="6"/></svg>
+      Full Fierros
+    </span>
+    <span class="ticker-item">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-2 4-2 7a4 4 0 1 0 8 0c0-1-1-1.5-1-1.5.5 2-1 3-1 3 .5-3-1.5-3.5-1.5-6C14.5 3 12 2 12 2Z"/></svg>
+      Desde 1979
+    </span>
+    <span class="ticker-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="5"/><path d="M11.5 11.5 19 19"/><path d="M15 19h4v-4"/></svg>
+      Vieja Escuela
+    </span>
+  </div>
+</div>
+
+<!-- ============ TESTIMONIOS — reseñas reales de Google, con su logotipo,
+     avatar y estrellas. Jim 8-dic-2026: "aprovecha al máximo las reseñas de
+     Google: es lo mejor que tienes". Los autores llegan como el propio
+     Google los muestra (varios reseñadores públicos solo exponen sus
+     iniciales) — por eso cada uno lleva SIEMPRE un avatar y nunca una
+     iniciala sola como único elemento visual. El puntaje agregado (4.4★ /
+     +55) es el mejor dato disponible: coincide en 3 directorios de Lima
+     cruzados contra la ficha del negocio, pero no se pudo leer en vivo
+     desde Google Maps en esta sesión (confirmar y reemplazar cuando Enzo
+     dé acceso a su perfil de Google Business). ============ -->
+<section class="testimonials" id="testimonios">
+  <div class="container">
+    <div class="testi-head" data-reveal>
+      <span class="eyebrow">Testimonios</span>
+      <h2 class="section-title"><span>Lo que dicen</span><span>en el templo</span></h2>
+      <div class="testi-aggregate">
+        <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+        <span class="testi-aggregate-score">4.4</span>
+        <span class="testi-stars" aria-label="4.4 de 5 estrellas en Google">★★★★★</span>
+        <span class="testi-aggregate-count">+55 reseñas en Google</span>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card" data-reveal>
+        <div class="testi-top">
+          <img class="testi-avatar" src="assets/img/reviews/julio-sanchez.jpg" alt="Foto de perfil de Julio Sánchez Delgado" loading="lazy">
+          <div class="testi-who">
+            <span class="testi-name">Julio Sánchez Delgado</span>
+            <span class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+          </div>
+          <svg class="testi-google" viewBox="0 0 48 48" width="18" height="18" aria-label="Reseña de Google"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+        </div>
+        <p class="testi-quote">Tiene el más completo y variado equipamiento para alcanzar tus objetivos de desarrollo muscular y deportivo. Digno representante de la vieja escuela.</p>
+      </div>
+      <div class="testi-card" data-reveal>
+        <div class="testi-top">
+          <img class="testi-avatar" src="assets/img/reviews/andrea-paredes.jpg" alt="Foto de perfil de Andrea Paredes" loading="lazy">
+          <div class="testi-who">
+            <span class="testi-name">Andrea Paredes</span>
+            <span class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+          </div>
+          <svg class="testi-google" viewBox="0 0 48 48" width="18" height="18" aria-label="Reseña de Google"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+        </div>
+        <p class="testi-quote">El templo.</p>
+      </div>
+      <div class="testi-card" data-reveal>
+        <div class="testi-top">
+          <img class="testi-avatar" src="assets/img/reviews/alonso-jimenez.jpg" alt="Foto de perfil de Alonso Jiménez" loading="lazy">
+          <div class="testi-who">
+            <span class="testi-name">Alonso Jiménez</span>
+            <span class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+          </div>
+          <svg class="testi-google" viewBox="0 0 48 48" width="18" height="18" aria-label="Reseña de Google"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+        </div>
+        <p class="testi-quote">El mejor del Perú.</p>
+      </div>
+      <div class="testi-card" data-reveal>
+        <div class="testi-top">
+          <img class="testi-avatar" src="assets/img/reviews/eduardo-ramos.jpg" alt="Foto de perfil de Eduardo Ramos" loading="lazy">
+          <div class="testi-who">
+            <span class="testi-name">Eduardo Ramos</span>
+            <span class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+          </div>
+          <svg class="testi-google" viewBox="0 0 48 48" width="18" height="18" aria-label="Reseña de Google"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+        </div>
+        <p class="testi-quote">Excelente máquinas y cómodo, netamente full fieros.</p>
+      </div>
+      <div class="testi-card" data-reveal>
+        <div class="testi-top">
+          <img class="testi-avatar" src="assets/img/reviews/carlos-rojas.jpg" alt="Foto de perfil de Carlos Rojas" loading="lazy">
+          <div class="testi-who">
+            <span class="testi-name">Carlos Rojas</span>
+            <span class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+          </div>
+          <svg class="testi-google" viewBox="0 0 48 48" width="18" height="18" aria-label="Reseña de Google"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+        </div>
+        <p class="testi-quote">Muy buen gimnasio, si te gustan los fierros.</p>
+      </div>
+      <div class="testi-card" data-reveal>
+        <div class="testi-top">
+          <img class="testi-avatar" src="assets/img/reviews/gabriela-soto.jpg" alt="Foto de perfil de Gabriela Soto" loading="lazy">
+          <div class="testi-who">
+            <span class="testi-name">Gabriela Soto</span>
+            <span class="testi-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+          </div>
+          <svg class="testi-google" viewBox="0 0 48 48" width="18" height="18" aria-label="Reseña de Google"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+        </div>
+        <p class="testi-quote">Las clases de karate con Sensei Kokubo son lo máximo!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ — "+" gira 45° ============ -->
+<section class="faq">
+  <div class="container faq-layout">
+    <div class="faq-aside" data-reveal>
+      <span class="eyebrow">FAQs</span>
+      <h2 class="section-title"><span>Antes de</span><span>venir</span></h2>
+      <p style="margin-top:16px">Lo que más preguntan. Si falta algo, escríbenos directo.</p>
+    </div>
+    <div class="faq-list" data-reveal>
+      <div class="faq-item">
+        <button class="faq-q">¿Cuál es el horario de atención?<span class="faq-plus"></span></button>
+        <div class="faq-a"><p>Lunes a viernes de 6:00 am a 10:00 pm, sábados de 6:30 am a 10:00 pm. Domingos cerrado.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Dónde están ubicados?<span class="faq-plus"></span></button>
+        <div class="faq-a"><p>La sede principal está en Av. San Borja Sur 225, San Borja. La segunda sede, Enzo Beach, está en Playa Arica, Lurín.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Dictan clases de karate?<span class="faq-plus"></span></button>
+        <div class="faq-a"><p>Sí, con el Sensei Kokubo. Escríbenos por WhatsApp para confirmar días y horarios.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cuánto cuesta la membresía?<span class="faq-plus"></span></button>
+        <div class="faq-a"><p>Mensual S/ 150, trimestral S/ 400 y anual S/ 1,400. Pregúntanos por promociones vigentes.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cómo los contacto?<span class="faq-plus"></span></button>
+        <div class="faq-a"><p>Por WhatsApp al +51 997 397 401 / +51 925 713 315, o al teléfono fijo +51 1 476-9943.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL (ticker) ============ -->
+<div class="ticker-wrap cta">
+  <div class="ticker-track">
+    <span class="ticker-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M5 9l7-7 7 7M5 15l7 7 7-7"/></svg>
+      Escríbenos por WhatsApp
+    </span>
+    <span class="ticker-item">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 10l-5.5 4.8L18 22l-6-3.6L6 22l1.5-7.2L2 10l7.1-1.1L12 2Z"/></svg>
+      Visítanos en San Borja
+    </span>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contacto">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo footer-logo">
+          <img class="iso-img iso-img-footer" src="assets/img/isotipo-enzo.svg?v=1796762854" alt="" width="46" height="46" aria-hidden="true">
+          <img class="logo-img logo-img-footer" src="assets/img/logo-enzo.png" alt="Gimnasio Enzo — Formando campeones desde 1979" width="393" height="111">
+        </div>
+        <p>Av. San Borja Sur 225, San Borja, Lima. El templo de los fierros desde 1979. Formando campeones, como dice su propia marca.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Enzo</h4>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#programas">Programas</a>
+        <a href="#instalaciones">Instalaciones</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="tel:+5114769943">+51 1 476-9943</a>
+        <a href="https://wa.me/51997397401" target="_blank" rel="noopener">+51 997 397 401</a>
+        <a href="https://www.instagram.com/gimnasioenzo" target="_blank" rel="noopener">@gimnasioenzo</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Gimnasio Enzo. San Borja, Lima.</span>
+      <span>Hecho con fierros desde 1979.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Gimnasio Enzo",
+  "short_name": "Enzo",
+  "description": "El templo de los fierros en San Borja, Lima. Desde 1979.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+  "icons": [
+    { "src": "/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

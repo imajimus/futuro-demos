@@ -1,0 +1,852 @@
+/* ============================================================
+   GIMNASIO ENZO — San Borja, Lima. Desde 1979.
+   Calco estructural de una referencia internacional de gimnasios,
+   adaptado al negocio real de Enzo. Ver el reporte de build para
+   el detalle de qué se copió de la estructura y qué se sustituyó.
+
+   PALETA — derivada del ÁNGULO (el templo / vieja escuela /
+   full fierros / desde 1979), no de la fachada mostaza del local.
+   2026-12-08: el naranja (#ff5a2a) salía demasiado "fitness-app
+   genérico" — no decía "templo" ni "1979". Se reemplaza por un
+   DORADO VIEJO DE PLACA DE TROFEO (--brass), el tono de las
+   placas grabadas y letreros de gimnasios de barrio de antaño:
+   lee old-school sin esfuerzo y nadie lo confunde con un box de
+   moda. Proporción declarada: 65% negro profundo (--ink) · 22%
+   acero (--steel / --steel-dim) · 13% acento --brass.
+   Contraste: --brass sobre --ink = ~8.1:1 (AA de sobra, texto
+   normal). Texto SOBRE --brass usa --ink (oscuro), nunca blanco:
+   blanco sobre --brass da ~2.4:1 y no pasa AA.
+   ============================================================ */
+
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("../assets/fonts/clash-grotesk-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("../assets/fonts/clash-grotesk-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url("../assets/fonts/inter-display-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url("../assets/fonts/inter-display-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url("../assets/fonts/inter-display-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url("../assets/fonts/inter-display-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* paleta old-school de alto contraste */
+  --ink: #0b0b0c;
+  --ink-raised: #161617;
+  --ink-raised-2: #1e1e20;
+  --steel: #9aa0a6;
+  --steel-dim: #4d5157;
+  --paper: #f3efe6;
+  --paper-dim: #c9c4b8;
+  --brass: #c9a227;
+  --brass-dim: #a8872a;
+  --brass-ticker: #e3b335; /* 8-dic-2026: solo para la cinta, mas saturado que --brass (ver nota en .ticker-wrap) */
+  --google-gold: #fbbc05;
+
+  --font-display: "Clash Grotesk", "Inter Display", sans-serif;
+  --font-text: "Inter Display", sans-serif;
+
+  /* 8-dic-2026: --fs-hero y --fs-lead ahora responden tambien a la ALTURA
+     (termino "+ Nvh"), no solo al ancho -- regla nueva de Jim para toda la
+     fabrica: "el primer pantallazo tiene que caber entero en cualquier
+     pantalla, sin que se corte ni una palabra y sin que el usuario baje el
+     zoom". En una pantalla ancha pero baja (1366x768, 1280x720) el vw solo
+     no bajaba el tamano; el vh fuerza el achique cuando falta alto, no solo
+     cuando falta ancho. Detalle + las 5 alturas medidas:
+     ~/JimbOS/02-proyectos/infra/arsenal/crafts/designing/art-direction.md
+     §12 PRIMER PANTALLAZO. */
+  --fs-hero: clamp(2.2rem, 1.3rem + 2.6vw + 2.6vh, 6.4rem);
+  --fs-h1: clamp(2.1rem, 1.5rem + 2.6vw, 4rem);
+  --fs-h2: clamp(1.5rem, 1.25rem + 1.1vw, 2.375rem);
+  --fs-stat: clamp(2.5rem, 1.6rem + 4vw, 5rem);
+  --fs-lead: clamp(0.95rem, 0.8rem + 0.4vw + 0.6vh, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.9rem;
+  --fs-micro: 0.75rem;
+
+  --nav-h: 64px;
+  --container: 1200px;
+  --radius: 10px;
+  --ease: cubic-bezier(0.44, 0, 0.22, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, p, figure { margin: 0; }
+img, video { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: var(--brass);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-h1);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.section-title span { display: block; }
+.lead {
+  font-size: var(--fs-lead);
+  color: var(--paper-dim);
+  max-width: 46ch;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: var(--fs-small);
+  letter-spacing: 0.01em;
+  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
+  white-space: nowrap;
+}
+.btn-primary { background: var(--brass); color: var(--ink); }
+.btn-primary:hover { background: var(--paper); transform: translateY(-2px); }
+.btn-ghost { border: 1px solid rgba(243,239,230,0.3); color: var(--paper); }
+.btn-ghost:hover { border-color: var(--brass); color: var(--brass); transform: translateY(-2px); }
+.btn-dark { background: var(--ink); color: var(--paper); }
+.btn-dark:hover { background: var(--brass); color: var(--ink); }
+
+/* ---------- reveal on scroll ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+/* ============================================================
+   NAV — fixed, 64px, flota SOBRE el hero (no empuja el flujo)
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  background: rgba(11,11,12,0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(243,239,230,0.08);
+}
+.nav .container { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+/* ---------- logotipo — la versión "enzo" grande, con remate de carácter ----------
+   antes: kicker "Gimnasio" apilado ENCIMA del wordmark (competía con él).
+   ahora: el wordmark manda (mismo tamaño que ya llevaba en el footer, que es
+   la versión que a Jim le pareció más estética), "Gimnasio" pasa a un tag
+   caps/tracking fino al lado — contraste de PESO, no de jerarquía vertical —
+   y una línea de --brass hace de remate bajo el wordmark, como el subrayado
+   de una placa grabada.
+   8-dic-2026 — SUPERADO por el hallazgo del logotipo REAL del cliente
+   (su propia foto de perfil @gimnasioenzo, fondo aislado a transparente,
+   assets/img/logo-enzo.png). Ya no hay que decidir cuál versión NUESTRA
+   es más estética: las dos ubicaciones usan la MISMA marca real. El
+   remate de carácter es el que trae el logo real: el ® registrado y el
+   tagline propio "Formando campeones desde 1979" tallado en el arte. */
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.logo-img { height: 30px; width: auto; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.4)); }
+.logo-img-footer { height: 42px; }
+/* ---------- isotipo -- construccion iso + texto, en TODA la web (nav + footer)
+   8-dic-2026: el archivo real del cliente es solo wordmark (sin simbolo
+   separable), asi que el isotipo se construyo del wordmark mismo. Ver
+   assets/img/isotipo-enzo.svg para el detalle de la decision. */
+.iso-img { height: 34px; width: 34px; display: block; flex: none; }
+.footer-logo { display: inline-flex; align-items: center; gap: 14px; }
+.iso-img-footer { height: 46px; width: 46px; }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--paper-dim);
+  transition: color 0.2s var(--ease);
+}
+.nav-links a:hover { color: var(--paper); }
+.nav-cta { display: flex; align-items: center; gap: 16px; }
+.nav-cta .btn { padding: 10px 20px; }
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 26px;
+}
+.nav-toggle span { height: 2px; width: 100%; background: var(--paper); transition: transform .25s var(--ease), opacity .25s var(--ease); }
+.nav-mobile {
+  position: fixed;
+  inset: var(--nav-h) 0 0 0;
+  z-index: 99;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px 24px;
+  transform: translateY(-110%);
+  transition: transform .35s var(--ease);
+}
+.nav-mobile.is-open { transform: translateY(0); }
+.nav-mobile a { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; text-transform: uppercase; }
+.nav-mobile .btn { align-self: flex-start; margin-top: 12px; }
+
+/* ============================================================
+   PRIMER PANTALLAZO — .viewport-fold = 100vh exactos, hero +
+   cinta adentro. El hero ya NO es 100vh fijo: es flex:1 dentro
+   de un contenedor de 100vh, así que se achica lo justo para que
+   la cinta (alto real, no un número puesto a mano) quepa dentro
+   de la misma pantalla. "Desliza" + la cinta cierran la primera
+   impresión juntos, sin scroll — se mide con el navegador, no a
+   ojo (feedback de Jim, 8-dic-2026).
+   ============================================================ */
+.viewport-fold {
+  height: 100vh; /* fallback, navegadores sin svh */
+  height: 100svh; /* 8-dic-2026: small viewport height -- 100vh en Safari/
+    Chrome mobile incluye el area que tapa la barra de URL, asi que "cabe"
+    en el calculo pero no en la pantalla real; svh resta esa barra. */
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+}
+.viewport-fold > .ticker-wrap { flex: none; }
+
+/* HERO — ya no fuerza 100vh: llena lo que sobra tras la cinta.
+   La tira de textura (patrón de "+") corre en el borde superior. */
+.hero {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--nav-h) + 1px);
+  background: var(--ink);
+  overflow: hidden;
+}
+/* ---------- hero-photo -- panel propio, no fondo unico (8-dic-2026, 2da pasada)
+   Mobile-first: cubre todo el hero como antes (no toca el desfase 0 de la
+   cinta, que es matematica protegida). Desde 810px se convierte en panel
+   IZQUIERDO con el borde derecho desvanecido al fondo -- nunca un
+   rectangulo duro encerrando la foto (doctrina HiperArte / BlackFLOE). */
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 28% 20%;
+  display: block;
+}
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11,11,12,0.35) 0%, rgba(11,11,12,0.55) 45%, var(--ink) 100%);
+}
+@media (min-width: 810px) {
+  .hero-photo {
+    inset: 0 auto 0 0;
+    width: 46%;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 90%);
+            mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 90%);
+  }
+  .hero-photo::after {
+    background: linear-gradient(180deg, rgba(11,11,12,0.2) 0%, rgba(11,11,12,0.15) 55%, rgba(11,11,12,0.75) 100%);
+  }
+  /* el titular arranca despues del panel, ya dentro de la zona donde la
+     mascara ya empieza a desvanecer la foto -- se funden, no compiten. */
+  .hero-content .container { padding-left: clamp(0px, 30vw, 460px); }
+}
+.hero-texture-strip {
+  position: absolute;
+  top: var(--nav-h);
+  left: 0; right: 0;
+  height: 10px;
+  background-image: repeating-linear-gradient(45deg, var(--brass) 0 3px, transparent 3px 11px);
+  opacity: 0.9;
+  z-index: 2;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* 8-dic-2026: padding en clamp(), no fijo -- en 1280x720/1366x768 (ancho
+     pero bajo) 48px+40px fijos sumados a --fs-hero grande desbordaban la
+     cinta fuera del viewport. clamp() con vh lo achica solo cuando el alto
+     real falta, igual que --fs-hero arriba. */
+  padding: clamp(16px, 4vh, 48px) 0 clamp(14px, 3.4vh, 40px);
+}
+.hero-content .container { width: 100%; }
+.hero-eyebrow { color: var(--paper); opacity: 0.92; margin-bottom: 18px; }
+.hero-eyebrow::before { background: var(--paper); }
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-hero);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  max-width: 14ch;
+  color: var(--paper);
+}
+.hero h1 em { font-style: normal; color: var(--brass); }
+.hero-sub {
+  margin-top: 22px;
+  max-width: 46ch;
+  font-size: var(--fs-lead);
+  color: var(--paper-dim);
+}
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(12px, 3vh, 34px); }
+.hero-quote {
+  margin-top: clamp(12px, 3.4vh, 40px);
+  padding-left: 16px;
+  border-left: 2px solid var(--brass);
+  font-size: var(--fs-small);
+  color: var(--steel);
+  max-width: 42ch;
+}
+/* 8-dic-2026: en pantallas MUY bajas (<=740px de alto, ej. 1280x720 con
+   nav+cinta restando ~120px al hero) la cita es el elemento menos esencial
+   del primer pantallazo -- se oculta antes que permitir que el titular o la
+   cinta se corten. Nunca se oculta texto que SÍ es el mensaje (h1/sub/CTA). */
+@media (max-height: 740px) {
+  .hero-quote { display: none; }
+}
+.hero-quote b { color: var(--paper); font-weight: 600; }
+.scroll-cue {
+  position: absolute;
+  bottom: 18px;
+  left: 24px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+}
+.scroll-cue .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brass); animation: pulse 1.6s infinite var(--ease); }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+
+/* ============================================================
+   TICKER — cinta en loop. Se usa 3 veces (tras hero, antes de
+   Programas, antes de Testimonios) + una variante final de CTA.
+   8-dic-2026: corroborada en vivo contra la referencia estructural
+   (CrossFit Urban Edge, crossfiturbanedge.com, Framer — medido con
+   Playwright headless). Jim: "no es exactamente igual... la otra
+   era mucho más visible". Medidos ambos lados:
+   REFERENCIA — bg #FFF569 (amarillo casi neón, no un dorado) · texto
+   28px / weight 600 / letter-spacing -1px (NO uppercase, el copy ya
+   viene en mayúscula) · altura 64px (10px padding + fila 44px) ·
+   separador = el propio ícono alternado (Dumbell/Star), SIN punto
+   aparte · gap entre ítems 40px, ícono-texto 10px.
+   NUESTRA (antes) — bg brass #C9A227 (bronce apagado, mucho menos
+   croma/pop que el amarillo de referencia — esto es lo que Jim
+   recordaba distinto) · texto ~22px / weight 700 / tracking +0.01em
+   (más flojo, menos "clavado" que el -1px de referencia) · separador
+   = un ticker-dot REDUNDANTE ademas del ícono (la referencia no lo
+   tiene: el ícono ES el separador) · altura ~61px (ya cerca).
+   AJUSTE — se sube el brass a una variante más saturada SOLO en la
+   cinta (--brass-ticker, el resto del sitio sigue con --brass: esto
+   no es "copiar el amarillo de otro", es devolverle el pop que Jim
+   recuerda sin romper la identidad "placa de trofeo" ya aprobada) ·
+   texto más grande y más tracked-in (clamp hasta 28px, -0.02em) ·
+   se elimina el ticker-dot (el ícono de cada ítem pasa a ser el
+   separador, igual que la referencia) · gap 40px igual que la
+   referencia · altura controlada con line-height propio para
+   aterrizar cerca de 64px. Contraste ink(#0b0b0c) sobre el nuevo
+   --brass-ticker(#e3b335): 7.3:1 (AA de sobra, y más vívido que
+   antes). Velocidad: el track de la referencia no animó durante la
+   captura headless (gatillo por scroll/IntersectionObserver de
+   Framer Motion, no CSS puro) — no se pudo medir su px/s en vivo.
+   Se acelera la nuestra de 22s a 14s (más enérgica, acorde a "full
+   fierros") como estimación razonada, declarada como tal.
+   ============================================================ */
+.ticker-wrap {
+  position: relative;
+  background: var(--brass-ticker);
+  color: var(--ink);
+  overflow: hidden;
+  padding: 13px 0;
+  border-top: 1px solid rgba(11,11,12,.15);
+  border-bottom: 1px solid rgba(11,11,12,.15);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 14s linear infinite;
+  gap: 40px;
+}
+.ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker-item svg { width: 20px; height: 20px; flex: none; }
+
+/* final CTA ticker: misma mecánica, fondo ink / texto paper */
+.ticker-wrap.cta {
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 1px solid var(--steel-dim);
+  border-bottom: 1px solid var(--steel-dim);
+}
+
+/* ============================================================
+   ABOUT — video de fondo + 2 titulares palabra-por-línea
+   ============================================================ */
+.about { position: relative; padding: 120px 0 90px; background: var(--ink); overflow: hidden; }
+.about-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.about-video video, .about-video img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(0.25) brightness(0.45);
+}
+.about-video::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--ink) 0%, rgba(11,11,12,0.72) 30%, rgba(11,11,12,0.72) 70%, var(--ink) 100%);
+}
+.about .container { position: relative; z-index: 1; }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+.about-block + .about-block { margin-top: 64px; }
+.word-stack {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-h1);
+  line-height: 0.96;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 18px;
+}
+.word-stack span {
+  display: block;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+.word-stack span:nth-child(1) { transition-delay: 0.02s; }
+.word-stack span:nth-child(2) { transition-delay: 0.12s; }
+.word-stack span:nth-child(3) { transition-delay: 0.22s; }
+[data-reveal].is-visible .word-stack span { opacity: 1; transform: translateY(0); }
+.word-stack span.accent { color: var(--brass); }
+.about-block p { color: var(--paper-dim); font-size: var(--fs-body); max-width: 48ch; }
+.about-stats {
+  margin-top: 90px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  border-top: 1px solid var(--steel-dim);
+  padding-top: 40px;
+}
+.stat { text-align: left; }
+.stat .num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-stat);
+  color: var(--paper);
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.stat .num .plus { color: var(--brass); }
+.stat .label {
+  margin-top: 10px;
+  font-size: var(--fs-small);
+  color: var(--steel);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+/* nth-child stagger: 3 stats entran una tras otra, no en bloque */
+.about-stats .stat:nth-child(1) { transition-delay: 0s; }
+.about-stats .stat:nth-child(2) { transition-delay: 0.1s; }
+.about-stats .stat:nth-child(3) { transition-delay: 0.2s; }
+
+/* ============================================================
+   PROGRAMS — tarjetas numeradas 01..0N
+   ============================================================ */
+.programs { padding: 110px 0; background: var(--ink); }
+.programs-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 56px;
+}
+.programs-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 44px;
+  align-items: start;
+}
+.programs-side { position: sticky; top: calc(var(--nav-h) + 24px); border-radius: var(--radius); overflow: hidden; aspect-ratio: 3/4; }
+.programs-side img { width: 100%; height: 100%; object-fit: cover; }
+.programs-list { display: flex; flex-direction: column; gap: 2px; }
+.program-card {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 20px;
+  align-items: start;
+  padding: 26px 22px;
+  border-radius: var(--radius);
+  background: var(--ink-raised);
+  position: relative;
+}
+.program-card + .program-card { margin-top: 10px; }
+.programs-list .program-card:nth-child(1) { transition-delay: 0s; }
+.programs-list .program-card:nth-child(2) { transition-delay: 0.1s; }
+.programs-list .program-card:nth-child(3) { transition-delay: 0.2s; }
+.program-time {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--brass);
+}
+.program-topic h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.01em; }
+.program-topic p { margin-top: 8px; color: var(--paper-dim); font-size: var(--fs-small); max-width: 54ch; }
+.program-meta { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; font-size: var(--fs-micro); color: var(--steel); text-transform: uppercase; letter-spacing: 0.04em; }
+.program-meta .pendiente { color: var(--brass-dim); }
+.program-cta { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.program-level { font-size: var(--fs-micro); color: var(--steel); text-align: right; max-width: 14ch; }
+.program-cta .btn { padding: 9px 18px; font-size: var(--fs-micro); }
+
+/* ============================================================
+   SCHEDULE TEASER
+   ============================================================ */
+.schedule { padding: 90px 0; background: var(--ink-raised); }
+.schedule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.schedule-hours { display: flex; flex-direction: column; gap: 14px; }
+.schedule-row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--steel-dim); padding-bottom: 12px; font-size: var(--fs-small); }
+.schedule-row b { color: var(--paper); font-weight: 600; }
+.schedule-row span { color: var(--steel); }
+.schedule-row.closed span { color: var(--brass-dim); }
+.schedule-divider {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--steel-dim);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+}
+
+/* ============================================================
+   LOCATION + FACILITIES (foto de fondo + textura de puntos)
+   ============================================================ */
+.location { padding: 110px 0 60px; background: var(--ink); }
+.location-head { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; margin-bottom: 56px; }
+.location-addr { margin-top: 18px; display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-small); color: var(--steel); }
+.location-addr b { color: var(--paper); font-weight: 600; }
+.facility-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.facility-grid .facility-card:nth-child(1) { transition-delay: 0s; }
+.facility-grid .facility-card:nth-child(2) { transition-delay: 0.1s; }
+.facility-grid .facility-card:nth-child(3) { transition-delay: 0.2s; }
+.facility-card {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background-size: cover;
+  background-position: center;
+}
+.facility-card::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(11,11,12,0.1) 0%, rgba(11,11,12,0.92) 92%);
+}
+.facility-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: url("../assets/img/dot-texture.svg");
+  background-size: 54px 54px;
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+}
+.facility-tag {
+  position: absolute; top: 18px; left: 18px; z-index: 2;
+  font-size: var(--fs-micro); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+  background: var(--ink); color: var(--brass);
+  padding: 6px 12px; border-radius: 999px;
+}
+.facility-body { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 2; }
+.facility-body h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; text-transform: uppercase; color: var(--paper); }
+.facility-body p { margin-top: 8px; font-size: var(--fs-small); color: var(--paper-dim); }
+
+/* ============================================================
+   ENZO BEACH — su propio bloque, mismo patrón que .location
+   8-dic-2026: fondo reemplazado por una foto REAL de su sede de playa
+   (recortada de la propia foto de perfil de @enzobeach en Facebook,
+   graph.facebook.com/enzobeach/picture — arena, ola y mar reales,
+   logo propio recortado fuera para no duplicar marca con el heading).
+   "La sede de playa merece foto propia" — ya no es solo texto y CTA.
+   ============================================================ */
+.beach { padding: 90px 0 110px; background: var(--ink); }
+.beach-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  background: linear-gradient(180deg, rgba(11,11,12,0.15) 0%, rgba(11,11,12,0.9) 85%), url("../assets/img/beach-location.jpg") center 60% / cover no-repeat;
+}
+.beach-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: url("../assets/img/dot-texture.svg");
+  background-size: 54px 54px;
+  mix-blend-mode: soft-light;
+  opacity: 0.8;
+}
+.beach-body { position: relative; z-index: 1; padding: 40px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; width: 100%; }
+.beach-body .word-stack { font-size: var(--fs-h1); margin-bottom: 10px; }
+.beach-body p { color: var(--paper-dim); max-width: 46ch; }
+.beach-note { margin-top: 10px; font-size: var(--fs-micro); color: var(--steel); }
+
+/* ============================================================
+   TESTIMONIALS — reseñas de Google: logo + avatar + estrellas.
+   Nunca solo texto con iniciales (regla de Jim, 8-dic-2026): cada
+   reseña lleva su avatar (letra sobre un color, igual que el
+   propio Google dibuja un avatar cuando no hay foto de perfil) y
+   el logotipo de Google, para que se note que es prueba social
+   real y no una cita suelta inventada.
+   ============================================================ */
+.testimonials { padding: 110px 0; background: var(--ink-raised); }
+.testi-head { max-width: 640px; margin-bottom: 56px; }
+.testi-aggregate {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.testi-aggregate-score { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--paper); }
+.testi-aggregate-count { font-size: var(--fs-small); color: var(--steel); }
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.testi-grid .testi-card:nth-child(1) { transition-delay: 0s; }
+.testi-grid .testi-card:nth-child(2) { transition-delay: 0.08s; }
+.testi-grid .testi-card:nth-child(3) { transition-delay: 0.16s; }
+.testi-grid .testi-card:nth-child(4) { transition-delay: 0.24s; }
+.testi-grid .testi-card:nth-child(5) { transition-delay: 0.32s; }
+.testi-grid .testi-card:nth-child(6) { transition-delay: 0.4s; }
+.testi-card {
+  background: var(--ink);
+  border-radius: var(--radius);
+  padding: 26px;
+  border: 1px solid var(--steel-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.testi-top { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  flex: none;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 0 0 1.5px rgba(243,239,230,0.15);
+}
+.testi-who { display: flex; flex-direction: column; gap: 3px; line-height: 1.1; }
+.testi-name { font-size: var(--fs-small); font-weight: 600; color: var(--paper); }
+.testi-stars { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--google-gold); }
+.testi-google { flex: none; margin-left: auto; }
+.testi-quote { font-size: var(--fs-small); color: var(--paper-dim); flex: 1; }
+
+/* ============================================================
+   FAQ — acordeón, "+" gira 45deg
+   ============================================================ */
+.faq { padding: 110px 0; background: var(--ink); }
+.faq-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; }
+.faq-list { display: flex; flex-direction: column; }
+.faq-item { border-bottom: 1px solid var(--steel-dim); }
+.faq-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 4px;
+  text-align: left;
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--paper);
+}
+.faq-plus {
+  flex: none;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--steel-dim);
+  position: relative;
+  transition: transform .3s var(--ease), background-color .3s var(--ease), border-color .3s var(--ease);
+}
+.faq-plus::before, .faq-plus::after {
+  content: "";
+  position: absolute;
+  background: var(--paper);
+  transition: background-color .3s var(--ease);
+}
+.faq-plus::before { left: 8px; right: 8px; top: 13px; height: 2px; }
+.faq-plus::after { top: 8px; bottom: 8px; left: 13px; width: 2px; }
+.faq-item.is-open .faq-plus { transform: rotate(45deg); background: var(--brass); border-color: var(--brass); }
+.faq-item.is-open .faq-plus::before, .faq-item.is-open .faq-plus::after { background: var(--ink); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s var(--ease); }
+.faq-a p { padding: 0 4px 22px; color: var(--paper-dim); font-size: var(--fs-small); max-width: 56ch; }
+.faq-aside { align-self: start; border-left: 2px solid var(--brass); padding-left: 24px; }
+.faq-aside p { color: var(--steel); font-size: var(--fs-small); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer { background: var(--ink); border-top: 1px solid var(--steel-dim); padding: 56px 0 28px; }
+.footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+.footer-brand p { margin-top: 14px; color: var(--steel); font-size: var(--fs-small); max-width: 32ch; }
+.footer-col h4 { font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.08em; color: var(--steel); margin-bottom: 14px; }
+.footer-col a, .footer-col span { display: block; font-size: var(--fs-small); color: var(--paper-dim); margin-bottom: 10px; }
+.footer-col a:hover { color: var(--brass); }
+.footer-bottom {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--steel-dim);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: var(--fs-micro);
+  color: var(--steel);
+}
+
+/* ============================================================
+   BREAKPOINTS — mismos 3 cortes que el original (1200 / 810 / 809)
+   ============================================================ */
+@media (max-width: 1199px) {
+  .about-grid, .location-head, .schedule-grid { grid-template-columns: 1fr; }
+  .programs-layout { grid-template-columns: 1fr; }
+  .programs-side { position: static; aspect-ratio: 16/9; }
+  .facility-grid { grid-template-columns: repeat(2, 1fr); }
+  .faq-layout { grid-template-columns: 1fr; }
+  .faq-aside { border-left: none; border-top: 2px solid var(--brass); padding-left: 0; padding-top: 20px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 809px) {
+  .nav-links, .nav-cta .btn-ghost { display: none; }
+  .nav-toggle { display: flex; }
+  .hero h1 { max-width: 11ch; }
+  .about-stats { grid-template-columns: 1fr; gap: 28px; }
+  .facility-grid { grid-template-columns: 1fr; }
+  .program-card { grid-template-columns: 1fr; }
+  .program-cta { align-items: flex-start; flex-direction: row; justify-content: space-between; width: 100%; }
+  .beach-body { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .programs-head { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   PREFERS-REDUCED-MOTION — el contenido aparece de inmediato,
+   la cinta deja de desplazarse, el pulso del scroll-cue se apaga.
+   Nada queda invisible esperando una animación que no va a correr.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  .word-stack span,
+  .faq-plus,
+  .faq-a,
+  .btn,
+  .nav-toggle span,
+  .nav-mobile {
+    transition: none !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .word-stack span { opacity: 1 !important; transform: none !important; }
+  .ticker-track { animation: none !important; }
+  .scroll-cue .dot { animation: none !important; }
+}

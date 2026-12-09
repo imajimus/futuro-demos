@@ -1,0 +1,55 @@
+/* Mercedes Pastelería Café — tipografía autohospedada
+   Suez One (titulares) · Prompt (botones/UI) · Roboto (cuerpo)
+   Fuentes bajadas de Google Fonts (SIL/Apache, licencia libre), servidas
+   localmente para no depender de ningún CDN externo. */
+
+@font-face {
+  font-family: 'Suez One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/suezone-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Prompt';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/prompt-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Prompt';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/prompt-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Prompt';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/prompt-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Prompt';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/prompt-700.woff2') format('woff2');
+}
+
+/* Roboto v51 es variable: un solo archivo cubre 400-700 */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/roboto-var.woff2') format('woff2-variations'), url('../fonts/roboto-var.woff2') format('woff2');
+}
+
+/* Yeseva One retirada 2026-12-08: el wordmark "MERCEDES" ya no se recrea con
+   tipografía — usa el logotipo original del cliente (logo.jpg), recortado y
+   adecuado en color. Regla nueva de Jim: si existe el archivo original, se
+   aprovecha; no se dibuja uno nuevo. Ver assets/img/logo-mercedes*.png. */

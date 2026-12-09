@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Isotipo Gimnasio Enzo">
+  <!-- 8-dic-2026, corregido: Jim confirmo que SI existe isotipo real (no es
+       100% tipografico como concluyo la pasada anterior). Aparece como marca
+       de agua en cian sobre el fondo NEGRO de la propia portada oficial de
+       Facebook del gimnasio (pagina facebook.com/gimnasioenzo, foto de
+       portada del comunicado de cierre por COVID; verificado en vivo vía
+       m.facebook.com/gimnasioenzo -> og:image, objeto
+       88956924_2823949714337824_3068799487846645760_n.png). Esa fuente solo
+       sirve a 394x394 (recompresion webp agresiva de Facebook, con ruido
+       tipo posterizado); se aislo el relleno cian (~#C0FFFF) con
+       ImageMagick (fuzz + canal + morfologia) para leer la silueta real:
+       una figura musculosa de busto, cabeza inclinada, UN brazo flexionado
+       con el puno cerca del hombro/cabeza (pose de biceps), torso
+       marcado estrechandose a la cintura. Este trazo limpia esa silueta
+       encontrada (no es un icono nuevo inventado) y la deja nitida al
+       mismo peso de trazo, mismas esquinas redondeadas y mismo color
+       (#c9a227, brass/dorado viejo) que el resto del lockup, dentro del
+       mismo anillo de "placa de trofeo" ya aprobado. -->
+  <circle cx="50" cy="50" r="45.5" fill="none" stroke="#c9a227" stroke-width="5"/>
+  <g fill="#c9a227">
+    <!-- cabeza, inclinada hacia el brazo flexionado -->
+    <circle cx="48" cy="24" r="7.4"/>
+    <!-- cuello -->
+    <path d="M43.5 29.5 h9 v5 h-9 z"/>
+    <!-- brazo flexionado: biceps + antebrazo subiendo hasta el puno junto a la cabeza -->
+    <path d="M58 33
+             C 63 31, 68 27, 69.5 20
+             C 70.6 15.2, 68.6 11, 64.4 10.2
+             C 60.6 9.5, 57.7 12.3, 57.3 16.4
+             C 57 19.6, 58.6 21.6, 61 22.6
+             C 58.6 25, 56.4 28.6, 55.6 33.4 Z"/>
+    <!-- puno -->
+    <circle cx="64.6" cy="15.6" r="5.8"/>
+    <!-- hombro/trapecio + torso ensanchado arriba, angosto en la cintura (fisico marcado) -->
+    <path d="M34.5 33
+             C 40 29.6, 56 29.6, 60.4 33.6
+             C 66 38.8, 67.6 47, 65 54.6
+             C 68.4 60.4, 69.4 68.6, 67.6 77
+             L 29 77
+             C 27 68.6, 28 60.2, 31.4 54.4
+             C 28.6 47, 29.6 38.4, 34.5 33 Z"/>
+    <!-- brazo de apoyo, pegado al torso -->
+    <path d="M29.5 36.4
+             C 25 39.4, 22.6 45.4, 23.4 52
+             C 24 57.2, 26.6 60.6, 30.4 62
+             C 31 55.6, 31.6 47.4, 33.4 40.8 Z"/>
+    <!-- linea de definicion abdominal (marca el "flexionando") -->
+    <path d="M44 58 h12 v4.2 h-12 z" opacity=".55"/>
+  </g>
+</svg>
