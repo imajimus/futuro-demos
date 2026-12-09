@@ -583,3 +583,39 @@ h4,.h4{font-size:1.125rem;line-height:1.25}
 .foto-marca img{filter:contrast(1.12) saturate(1.08)}
 .foto-marca::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(160deg,rgba(255,56,85,.16),rgba(0,0,0,.1));mix-blend-mode:multiply}
+
+/* ===========================================================================
+   9-dic · Paleta de entrenador: negro + rojo de marca. Fuera el verde limón
+   y el celeste, que peleaban con el rojo. El blanco se mantiene donde suma
+   (resultados), pero el sitio baja de temperatura.
+   =========================================================================== */
+:root{
+  --tinta:#0b0d0f;        /* negro de marca, no el azul marino */
+  --tinta-800:#15181c;
+  --humo:#f3f1ef;         /* el blanco baja un punto: deja de ser clínico */
+}
+body{background:var(--humo)}
+
+/* Botón principal: negro, con el rojo reservado al acento */
+.boton--tinta{background:var(--tinta);color:#fff}
+.boton--tinta:hover{background:var(--rojo-600);color:#fff}
+
+/* El verde limón que quedaba en la tarjeta de newsletter pasa a negro */
+.newsletter-card{background-color:var(--tinta) !important;color:#fff}
+.newsletter-card .h3,.newsletter-card .texto{color:#fff}
+
+/* Portada: la foto manda, el texto se lee sobre un degradado desde la izquierda */
+.hero-imagen::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(11,13,15,.92) 0%,rgba(11,13,15,.72) 38%,rgba(11,13,15,.18) 70%,rgba(11,13,15,0) 100%);
+}
+.hero-imagen{position:relative}
+.hero-contenido{position:relative;z-index:2}
+.hero h1{color:#fff}
+.hero h1 em{font-style:normal;color:var(--rojo-500);border-bottom:3px solid var(--rojo-500)}
+.hero .texto,.hero p{color:rgba(255,255,255,.88)}
+
+/* Secciones oscuras: el sitio deja de ser todo blanco */
+.gimnasio,.tips{background:var(--tinta);color:#fff}
+.gimnasio .h2,.gimnasio .texto,.tips .h2,.tips .tip-titulo,.tips .texto{color:#fff}
+.tips-titulo{color:#fff}

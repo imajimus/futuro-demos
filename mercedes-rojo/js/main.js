@@ -37,6 +37,25 @@
     document.querySelectorAll('.rev').forEach(function (s) { s.classList.add('on'); });
   }
 
+  // 3b · los pilares: el rosetón rojo oscuro gira y entra, y el texto sube
+  var pilares = [].slice.call(document.querySelectorAll('[data-pilar]'));
+  if (reducido) {
+    pilares.forEach(function (p) { p.classList.add('viva'); });
+  } else if ('IntersectionObserver' in window) {
+    var obPil = new IntersectionObserver(function (es) {
+      es.forEach(function (e, i) {
+        if (e.isIntersecting) {
+          var idx = pilares.indexOf(e.target);
+          setTimeout(function () { e.target.classList.add('viva'); }, idx * 140);
+          obPil.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    pilares.forEach(function (p) { obPil.observe(p); });
+  } else {
+    pilares.forEach(function (p) { p.classList.add('viva'); });
+  }
+
   // 4 · "estamos aquí para ti" se enciende al entrar la carta
   var carta = document.querySelector('[data-carta]');
   if (carta) {

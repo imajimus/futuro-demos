@@ -134,8 +134,7 @@ h1, h2, h3 {
 .sello .linea { margin-bottom: 0; }
 .sello-circulo {
   position: relative;
-  width: clamp(230px, 20vw + 12vh, 390px);
-  aspect-ratio: 1;
+  width: clamp(290px, 26vw + 14vh, 520px);
   display: grid;
   place-items: center;
 }
@@ -147,7 +146,7 @@ h1, h2, h3 {
   letter-spacing: 2.1px;
   fill: var(--tinta);
 }
-.sello-marca { width: 62%; }
+.sello-marca { width: 100%; }
 
 /* ===========================================================================
    2B · EL SELLO SE ABRE — foto circular que crece a pantalla completa.
@@ -200,7 +199,7 @@ h1, h2, h3 {
   font-stretch: 62.5%;
   font-size: var(--fs-manifiesto);
   line-height: 1.14;
-  max-width: 19ch;
+  max-width: 30ch;
   margin: 0 auto;
 }
 /* Cada palabra arranca apagada sobre el rojo y se enciende al pasar. */
@@ -219,12 +218,20 @@ h1, h2, h3 {
 .roseta {
   flex: 0 0 auto;
   width: 34px; height: 34px;
-  background: var(--crema);
+  background: var(--vino);
   clip-path: polygon(50% 0%,61% 9%,75% 5%,80% 19%,94% 21%,93% 35%,105% 44%,98% 56%,
                      105% 68%,93% 77%,94% 91%,80% 93%,75% 107%,61% 103%,50% 112%,
                      39% 103%,25% 107%,20% 93%,6% 91%,7% 77%,-5% 68%,2% 56%,
                      -5% 44%,7% 35%,6% 21%,20% 19%,25% 5%,39% 9%);
-  opacity: 0.92;
+  opacity: 0;
+  transform: scale(0.3) rotate(-60deg);
+  transition: opacity .6s var(--curva), transform .8s var(--curva);
+}
+.pilar.viva .roseta { opacity: 1; transform: scale(1) rotate(0deg); }
+.pilar h3, .pilar p { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--curva) .12s, transform .6s var(--curva) .12s; }
+.pilar.viva h3, .pilar.viva p { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .roseta, .pilar h3, .pilar p { opacity: 1 !important; transform: none !important; }
 }
 .pilar h3 {
   font-family: var(--texto);
@@ -279,11 +286,7 @@ h1, h2, h3 {
   text-transform: uppercase;
   letter-spacing: -0.005em;
 }
-.carta h2 em {
-  font-style: italic;
-  text-transform: none;
-  font-size: 0.62em;
-}
+
 /* Los flotantes se mueven con el scroll: data-flota="-1" entra por la
    izquierda, "1" por la derecha, controlado desde main.js (sin libs nuevas). */
 .flota {
@@ -298,6 +301,9 @@ h1, h2, h3 {
 .sangre { display: block; width: 100%; }
 .sangre img { width: 100%; height: clamp(300px, 52vh, 560px); object-fit: cover; }
 .sangre--cierre img { height: clamp(420px, 92vh, 980px); }
+/* Entera: se ve completa, sin recorte (pedido de Jim) */
+.sangre--entera img { height: auto; }
+.sangre--ancha img { width: 100%; height: clamp(340px, 62vh, 720px); object-fit: cover; }
 
 /* 6 · LA MESA — tres fotos verticales y el texto al costado */
 .mesa { background: var(--crema); padding: clamp(3rem, 7vh, 5rem) 0; }
@@ -423,14 +429,14 @@ h1, h2, h3 {
 .subir svg { width: 20px; height: 20px; }
 
 /* 9 · RESEÑAS */
-.resenas { background: var(--crema); padding: clamp(3rem, 7vh, 5rem) 0; }
+
 .resenas-cabeza { text-align: center; margin-bottom: clamp(1.8rem, 4vh, 2.8rem); }
-.resenas-cabeza h2 { font-size: var(--fs-titulo); color: var(--rojo-vivo); }
-.estrellas { color: var(--rojo); letter-spacing: 0.16em; font-size: 0.95rem; margin-top: 0.5rem; }
-.resenas-grilla { display: grid; grid-template-columns: 1fr; gap: 1px; background: rgba(26,23,24,.12); border: 1px solid rgba(26,23,24,.12); }
-.resena { background: var(--crema); padding: clamp(1.2rem, 3vw, 1.8rem); display: flex; flex-direction: column; gap: 0.7rem; }
-.resena p { margin: 0; font-size: 0.94rem; }
-.resena b { font-size: 0.86rem; margin-top: auto; }
+
+
+
+
+
+
 
 /* 10 · PIE */
 footer { background: var(--rojo-vivo); color: var(--crema); padding: clamp(2.6rem, 6vh, 4rem) 0 2rem; }
@@ -483,3 +489,115 @@ footer { background: var(--rojo-vivo); color: var(--crema); padding: clamp(2.6re
   .flota--brioche   { width: 42vw; top: 2%; right: -10%; transform: none; }
   .flota--pan       { width: 36vw; bottom: 1%; left: -8%; }
 }
+
+/* ===========================================================================
+   BLOQUE GIGANTE — el calco literal de PANETTERIA / PASTICCERIA:
+   titular enorme, texto a la izquierda, dibujo de línea a la derecha,
+   cinta roja y foto a lo ancho.
+   =========================================================================== */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.bloque-gigante { background: var(--crema); padding: clamp(3rem, 8vh, 5.4rem) 0 0; }
+.gigante {
+  font-size: clamp(3rem, 0.5rem + 9.5vw, 11rem);
+  line-height: 0.9;
+  color: var(--rojo-vivo);
+  letter-spacing: -0.012em;
+  margin-bottom: clamp(1.6rem, 4vh, 2.8rem);
+}
+.bloque-gigante-cuerpo {
+  display: grid; grid-template-columns: 1fr; gap: 2rem;
+  align-items: start;
+  padding-bottom: clamp(2.4rem, 6vh, 4rem);
+}
+.bloque-gigante-cuerpo p {
+  margin: 0; max-width: 62ch;
+  font-size: var(--fs-lead); line-height: 1.6;
+  color: var(--rojo-vivo);
+}
+.dibujo { width: clamp(130px, 16vw, 190px); justify-self: start; }
+.dibujo path { fill: none; stroke: var(--rojo-vivo); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cinta { height: 18px; background: var(--rojo-vivo); }
+
+.bloque-gigante--rojo { background: var(--rojo-vivo); }
+.bloque-gigante--rojo .gigante { color: var(--crema); }
+.bloque-gigante--rojo .bloque-gigante-cuerpo p { color: var(--crema); }
+.bloque-gigante--rojo .dibujo path { stroke: var(--crema); }
+
+/* ===========================================================================
+   LA HISTORIA — "Hubo una vez", capítulos en tarjetas blancas, sello y foto
+   =========================================================================== */
+.historia { background: var(--crema); padding: clamp(3.4rem, 9vh, 6rem) 0 clamp(4rem, 10vh, 6.6rem); }
+.historia-grilla { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 3.4rem); align-items: start; }
+.historia-titulo {
+  font-size: clamp(2.4rem, 1.2rem + 4.4vw, 5.4rem);
+  color: var(--rojo-vivo);
+  margin-bottom: clamp(2rem, 5vh, 3.4rem);
+  white-space: nowrap; overflow: hidden;
+}
+.historia-titulo em { font-style: italic; }
+.historia-titulo span { opacity: 0.16; font-style: italic; }
+.historia-capitulos { display: grid; gap: 1rem; }
+.capitulo {
+  position: relative;
+  background: #fff; padding: clamp(1.2rem, 3vw, 1.8rem) 3.4rem clamp(1.6rem, 4vw, 2.4rem) clamp(1.2rem, 3vw, 1.8rem);
+  min-height: 9rem; display: flex; flex-direction: column; justify-content: space-between;
+}
+.capitulo .rotulo { color: var(--vino); font-size: 0.7rem; }
+.capitulo h3 { font-size: clamp(1.3rem, 1rem + 1.2vw, 2rem); color: var(--tinta); margin-top: 2.2rem; }
+.capitulo-mano { position: absolute; right: 1.2rem; bottom: 1.3rem; color: var(--rojo); font-size: 1.1rem; }
+
+.historia-visual { position: relative; }
+.sello-historia { position: absolute; left: 0; top: -18px; width: 104px; z-index: 2; }
+.sello-historia svg text { font-family: var(--texto); font-size: 7.6px; font-weight: 700; letter-spacing: 1.2px; fill: var(--crema); }
+.historia-foto img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  filter: grayscale(1) contrast(1.08) sepia(1) hue-rotate(-28deg) saturate(3.4);
+}
+
+/* ===========================================================================
+   RESEÑAS SOBRE ROJO — con foto, estrellas y el logotipo de Google
+   =========================================================================== */
+.resenas { background: var(--rojo-vivo); color: var(--crema); padding: clamp(3.4rem, 8vh, 5.6rem) 0; }
+.resenas-cabeza { text-align: center; margin-bottom: clamp(2rem, 5vh, 3rem); }
+.resenas-cabeza h2 { font-size: var(--fs-titulo); color: var(--crema); }
+.estrellas {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  margin-top: 0.8rem; font-size: 1rem; color: var(--crema);
+}
+.estrellas b { font-family: var(--display); font-stretch: 62.5%; font-size: 1.6rem; }
+.estrellas span { opacity: 0.86; font-size: 0.92rem; }
+.estrella { width: 22px; height: 22px; fill: #FBBC05; display: block; }
+.resena-estrellas { display: flex; gap: 2px; margin-bottom: 0.9rem; }
+.resena-estrellas .estrella { width: 15px; height: 15px; }
+
+.resenas-grilla { display: grid; grid-template-columns: 1fr; gap: 1rem; background: none; border: 0; }
+.resena {
+  background: color-mix(in srgb, var(--vino) 34%, var(--rojo-vivo));
+  color: var(--crema);
+  padding: clamp(1.3rem, 3vw, 1.9rem);
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.resena p { margin: 0 0 0.6rem; font-size: 0.95rem; line-height: 1.55; }
+.resena-pie { display: flex; align-items: center; gap: 0.7rem; margin-top: auto; }
+.resena-pie img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex: none; }
+.resena-pie b { font-size: 0.86rem; font-weight: 600; }
+.g-logo { width: 54px; height: 18px; margin-left: auto; flex: none; }
+
+@media (min-width: 720px) {
+  .bloque-gigante-cuerpo { grid-template-columns: 1.55fr 1fr; gap: 3rem; align-items: center; }
+  .dibujo { justify-self: end; }
+  .historia-grilla { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; }
+  .sello-historia { left: -34px; width: 118px; }
+}
+@media (min-width: 1040px) {
+  .resenas-grilla { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 720px) and (max-width: 1039px) {
+  .resenas-grilla { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* El panetón real de Mercedes, recortado, en vez de un dibujo */
+.bloque-gigante--producto { padding-bottom: clamp(2rem, 5vh, 3.4rem); }
+.producto-suelto { width: clamp(190px, 26vw, 330px); justify-self: center; filter: drop-shadow(0 18px 30px rgba(0,0,0,.22)); }
+@media (min-width: 720px) { .producto-suelto { justify-self: end; } }
