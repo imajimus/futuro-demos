@@ -444,15 +444,26 @@
   }
   @media (min-width: 960px) {
     .hero { padding-top: clamp(2.5rem, 4vw, 4rem); }
-    .hero__rejilla { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; gap: 3rem; }
+    /* 🔴 Jim, 9-dic-2026 (6ª corrección — la causa real, no un parche):
+       .hero__rejilla es un grid de UNA fila con alto "auto" (se ajusta a su
+       contenido). .hero sí tenía la altura correcta (min-height: 100svh - ...),
+       pero esa altura NUNCA llegaba a la fila del grid: sobraba un hueco
+       invisible entre el fondo de la fila y el fondo real de .hero, y por
+       eso align-items:end empujaba a las mascotas contra el fondo de la fila
+       CORTA, no contra el fondo real de .hero (que es el borde superior de
+       la marquesina). De ahí el parche de "+13px" que mencionaba este mismo
+       comentario antes: tapaba el síntoma, no la causa, y por eso el hueco
+       reaparecía apenas cambiaba el contenido del texto. Arreglo real: .hero
+       pasa a flex en columna y .hero__rejilla se estira (flex:1) hasta
+       ocupar el alto entero de .hero. Con la fila ahora del alto real,
+       align-items:end + el margin-bottom negativo de .hero__visual (ver
+       abajo) sí llegan exactos al borde inferior de la marquesina — medido
+       con Playwright contra curantisvet.com (0.0px de diferencia ahí) y
+       replicado acá a 0px (antes: 13.1px de hueco a 1440×900). */
+    .hero { display: flex; flex-direction: column; }
+    .hero__rejilla { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; gap: 3rem; }
     .hero__texto { align-self: center; padding-bottom: calc(var(--alto-marquesina) + 2.5rem); }
     .hero__titulo { max-width: 17ch; }
-    /* A ≥960px el .hero__texto (align-self:center) queda más bajo que la
-       altura mínima que fija 100svh en el primer pantallazo (medido en
-       1440×900, ver «LA PRIMERA IMPRESIÓN»): sobra espacio en la fila bajo
-       .hero__visual antes de llegar al borde real del .hero. +13px cierra
-       ese sobrante medido, AHORA sobre el objetivo correcto (borde inferior
-       de la marquesina, no el superior — ver nota de arriba). */
     .hero__visual { margin-bottom: calc(-1 * (var(--hero-pad-b) + var(--alto-marquesina))); }
     .hero__visual .manchas { height: calc(100% - var(--hero-pad-b) - var(--alto-marquesina)); }
   }

@@ -130,7 +130,10 @@ p { margin: 0 0 1em; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: var(--color-paper);
+  /* Pedido de Jim 8-dic: portada en el azul oscuro "súper elegante" que ya
+     usa el footer (--color-accent), no en crema. Minimalista: logo + claim +
+     proof + CTA, nada más — no amontonar la primera impresión. */
+  background: var(--color-accent);
   overflow: hidden;
   text-align: center;
   padding: 90px 24px 0;
@@ -158,6 +161,8 @@ p { margin: 0 0 1em; }
   line-height: 1.1;
   letter-spacing: -0.01em;
   max-width: 14ch;
+  /* letras en blanco sobre el azul oscuro, pedido explícito de Jim */
+  color: var(--color-ink-on-primary);
 }
 .intro__proof {
   display: flex;
@@ -167,10 +172,23 @@ p { margin: 0 0 1em; }
   justify-content: center;
   font-family: var(--font-ui);
   font-size: 13px;
-  color: var(--color-text);
+  color: var(--color-ink-on-primary);
+  opacity: .85;
 }
 .intro__proof-dot { opacity: .5; }
 .intro__cta { margin-top: 2px; }
+/* El botón por defecto (.btn) es fondo --color-accent — invisible sobre un
+   fondo del mismo color. Se invierte SOLO acá: botón claro, texto oscuro. */
+.intro .btn {
+  background: var(--color-ink-on-primary);
+  color: var(--color-accent);
+  border-color: var(--color-ink-on-primary);
+}
+.intro .btn:hover {
+  background: transparent;
+  color: var(--color-ink-on-primary) !important;
+  border-color: var(--color-ink-on-primary);
+}
 @media only screen and (max-width: 520px) {
   .intro { padding-top: 60px; }
   .intro__content { gap: 12px; }
@@ -202,7 +220,9 @@ p { margin: 0 0 1em; }
   letter-spacing: 0.35em;
   font-size: 11px;
   font-weight: 600;
-  color: var(--color-accent);
+  /* antes --color-accent: mismo tono que el nuevo fondo oscuro, invisible */
+  color: var(--color-ink-on-primary);
+  opacity: .8;
   text-transform: uppercase;
 }
 #scroll-down::before {
@@ -212,7 +232,8 @@ p { margin: 0 0 1em; }
   margin-left: -1px;
   width: 2px;
   height: 46vh;
-  background: var(--color-primary);
+  background: var(--color-ink-on-primary);
+  opacity: .7;
   animation: elasticus 3.9s cubic-bezier(1,0,0,1) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -336,11 +357,31 @@ p { margin: 0 0 1em; }
 /* ============================================================
    3 · TITULAR CON REVEAL LETRA POR LETRA
    ============================================================ */
+/* Fix 8-dic (Jim: "desaparece apenas entra, tiene que entrar y QUEDARSE"):
+   diagnóstico real — la sección era corta (150+170px de padding + 1 línea de
+   texto), así que en un scroll rápido/con inercia (celular) se cruzaba
+   entera en un solo gesto: el texto "aparecía y desaparecía" porque en
+   realidad solo se salía de pantalla casi al instante, nunca llegó a haber
+   un bug de opacidad. Se convierte en un carril pineado (mismo patrón que
+   .hero-mask, que ya existe en este archivo) para GARANTIZAR tiempo de
+   lectura sin importar la velocidad del scroll. */
 .headline {
-  padding: 150px var(--gutter) 170px;
+  position: relative;
+  height: 220vh;
   background: var(--color-primary);
 }
-.headline__inner { max-width: 980px; margin: 0 auto; text-align: center; }
+.headline__inner {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  text-align: center;
+}
 .headline__text { font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1.14; }
 .headline__text .char {
   color: rgba(242,241,240,0.22);
@@ -452,7 +493,12 @@ p { margin: 0 0 1em; }
   flex-wrap: nowrap;
 }
 .panel--pan { background: var(--color-paper); }
-.panel--pan .panel__text { max-width: 56%; color: var(--color-primary); }
+/* Fix 8-dic: panel 1 no tenía foto — "las empanadas de queso nunca se
+   llegan a ver". Pasa de texto-solo (56%) a 50/50 con media, igual patrón
+   que panel--close, para que el producto que titula la sección se vea. */
+.panel--pan .panel__text { width: 50%; color: var(--color-primary); }
+.panel--pan .panel__media { width: 46%; }
+.panel--pan .panel__media img { border-radius: var(--radius-soft); }
 .panel--close { background: var(--color-paper); }
 .panel--close .panel__text { width: 50%; color: var(--color-primary); }
 .panel--close .panel__media { width: 50%; }
@@ -463,11 +509,22 @@ p { margin: 0 0 1em; }
 .panel .eyebrow { display: block; margin-bottom: 14px; }
 .panel--tortas .eyebrow { color: var(--color-paper); opacity: .8; }
 .panel__media img { width: 100%; aspect-ratio: 0.72; object-fit: cover; }
+/* Fix 8-dic: "después de la Q de queso hay una fuente fea y pegada" — el
+   párrafo bajo el h2 no tenía aire propio, heredaba el <p> global apretado
+   contra un display gigante (Suez One). Se le da tamaño, interlineado y
+   ancho de línea propios. */
+.panel__text p {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 42ch;
+  margin-top: 6px;
+}
 @media only screen and (max-width: 768px) {
   .panels-wrap { height: 420vh; }
   .panel__inner { flex-direction: column; text-align: center; gap: 28px; }
   .panel--pan .panel__text, .panel--close .panel__text, .panel--tortas .panel__text { max-width: 100%; width: 100%; }
-  .panel--close .panel__media { width: 70%; }
+  .panel--pan .panel__media, .panel--close .panel__media { width: 70%; }
+  .panel__text p { max-width: 100%; margin-inline: auto; }
 }
 
 /* ============================================================
@@ -535,7 +592,9 @@ p { margin: 0 0 1em; }
 /* ============================================================
    8.5 · NUESTRA CARTA — productos con precio, sin placeholders
    ============================================================ */
-.menu { padding: 0 var(--gutter) 150px; background: var(--color-paper); }
+/* Fix 8-dic: "el precio de nuestra carta pegado al borde" — top:0 dejaba el
+   título "Nuestra carta" pegado contra el fin de la sección anterior (story). */
+.menu { padding: 110px var(--gutter) 150px; background: var(--color-paper); }
 .menu__head { max-width: var(--content-width); margin: 0 auto 50px; text-align: center; }
 .menu__grid {
   max-width: var(--content-width);

@@ -72,14 +72,18 @@
   if (headlineText && window.SplitType) {
     var split = new SplitType(headlineText, { types: 'chars', tagName: 'span' });
     split.chars.forEach(function (ch) { ch.classList.add('char'); });
+    /* Fix 8-dic: trigger movido de "el texto" (una línea, se cruza en un
+       parpadeo) a ".headline" (el carril de 220vh ya pineado, ver CSS).
+       Mismo patrón que .hero-mask. Así el reveal dura todo el tiempo que el
+       texto está fijo en pantalla y nunca se corta a medias. */
     gsap.to(split.chars, {
       color: 'var(--color-primary)',
       stagger: 0.02,
       ease: 'none',
       scrollTrigger: {
-        trigger: headlineText,
-        start: 'top 85%',
-        end: 'bottom 55%',
+        trigger: '.headline',
+        start: 'top top',
+        end: 'bottom bottom',
         scrub: 0.3
       }
     });

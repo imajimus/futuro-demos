@@ -201,7 +201,17 @@ h4,.h4{font-size:1.125rem;line-height:1.25}
 /* ---------- 7 · LOGOTIPO — lockup tipográfico (NUNCA imagen pegada) ----------
    Composición calcada de emilyskyefit.com: palabra arriba-izq / palabra abajo-izq
    + isotipo centrado + palabra a la derecha. Texto real (editable), no imagen plana. */
-.logo-lockup{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:.5rem;text-decoration:none}
+/* 🔴 FIX Jim 9-dic-2026: era display:grid con 3 columnas "auto". El track
+   "auto" de la columna del isotipo se calculaba más ancho que el isotipo
+   mismo (confirmado con getBoundingClientRect: 92.9px de columna para un
+   isotipo de 48px en el pie), y como el isotipo no se estira (tiene ancho
+   fijo), quedaba pegado a la IZQUIERDA de su columna dejando ~45px de hueco
+   vacío antes de "TRAINER" — por eso en la zona azul del pie se veía
+   "demasiado separada del isotipo" y arriba (nav, isotipo más chico) casi
+   no se notaba. Flexbox no tiene ese concepto de "columna": cada palabra
+   ocupa solo su propio ancho y el gap de .5rem queda IDÉNTICO en los dos
+   sitios, sin importar la escala del isotipo. */
+.logo-lockup{display:flex;align-items:center;gap:.5rem;text-decoration:none}
 .logo-palabras{display:flex;flex-direction:column;line-height:.82;text-align:right}
 .logo-palabras span{font-family:var(--font-heading);font-weight:900;font-style:normal;
   font-size:1.05rem;letter-spacing:-.01em;color:#fff}

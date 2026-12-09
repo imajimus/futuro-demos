@@ -86,7 +86,6 @@ html.fp-bloqueado{overflow:hidden}
 })();
 </script>
 
-
 <div class="topheader">
   <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
 </div>
@@ -97,7 +96,10 @@ html.fp-bloqueado{overflow:hidden}
 <section class="intro" id="intro">
   <div class="intro__content">
     <div class="intro__wordmark">
-      <img src="assets/img/logo-mercedes.png?v=e374ae64" alt="Mercedes — Desde 1992" width="1350" height="383">
+      <!-- Pedido de Jim 8-dic: portada en el mismo azul oscuro "súper elegante"
+           que hoy ya usa el footer (--color-accent) + logo en su variante
+           "paper" (letras claras), igual que al pie — no uno nuevo. -->
+      <img src="assets/img/logo-mercedes-paper.png?v=e374ae64" alt="Mercedes — Desde 1992" width="1350" height="383">
     </div>
     <!-- Decisión de Jim: el intro SÍ lleva titular (no se queda mudo como
          theolly.it) porque a diferencia de ellos, a Mercedes la encuentra
@@ -201,6 +203,11 @@ html.fp-bloqueado{overflow:hidden}
           <h2>Empanadas de queso</h2>
           <p>El clásico de Puno, el que nadie se va sin probar: masa dorada, relleno generoso, la misma receta desde 1992.</p>
         </div>
+        <!-- Fix 8-dic: este panel nunca tuvo foto — la empanada, el producto
+             que da nombre a la sección, no se llegaba a ver nunca. -->
+        <div class="panel__media">
+          <img src="assets/img/panel-empanada.jpg" alt="Empanadas de queso horneadas, doradas" width="1400" height="1050">
+        </div>
       </div>
     </div>
 
@@ -257,7 +264,11 @@ html.fp-bloqueado{overflow:hidden}
 <section class="product-month">
   <div class="product-month__card reveal">
     <div class="product-month__media">
-      <img src="assets/img/producto-mes.jpg" alt="Cheesecake de berries, producto del mes" width="1400" height="933">
+      <!-- Fix 8-dic: el alt decía "cheesecake de berries", un producto que
+           no existe en esta carta — texto huérfano de otra versión. La foto
+           sí es pan sarnita (pan relleno de queso), así que el alt se corrige
+           para describir lo que REALMENTE se ve, no lo que se ve a otro. -->
+      <img src="assets/img/producto-mes.jpg" alt="Pan Sarnita relleno de queso, producto del mes" width="1400" height="933">
     </div>
     <div class="product-month__text">
       <span class="eyebrow">Clásico de Puno</span>
