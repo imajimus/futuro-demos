@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Display:ital,wdth,wght@0,62.5,400..600;1,62.5,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=5">
+<link rel="stylesheet" href="css/estilos.css?v=6">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Bakery","name":"Mercedes Pastelería Café","foundingDate":"1992","description":"Desde 1992 preparamos las mejores recetas de pastelería, panadería y café para las familias de Puno.","address":{"@type":"PostalAddress","streetAddress":"Jr. Arequipa 144","addressLocality":"Puno","postalCode":"21001","addressCountry":"PE"},"telephone":"+5151354904","servesCuisine":"Pastelería, panadería, café","priceRange":"S/","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"182"}}
 </script>
@@ -36,7 +36,14 @@
   <div class="linea" data-linea></div>
 </header>
 
-<!-- 2 · EL MANIFIESTO. Entra pegado a la línea: sin aire muerto. -->
+<!-- 2 · EL SELLO SE ABRE — foto circular que crece a pantalla completa con el scroll -->
+<section class="circular" data-circular>
+  <div class="circular-marco">
+    <img src="assets/img/circular-pan.jpg" alt="Pan artesanal de Mercedes, recién horneado" width="1200" height="800">
+  </div>
+</section>
+
+<!-- 3 · EL MANIFIESTO. Entra pegado a la línea, con el aire que pedía la referencia. -->
 <section class="rojo">
   <div class="manifiesto">
     <div class="envoltura">
@@ -45,7 +52,7 @@
     </div>
   </div>
 
-  <!-- 3 · Las tres columnas, pegadas al manifiesto -->
+  <!-- 4 · Las tres columnas, con más aire que antes -->
   <div class="pilares">
     <div class="envoltura pilares-grilla">
       <article class="pilar">
@@ -73,22 +80,37 @@
   </div>
 </section>
 
-<!-- 4 · LA CARTA EN TIPOGRAFÍA GIGANTE. Directo después del rojo. -->
-<section class="carta" id="carta">
-  <img class="flota flota--croissant" src="assets/img/p-croissant.png?v=1" alt="" width="760" height="575" aria-hidden="true">
-  <img class="flota flota--brioche" src="assets/img/p-brioche.png?v=1" alt="" width="820" height="695" aria-hidden="true">
-  <img class="flota flota--pan" src="assets/img/p-pan.png?v=1" alt="" width="820" height="817" aria-hidden="true">
-  <div class="envoltura">
-    <h2>Empanadas,<br>pan, tortas<br><em>y</em> café</h2>
-  </div>
-</section>
-
-<!-- 5 · FOTO A SANGRE -->
+<!-- 5 · FOTO A SANGRE — el pan saliendo del horno, antes de la carta -->
 <figure class="sangre">
   <img src="assets/img/horno.jpg?v=1" alt="Pan recién salido del horno" width="1800" height="1200">
 </figure>
 
-<!-- 6 · LA MESA -->
+<!-- 6 · LA CARTA EN TIPOGRAFÍA GIGANTE — línea roja que cae + 5 líneas + flotantes animados con el scroll -->
+<section class="carta" id="carta" data-carta>
+  <div class="carta-linea">
+    <span class="linea linea--corta" data-linea></span>
+    <span class="carta-linea-texto">Estamos aquí para ti</span>
+  </div>
+  <img class="flota" data-flota="-1" src="assets/img/p-croissant.png?v=1" alt="" width="760" height="575" aria-hidden="true">
+  <img class="flota" data-flota="1" src="assets/img/p-brioche.png?v=1" alt="" width="820" height="695" aria-hidden="true">
+  <img class="flota" data-flota="-1" src="assets/img/p-pan.png?v=1" alt="" width="820" height="817" aria-hidden="true">
+  <div class="envoltura">
+    <h2>Empanadas,<br>pan,<br>tortas,<br><em>café</em><br>y mucho más</h2>
+  </div>
+</section>
+
+<!-- 7 · LA FIRMA — cita de Julio Castro, sobre rojo, justo después de la carta -->
+<section class="rojo">
+  <div class="firma">
+    <div class="envoltura">
+      <div class="linea linea--corta" data-linea></div>
+      <p data-revelar>Así como cada harina deja su carácter en la masa, cada familia de Puno dejó algo en esta casa. Ven a buscarnos a Jr. Arequipa: el horno sigue encendido.</p>
+      <cite>Los esperamos con nuevos productos y la calidad de siempre.<br><b>— Julio Castro</b></cite>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · LA MESA -->
 <section class="mesa">
   <div class="envoltura">
     <div class="mesa-cabeza">
@@ -113,7 +135,21 @@
   </div>
 </section>
 
-<!-- 7 · PRECIOS -->
+<!-- 9 · ENCABEZADO DE LA CARTA — el salto de la referencia antes del precio -->
+<section class="menu-intro">
+  <div class="envoltura menu-intro-grilla">
+    <div>
+      <span class="rotulo">La carta</span>
+      <h2>Lo que horneamos cada día</h2>
+      <p>Cada producto de Mercedes sale del mismo horno de siempre: masa madre, relleno generoso y la receta que no se ha tocado desde 1992. Esto es lo que va a encontrar.</p>
+    </div>
+    <figure>
+      <img src="assets/img/carta-intro.jpg" alt="Variedad de tortas artesanales de Mercedes" width="1400" height="933">
+    </figure>
+  </div>
+</section>
+
+<!-- 10 · PRECIOS -->
 <section class="precios" id="precios">
   <div class="envoltura">
     <div class="precios-grilla">
@@ -137,17 +173,56 @@
   </div>
 </section>
 
-<!-- 8 · LA FIRMA -->
-<section class="rojo">
-  <div class="firma">
-    <div class="envoltura">
-      <p data-revelar>Así como cada harina deja su carácter en la masa, cada familia de Puno dejó algo en esta casa. Ven a buscarnos a Jr. Arequipa: el horno sigue encendido.</p>
-      <cite>Julio, fundador</cite>
+<!-- 11 · ROJO — EL PANETÓN MERCEDES -->
+<section class="rojo rojo--producto">
+  <div class="envoltura producto-grilla">
+    <div>
+      <span class="rotulo rotulo--claro">Producto de temporada</span>
+      <h2>Panetón Mercedes</h2>
+      <p>La misma receta de siempre, horneada para las fiestas: fruta confitada de verdad y la miga que solo da una masa madre de 34 años. Se vende por encargo, directo en Jr. Arequipa 144.</p>
+    </div>
+    <figure>
+      <img src="assets/img/paneton-mercedes.jpg" alt="Panetón artesanal de Mercedes Pastelería" width="1400" height="933">
+    </figure>
+  </div>
+</section>
+
+<!-- 12 · LA HISTORIA — capítulos, al estilo de la referencia -->
+<section class="historia">
+  <div class="envoltura">
+    <h2 class="historia-titulo">Julio cuenta<span aria-hidden="true"> cuenta cuenta cuenta</span></h2>
+    <div class="historia-capitulos">
+      <article class="capitulo">
+        <span class="rotulo">Capítulo 01</span>
+        <h3>Los orígenes</h3>
+        <p class="borrador">[Borrador para su revisión] En 1992, Julio abrió el horno de Jr. Arequipa 144 con una sola receta y una promesa: nunca cambiarla. Puno todavía recuerda el primer pan que salió esa mañana.</p>
+      </article>
+      <article class="capitulo">
+        <span class="rotulo">Capítulo 02</span>
+        <h3>34 años después</h3>
+        <p class="borrador">[Borrador para su revisión] Hoy la misma familia sigue al pie del horno. Las manos cambiaron, la receta no: cada empanada que sale es la misma que probó la primera clienta de Mercedes.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- 9 · RESEÑAS -->
+<!-- 13 · FOTO DE CIERRE A PANTALLA COMPLETA — el propio local de Mercedes -->
+<figure class="sangre sangre--cierre">
+  <img src="assets/img/cafe-cierre.jpg" alt="Interior del local de Mercedes Pastelería Café" width="1200" height="1800">
+</figure>
+
+<!-- 14 · HASHTAG -->
+<section class="hashtag">
+  <div class="linea" data-linea></div>
+  <div class="envoltura">
+    <span class="rotulo">Sabores compartidos</span>
+    <h2>#MercedesPuno</h2>
+    <p>Síguenos en Facebook y comparte tus fotos con el hashtag #MercedesPuno.</p>
+    <img class="hashtag-logo" src="assets/img/logo-rojo.png?v=1" alt="Mercedes Pastelería Café" width="1300" height="334">
+  </div>
+</section>
+
+<!-- 15 · RESEÑAS -->
 <section class="resenas" id="resenas">
   <div class="envoltura">
     <div class="resenas-cabeza">
@@ -183,7 +258,7 @@
   </div>
 </section>
 
-<!-- 10 · PIE -->
+<!-- 16 · PIE -->
 <footer id="contacto">
   <div class="envoltura">
     <div class="pie-top">
@@ -210,6 +285,11 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=1"></script>
+<!-- 17 · SUBIR — esquina inferior derecha, como en la referencia -->
+<a href="#" class="subir" data-subir aria-label="Volver arriba">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
