@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Futuro · el motor</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#0f1115; --carbon:#171a21; --borde:#262b35;
+  --papel:#f4f1ec; --tenue:#9aa3b2;
+  --violeta:#6c5ce7; --lima:#c8f04a; --coral:#ff6b5a; --cielo:#5ac8fa; --ambar:#ffb020;
+  --display:"Fraunces",Georgia,serif; --texto:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--tinta);color:var(--papel);font-family:var(--texto);font-size:15px;line-height:1.6}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;line-height:1.05}
+
+.env{width:min(1180px,100% - 2.4rem);margin-inline:auto}
+
+/* menú fijo */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--tinta) 92%,transparent);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--borde)}
+.nav .env{display:flex;align-items:center;gap:1.4rem;height:58px}
+.nav b{font-family:var(--display);font-size:1.05rem;letter-spacing:-.01em}
+.nav nav{display:none;gap:1.1rem;margin-left:auto;overflow-x:auto}
+.nav a{font-size:.82rem;color:var(--tenue);text-decoration:none;white-space:nowrap;padding:.3rem 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a.aqui{color:var(--papel);border-bottom-color:var(--lima)}
+@media(min-width:860px){.nav nav{display:flex}}
+
+header.hero{padding:clamp(2.4rem,7vh,4.4rem) 0 clamp(1.6rem,4vh,2.6rem)}
+.kick{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--lima)}
+h1{font-size:clamp(2rem,1.2rem+2.8vw,3.6rem);margin:.6rem 0 .8rem;max-width:22ch}
+.sub{color:var(--tenue);max-width:62ch;margin:0}
+
+/* cifras */
+.cifras{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--borde);
+  border:1px solid var(--borde);margin:2rem 0}
+@media(min-width:720px){.cifras{grid-template-columns:repeat(4,1fr)}}
+.cifra{background:var(--carbon);padding:1.1rem 1.2rem}
+.cifra b{display:block;font-family:var(--display);font-size:2rem;line-height:1}
+.cifra span{display:block;margin-top:.3rem;font-size:.78rem;color:var(--tenue)}
+.cifra.ok b{color:var(--lima)} .cifra.falta b{color:var(--coral)}
+
+section{padding:clamp(2rem,5vh,3.4rem) 0;border-top:1px solid var(--borde)}
+.cab{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.cab h2{font-size:clamp(1.4rem,1rem+1.4vw,2.1rem)}
+.cab p{margin:0;color:var(--tenue);font-size:.88rem}
+
+/* fichas de molde */
+.moldes{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.moldes{grid-template-columns:repeat(2,1fr)}}
+.molde{background:var(--carbon);border:1px solid var(--borde);border-left:3px solid var(--acc,var(--violeta));
+  padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.7rem}
+.molde h3{font-size:1.12rem}
+.molde .meta{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.pill{font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:.2rem .55rem;border-radius:999px;
+  border:1px solid var(--borde);color:var(--tenue)}
+.pill.ok{color:var(--lima);border-color:color-mix(in srgb,var(--lima) 40%,transparent)}
+.pill.falta{color:var(--coral);border-color:color-mix(in srgb,var(--coral) 40%,transparent)}
+.num{font-family:var(--display);font-size:1.7rem;line-height:1;color:var(--acc,var(--violeta))}
+.num small{font-family:var(--texto);font-size:.72rem;color:var(--tenue);font-weight:500}
+.rubros{display:flex;flex-wrap:wrap;gap:.35rem}
+.rubro{font-size:.74rem;background:var(--tinta);border:1px solid var(--borde);
+  padding:.18rem .5rem;border-radius:4px;color:var(--tenue)}
+.rubro b{color:var(--papel);font-weight:600}
+.enlaces{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--borde)}
+.enlaces a{font-size:.78rem;font-weight:600;text-decoration:none;color:var(--acc,var(--violeta));
+  border:1px solid color-mix(in srgb,var(--acc,var(--violeta)) 34%,transparent);
+  padding:.26rem .6rem;border-radius:5px}
+.enlaces a:hover{background:color-mix(in srgb,var(--acc,var(--violeta)) 14%,transparent)}
+.enlaces a.ext{color:var(--tenue);border-color:var(--borde)}
+
+/* tabla de pasos */
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{text-align:left;padding:.62rem .7rem;border-bottom:1px solid var(--borde);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);font-weight:700}
+td code{font-size:.8rem;background:var(--carbon);padding:.12rem .35rem;border-radius:4px;color:var(--cielo)}
+tr.si td:first-child{border-left:3px solid var(--lima)}
+tr.no td:first-child{border-left:3px solid var(--coral)}
+
+details{background:var(--carbon);border:1px solid var(--borde);padding:.8rem 1rem;margin-top:.8rem}
+summary{cursor:pointer;font-weight:600;font-size:.9rem}
+details p,details li{color:var(--tenue);font-size:.87rem}
+
+.bitacora li{margin-bottom:.5rem;color:var(--tenue);font-size:.88rem}
+.bitacora b{color:var(--papel)}
+
+footer{border-top:1px solid var(--borde);padding:1.6rem 0 2.4rem;color:var(--tenue);font-size:.78rem}
+</style>
+</head>
+<body>
+
+<div class="nav"><div class="env">
+  <b>Futuro · el motor</b>
+  <nav>
+    <a href="#moldes">Moldes</a>
+    <a href="#faltan">Lo que falta</a>
+    <a href="#cadena">La cadena</a>
+    <a href="#muestras">Todas las muestras</a>
+    <a href="#bitacora">Bitácora</a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="env">
+  <span class="kick">Estado del motor · 9 de diciembre de 2026</span>
+  <h1>Qué plantilla le toca a cada industria, y cuántos negocios esperan</h1>
+  <p class="sub">La base tiene 1.998 negocios de Lima. Tras el filtro de capacidad de pago quedan
+     1.396 en la cola activa. Cada uno pertenece a una industria, y cada industria tiene un molde
+     asignado: siete ya construidos y publicados, tres todavía sin construir.</p>
+
+  <div class="cifras">
+    <div class="cifra ok"><b>1.396</b><span>negocios en la cola activa</span></div>
+    <div class="cifra ok"><b>7</b><span>moldes construidos y en línea</span></div>
+    <div class="cifra falta"><b>3</b><span>moldes elegidos, sin construir</span></div>
+    <div class="cifra falta"><b>392</b><span>negocios esperando un molde</span></div>
+  </div>
+</div></header>
+
+<section id="moldes"><div class="env">
+  <div class="cab"><h2>Los moldes construidos</h2>
+    <p>Siete plantillas publicadas cubren 1.004 negocios de la cola.</p></div>
+
+  <div class="moldes">
+
+    <article class="molde" style="--acc:var(--cielo)">
+      <h3>Mercedes · producto y pedidos</h3>
+      <div class="meta"><span class="num">293 <small>negocios · 77 de calidad alta</small></span></div>
+      <div class="rubros">
+        <span class="rubro">cafetería <b>95</b></span><span class="rubro">pastelería <b>81</b></span>
+        <span class="rubro">nido <b>55</b></span><span class="rubro">eventos <b>40</b></span>
+        <span class="rubro">catering <b>22</b></span>
+      </div>
+      <div class="meta"><span class="pill ok">en línea</span><span class="pill">dos versiones</span></div>
+      <div class="enlaces">
+        <a href="https://mercedes.isdo.pe/" target="_blank">Ver la muestra</a>
+        <a href="https://mercedes-rojo.isdo.pe/" target="_blank">Versión roja</a>
+        <a class="ext" href="https://theolly.it/" target="_blank">La referencia</a>
+      </div>
+    </article>
+
+    <article class="molde" style="--acc:var(--violeta)">
+      <h3>My Dentist · salud con cita</h3>
+      <div class="meta"><span class="num">222 <small>negocios · 47 de calidad alta</small></span></div>
+      <div class="rubros">
+        <span class="rubro">fisioterapia <b>45</b></span><span class="rubro">psicología <b>44</b></span>
+        <span class="rubro">dental <b>41</b></span><span class="rubro">nutrición <b>36</b></span>
+        <span class="rubro">óptica <b>32</b></span><span class="rubro">lenguaje <b>22</b></span>
+      </div>
+      <div class="meta"><span class="pill ok">en línea</span><span class="pill">dental: 24 de 41 son de calidad alta</span></div>
+      <div class="enlaces">
+        <a href="https://mydentist.isdo.pe/" target="_blank">Ver la muestra</a>
+      </div>
+    </article>
+
+    <article class="molde" style="--acc:var(--ambar)">
+      <h3>Mudanzas BYF · servicio a domicilio</h3>
+      <div class="meta"><span class="num">150 <small>negocios · 16 de calidad alta</small></span></div>
+      <div class="rubros">
+        <span class="rubro">gasfitería <b>70</b></span><span class="rubro">mudanzas <b>44</b></span>
+        <span class="rubro">cerrajería <b>36</b></span>
+      </div>
+      <div class="meta"><span class="pill ok">en línea</span><span class="pill">sin local que visitar</span></div>
+      <div class="enlaces">
+        <a href="https://mudanzas.isdo.pe/" target="_blank">Ver la muestra</a>
+        <a class="ext" href="https://atelier-metal.com/" target="_blank">La referencia</a>
+      </div>
+    </article>
+
+    <article class="molde" style="--acc:var(--coral)">
+      <h3>Alcalá · local de oficio</h3>
+      <div class="meta"><span class="num">109 <small>negocios · 26 de calidad alta</small></span></div>
+      <div class="rubros">
+        <span class="rubro">taller mecánico <b>69</b></span><span class="rubro">planchado y pintura <b>40</b></span>
+      </div>
+      <div class="meta"><span class="pill ok">en línea</span><span class="pill falta">sin dominio propio</span></div>
+      <div class="enlaces">
+        <a class="ext" href="https://imajimus.github.io/futuro-demos/" target="_blank">Ver el índice</a>
+      </div>
+    </article>
+
+    <article class="molde" style="--acc:var(--lima)">
+      <h3>Gimnasio Enzo · el lugar</h3>
+      <div class="meta"><span class="num">91 <small>negocios · 18 de calidad alta</small></span></div>
+      <div class="rubros">
+        <span class="rubro">estética <b>51</b></span><span class="rubro">gimnasio <b>27</b></span>
+        <span class="rubro">depilación láser <b>13</b></span>
+      </div>
+      <div class="meta"><span class="pill ok">en línea</span><span class="pill">estética usa molde prestado</span></div>
+      <div class="enlaces">
+        <a href="https://enzo.isdo.pe/" target="_blank">Ver la muestra</a>
+      </div>
+    </article>
+
+    <article class="molde" style="--acc:var(--cielo)">
+      <h3>Carlos Edu · especialista persona</h3>
+      <div class="meta"><span class="num">84 <small>negocios · 12 de calidad alta</small></span></div>
+      <div class="rubros">
+        <span class="rubro">entrenador personal <b>44</b></span><span class="rubro">yoga y pilates <b>22</b></span>
+        <span class="rubro">academia <b>18</b></span>
+      </div>
+      <div class="meta"><span class="pill ok">en línea</span><span class="pill">dos versiones</span></div>
+      <div class="enlaces">
+        <a href="https://carlosedu.isdo.pe/" target="_blank">Ver la muestra</a>
+        <a href="https://carlosedu-v2.isdo.pe/" target="_blank">Versión 2</a>
+      </div>
+    </article>
+
+    <article class="molde" style="--acc:var(--violeta)">
+      <h3>Villa Mascota · veterinaria</h3>
+      <div class="meta"><span class="num">55 <small>negocios · 26 de calidad alta</small></span></div>
+      <div class="rubros"><span class="rubro">veterinaria <b>55</b></span></div>
+      <div class="meta"><span class="pill ok">en línea</span><span class="pill">tres muestras · es el plan B universal</span></div>
+      <div class="enlaces">
+        <a href="https://villamascota.isdo.pe/" target="_blank">Villa Mascota</a>
+        <a href="https://ecodvet.isdo.pe/" target="_blank">ECODVet</a>
+        <a href="https://bethopet.isdo.pe/" target="_blank">Betho Pet</a>
+        <a class="ext" href="https://curantis.vet/" target="_blank">La referencia</a>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="faltan"><div class="env">
+  <div class="cab"><h2>Lo que falta construir</h2>
+    <p>Tres moldes con su referencia ya elegida y 392 negocios esperándolos.</p></div>
+
+  <div class="moldes">
+    <article class="molde" style="--acc:var(--coral)">
+      <h3>Porém Barbershop · una persona, una silla</h3>
+      <div class="meta"><span class="num">339 <small>negocios · 87 de calidad alta</small></span></div>
+      <div class="rubros">
+        <span class="rubro">peluquería <b>127</b></span><span class="rubro">barbería <b>97</b></span>
+        <span class="rubro">masajista <b>67</b></span><span class="rubro">tatuador <b>48</b></span>
+      </div>
+      <div class="meta"><span class="pill falta">sin construir</span><span class="pill">es el bloque más grande de la base</span></div>
+      <div class="enlaces"><a class="ext" href="https://porembarbershop.nl/" target="_blank">La referencia</a></div>
+    </article>
+
+    <article class="molde" style="--acc:var(--coral)">
+      <h3>Pulsativet · lo serio y elegante</h3>
+      <div class="meta"><span class="num">21 <small>negocios · 2 de calidad alta</small></span></div>
+      <div class="rubros"><span class="rubro">abogados <b>21</b></span></div>
+      <div class="meta"><span class="pill falta">sin construir</span></div>
+      <div class="enlaces"><a class="ext" href="https://pulsativet.com.br/" target="_blank">La referencia</a></div>
+    </article>
+
+    <article class="molde" style="--acc:var(--coral)">
+      <h3>Sin molde asignado</h3>
+      <div class="meta"><span class="num">32 <small>negocios · 5 de calidad alta</small></span></div>
+      <div class="rubros">
+        <span class="rubro">DJ y fiestas <b>24</b></span><span class="rubro">carpintería <b>8</b></span>
+      </div>
+      <div class="meta"><span class="pill falta">sin referencia elegida</span><span class="pill">carpintería: a suplentes</span></div>
+      <div class="enlaces"></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="cadena"><div class="env">
+  <div class="cab"><h2>La cadena de creación</h2>
+    <p>Lo que hoy hace falta correr, en orden, desde que el dueño acepta hasta que su web está en línea.</p></div>
+  <table>
+    <thead><tr><th>Paso</th><th>Comando</th><th>Qué produce</th></tr></thead>
+    <tbody>
+      <tr class="si"><td>1 · Ficha</td><td><code>enrich.py "&lt;url de Maps&gt;"</code></td><td>sus datos, reseñas y horario</td></tr>
+      <tr class="si"><td>2 · Fotos</td><td><code>galeria.py &lt;slug&gt; "&lt;url&gt;" 6</code></td><td>sus fotos reales, capturadas del visor de Google</td></tr>
+      <tr class="si"><td>3 · Contenido</td><td><code>preparar.py &lt;molde&gt; &lt;negocio&gt;</code></td><td>el texto de la página con sus datos</td></tr>
+      <tr class="si"><td>4 · Página</td><td><code>componer.py &lt;slug&gt;</code></td><td>el HTML con su dirección de arte</td></tr>
+      <tr class="si"><td>5 · Publicar</td><td><code>isdope.py publicar &lt;sub&gt; &lt;carpeta&gt;</code></td><td>su web en <b>sub.isdo.pe</b></td></tr>
+      <tr class="si"><td>6 · Control</td><td><code>qa_tramos.py &lt;slug&gt;</code></td><td>revisión por tramos antes de mandarla</td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>El dominio: cómo sale cada web en isdo.pe</summary>
+    <p>El dominio tiene un comodín en Cloudflare, así que cualquier subdominio resuelve sin crear
+    registros. Un worker decide qué carpeta servir según el nombre del host. Publicar una muestra
+    nueva es una línea de comando y queda en línea al instante.</p>
+  </details>
+</div></section>
+
+<section id="muestras"><div class="env">
+  <div class="cab"><h2>Todas las muestras en línea</h2>
+    <p>Once páginas publicadas, cada una en su propio subdominio.</p></div>
+  <table>
+    <thead><tr><th>Negocio</th><th>Industria</th><th>Dirección</th></tr></thead>
+    <tbody>
+      <tr><td>Futuro</td><td>el estudio</td><td><a href="https://futuro.isdo.pe/" target="_blank">futuro.isdo.pe</a></td></tr>
+      <tr><td>Mercedes Pastelería</td><td>pastelería y café</td><td><a href="https://mercedes.isdo.pe/" target="_blank">mercedes.isdo.pe</a></td></tr>
+      <tr><td>Mercedes · versión roja</td><td>pastelería y café</td><td><a href="https://mercedes-rojo.isdo.pe/" target="_blank">mercedes-rojo.isdo.pe</a></td></tr>
+      <tr><td>My Dentist</td><td>odontología</td><td><a href="https://mydentist.isdo.pe/" target="_blank">mydentist.isdo.pe</a></td></tr>
+      <tr><td>Carlos Edu Trainer</td><td>entrenador personal</td><td><a href="https://carlosedu.isdo.pe/" target="_blank">carlosedu.isdo.pe</a></td></tr>
+      <tr><td>Carlos Edu · versión 2</td><td>entrenador personal</td><td><a href="https://carlosedu-v2.isdo.pe/" target="_blank">carlosedu-v2.isdo.pe</a></td></tr>
+      <tr><td>Villa Mascota</td><td>veterinaria</td><td><a href="https://villamascota.isdo.pe/" target="_blank">villamascota.isdo.pe</a></td></tr>
+      <tr><td>ECODVet</td><td>veterinaria</td><td><a href="https://ecodvet.isdo.pe/" target="_blank">ecodvet.isdo.pe</a></td></tr>
+      <tr><td>Betho Pet</td><td>veterinaria</td><td><a href="https://bethopet.isdo.pe/" target="_blank">bethopet.isdo.pe</a></td></tr>
+      <tr><td>Gimnasio Enzo</td><td>gimnasio</td><td><a href="https://enzo.isdo.pe/" target="_blank">enzo.isdo.pe</a></td></tr>
+      <tr><td>Mudanzas BYF</td><td>mudanzas</td><td><a href="https://mudanzas.isdo.pe/" target="_blank">mudanzas.isdo.pe</a></td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="bitacora"><div class="env">
+  <div class="cab"><h2>Bitácora</h2></div>
+  <ul class="bitacora">
+    <li><b>9 dic</b> — Filtro de capacidad de pago: seis oficios de subsistencia pasan a suplentes. La cola activa queda en 1.396 de 1.998.</li>
+    <li><b>9 dic</b> — Barrido de oficios de autoempleo: 715 negocios nuevos. Barbería y peluquería entran a la base por primera vez.</li>
+    <li><b>9 dic</b> — Dominio propio en línea: las once muestras responden en su subdominio de isdo.pe.</li>
+    <li><b>9 dic</b> — Molde de servicio a domicilio construido con Mudanzas BYF: abre 150 negocios que ninguna plantilla cubría.</li>
+    <li><b>8 dic</b> — Porém Barbershop queda fijado como el molde de contenido de toda la fábrica.</li>
+  </ul>
+</div></section>
+
+<footer><div class="env">Futuro · estado del motor de creación</div></footer>
+
+<script>
+const secciones=[...document.querySelectorAll('section[id], header')];
+const enlaces=[...document.querySelectorAll('.nav a')];
+const marcar=()=>{let act=null;
+  for(const s of secciones){const r=s.getBoundingClientRect(); if(r.top<=140) act=s.id;}
+  enlaces.forEach(a=>a.classList.toggle('aqui', a.getAttribute('href')==='#'+act));};
+marcar(); addEventListener('scroll',()=>requestAnimationFrame(marcar),{passive:true});
+</script>
+</body>
+</html>
