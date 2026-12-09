@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Carlos Edu Trainer — lo que se suma a su página</title>
+<meta name="description" content="Presentación privada para Carlos Edu Trainer, Gimnasio Enzo: su página ya lista, su calendario de citas y lo que se puede sumar.">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --neutral-50:#f6f9fd;--neutral-100:#edf3fb;--neutral-200:#e6eef9;--neutral-300:#dce6f5;
+  --neutral-400:#b2c2d9;--neutral-500:#60769a;--neutral-600:#38567d;
+  --neutral-800:#2f4b73;--neutral-900:#112b51;--neutral-950:#00193c;
+  --rojo-500:#FF3855;--rojo-600:#DB0039;--rojo-700:#C10024;
+  --zest-500:#d7fd8c;--zest-700:#96c14d;
+  --aqua-500:#00cfda;--aqua-700:#008a9d;
+  --font-heading:"Archivo Black",Helvetica,Arial,sans-serif;
+  --font-body:Archivo,Helvetica,Arial,sans-serif;
+  --font-editorial:"DM Serif Display",Georgia,serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--neutral-50);color:var(--neutral-950);font-family:var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{margin:0;font-family:var(--font-heading);font-weight:500;letter-spacing:-.01em;color:var(--neutral-950)}
+p{margin:0;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;color:var(--rojo-600)}
+.boton{
+  display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;
+  background:var(--neutral-950);color:#fff;padding:14px 26px;border-radius:999px;border:none;cursor:pointer;
+  transition:transform .25s var(--ease),background .25s var(--ease);
+}
+.boton:hover{background:var(--rojo-600);transform:translateY(-2px)}
+.boton--zest{background:var(--zest-500);color:var(--neutral-950)}
+.boton--zest:hover{background:var(--zest-700);color:#fff}
+.boton--ghost{background:transparent;color:var(--neutral-950);border:1.5px solid var(--neutral-950)}
+.boton--ghost:hover{background:var(--neutral-950);color:#fff}
+.boton[disabled]{opacity:.35;cursor:not-allowed;pointer-events:none}
+
+#progreso{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:center;padding:14px 28px 10px;
+  background:linear-gradient(to bottom, rgba(246,249,253,.97), rgba(246,249,253,0));pointer-events:none}
+#progreso .pasos{display:flex;gap:18px;pointer-events:auto}
+#progreso button{font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;background:none;border:none;
+  color:var(--neutral-600);opacity:.5;cursor:pointer;padding:6px 2px;border-bottom:2px solid transparent;transition:opacity .2s,border-color .2s}
+#progreso button.activo{opacity:1;border-color:var(--rojo-500);color:var(--neutral-950)}
+
+section{position:relative;width:100%}
+
+.hero{
+  min-height:100svh;min-height:100vh;display:flex;flex-direction:column;padding:84px 28px 34px;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(0,207,218,.16), transparent 50%),
+    radial-gradient(circle at 10% 90%, rgba(255,56,85,.1), transparent 50%),
+    var(--neutral-50);
+}
+.hero__top{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;max-width:1140px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(2.1rem, 1rem + 3.2vw + 2.2vh, 4.6rem);line-height:1.02}
+.hero h1 em{font-style:normal;font-family:var(--font-editorial);font-weight:400;color:var(--rojo-500)}
+.hero__sub{margin-top:22px;max-width:46ch;font-size:clamp(1rem,.9rem + .4vw,1.2rem);color:var(--neutral-600)}
+.hero__bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1140px;margin:0 auto;width:100%;
+  border-top:1.5px solid var(--neutral-300);padding-top:18px;flex-wrap:wrap}
+.hero__bar span{font-size:.82rem;color:var(--neutral-600)}
+.hero__scroll{display:flex;align-items:center;gap:8px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--rojo-600)}
+.hero__scroll .linea{width:1px;height:26px;background:var(--rojo-500);animation:bajar 1.6s var(--ease) infinite}
+@keyframes bajar{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.01%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.paso{padding:120px 28px 90px}
+.paso__head{max-width:1140px;margin:0 auto 46px}
+.paso__num{font-family:var(--font-editorial);font-size:1.05rem;color:var(--rojo-500);margin-bottom:10px;display:block}
+.paso h2{font-size:clamp(1.9rem,1.3rem + 2vw,3.1rem);line-height:1.04}
+.paso__grid{max-width:1140px;margin:0 auto;display:grid;gap:44px}
+
+.marco-browser{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(0,25,60,.3), 0 0 0 1px rgba(0,25,60,.08)}
+.marco-browser__topbar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--neutral-100)}
+.marco-browser__topbar i{width:10px;height:10px;border-radius:50%;background:var(--neutral-300)}
+.marco-browser__topbar span{margin-left:10px;font-size:.72rem;color:var(--neutral-600);background:#fff;padding:5px 14px;border-radius:999px;flex:1;max-width:320px}
+.marco-browser__img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.marco-browser__img img{width:100%;height:100%;object-fit:cover;display:block}
+.marco-browser__img::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom, transparent 55%, rgba(0,25,60,.55) 100%)}
+.marco-browser__caption{position:absolute;left:20px;right:20px;bottom:16px;color:#fff;font-weight:700;font-size:.95rem}
+.paso1__copy{display:flex;flex-direction:column;gap:18px;justify-content:center}
+.paso1__copy p{font-size:1.08rem;color:var(--neutral-600);max-width:48ch}
+.paso1__check{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--neutral-950)}
+.paso1__check svg{flex:none;margin-top:3px}
+
+/* PASO 2 — calendario */
+.paso--cal{background:var(--neutral-950);color:#fff}
+.paso--cal .paso__num{color:var(--aqua-500)}
+.paso--cal h2{color:#fff}
+.paso--cal .paso__grid{grid-template-columns:1fr}
+.cal__intro{max-width:60ch;color:var(--neutral-300);margin-bottom:36px;font-size:1.05rem}
+.cal__intro strong{color:#fff}
+.calendario{background:#fff;border-radius:22px;padding:26px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45);color:var(--neutral-950)}
+.calendario__dias{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:18px}
+.dia{border:1.5px solid var(--neutral-200);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.dia .nombre{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--neutral-600)}
+.dia .fecha{display:block;font-family:var(--font-editorial);font-size:1.4rem;margin-top:2px}
+.dia.seleccionado{border-color:var(--rojo-500);background:#FFF3F4}
+.dia:hover{border-color:var(--rojo-300,var(--rojo-500))}
+.calendario__horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-bottom:22px}
+.hora{border:1.5px solid var(--neutral-200);border-radius:10px;padding:12px 8px;text-align:center;font-weight:700;font-size:.92rem;cursor:pointer;transition:all .2s}
+.hora:hover{border-color:var(--aqua-500)}
+.hora.seleccionada{background:var(--neutral-950);color:#fff;border-color:var(--neutral-950)}
+.hora.ocupada{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.calendario__resumen{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1.5px solid var(--neutral-200);padding-top:18px;flex-wrap:wrap}
+.calendario__resumen .txt{font-size:.92rem;color:var(--neutral-600)}
+.calendario__resumen .txt b{color:var(--neutral-950)}
+.cal__nota{margin-top:16px;font-size:.78rem;color:var(--neutral-500)}
+
+.activos__grid{grid-template-columns:repeat(3,1fr)}
+.activo{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px -14px rgba(0,25,60,.18)}
+.activo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.activo__cuerpo{padding:16px 18px 20px}
+.activo__cuerpo .num{font-family:var(--font-editorial);color:var(--rojo-500);font-size:1.6rem;display:block;margin-bottom:4px}
+.activo__cuerpo p{font-size:.88rem;color:var(--neutral-600)}
+.prensa{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:28px;opacity:.75}
+.prensa img{height:22px;object-fit:contain;filter:grayscale(1)}
+
+.sumar__grid{grid-template-columns:repeat(2,1fr)}
+.suma-card{background:#fff;border-radius:18px;padding:26px 26px 24px;border:1.5px solid var(--neutral-200);display:flex;flex-direction:column;gap:10px}
+.suma-card .tag{font-weight:700;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rojo-600);background:#FFEFEF;padding:5px 11px;border-radius:999px;width:fit-content}
+.suma-card h3{font-weight:700;font-size:1.12rem;color:var(--neutral-950);font-family:var(--font-body)}
+.suma-card p{font-size:.94rem;color:var(--neutral-600)}
+.suma-card .fuente{font-size:.74rem;color:var(--neutral-500)}
+
+.cierre{background:var(--rojo-500);color:#fff;padding:120px 28px 90px;text-align:center}
+.cierre h2{color:#fff;font-size:clamp(2rem,1.3rem + 2.4vw,3.6rem)}
+.cierre p{color:#FFE3E6;max-width:52ch;margin:18px auto 30px;font-size:1.05rem}
+.cierre .boton{background:var(--neutral-950)}
+.cierre .boton:hover{background:#fff;color:var(--neutral-950)}
+
+@media (max-width:760px){
+  .paso{padding:90px 28px 60px}
+  .paso1__grid,.activos__grid,.sumar__grid{grid-template-columns:1fr !important}
+  .calendario__dias{grid-template-columns:repeat(3,1fr)}
+  #progreso .pasos{gap:10px;overflow-x:auto;max-width:92vw}
+  #progreso button{font-size:.62rem;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+
+<nav id="progreso"><div class="pasos">
+  <button data-target="#hero" class="activo">Inicio</button>
+  <button data-target="#paso1">1 · Su página</button>
+  <button data-target="#paso2">2 · Su calendario</button>
+  <button data-target="#paso3">3 · A su favor</button>
+  <button data-target="#paso4">4 · Lo que se suma</button>
+  <button data-target="#cierre">Cierre</button>
+</div></nav>
+
+<section class="hero" id="hero">
+  <div class="hero__top">
+    <span class="eyebrow">muestra privada · preparado para Carlos Edu Trainer</span>
+    <h1 style="margin-top:14px">Su página ya está lista.<br><em>Lo que se le suma</em> es que la gente pueda agendar sola.</h1>
+    <p class="hero__sub">Prensa, resultados reales y reseñas de Google ya los tiene. Lo que faltaba era que una persona interesada pudiera reservar su primera sesión sin escribirle primero.</p>
+  </div>
+  <div class="hero__bar">
+    <span>Gimnasio Enzo · Av. San Borja Sur 225, San Borja</span>
+    <span class="hero__scroll">Siga el recorrido<span class="linea"></span></span>
+  </div>
+</section>
+
+<section class="paso" id="paso1">
+  <div class="paso__head">
+    <span class="paso__num">Paso 1</span>
+    <h2>Su página, ya construida</h2>
+  </div>
+  <div class="paso__grid paso1__grid" style="grid-template-columns:1.15fr .85fr">
+    <a class="marco-browser" href="https://imajimus.github.io/futuro-demos/carlosedu/" target="_blank" rel="noopener">
+      <div class="marco-browser__topbar"><i></i><i></i><i></i><span>imajimus.github.io/futuro-demos/carlosedu</span></div>
+      <div class="marco-browser__img">
+        <img src="../carlosedu/assets/coach/hero-desktop.jpg" alt="Carlos Edu entrenando en Gimnasio Enzo" loading="lazy">
+        <span class="marco-browser__caption">Tu mejor versión empieza en Gimnasio Enzo</span>
+      </div>
+    </a>
+    <div class="paso1__copy">
+      <p>Esto es lo primero que ve cualquiera que lo busque desde hoy: su método, sus resultados reales, sus reseñas de Google y la prensa que ya lo respalda.</p>
+      <div class="paso1__check"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#FF3855"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Resultados reales, no stock photos — las fotos que usted ya tiene.</span></div>
+      <div class="paso1__check"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#FF3855"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Un solo botón de WhatsApp para agendar — hoy sin calendario detrás.</span></div>
+      <div class="paso1__check"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#FF3855"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lista desde hoy. No se construye después de decir que sí: ya está hecha.</span></div>
+      <a href="https://imajimus.github.io/futuro-demos/carlosedu/" target="_blank" rel="noopener" class="boton boton--ghost" style="margin-top:10px;width:fit-content">Ver la página completa ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="paso paso--cal" id="paso2">
+  <div class="paso__head">
+    <span class="paso__num">Paso 2</span>
+    <h2>Su calendario de citas</h2>
+  </div>
+  <div class="paso__grid">
+    <p class="cal__intro">Así se ve lo que usted recibiría: quien entra a su página elige el día y la hora <strong>dentro de sus horarios libres</strong>, y el mensaje le llega a su WhatsApp ya armado, listo para confirmar. Pruébelo usted mismo, esto funciona de verdad:</p>
+    <div class="calendario">
+      <div class="calendario__dias" id="calDias"></div>
+      <div class="calendario__horas" id="calHoras"></div>
+      <div class="calendario__resumen">
+        <span class="txt" id="calResumen">Elija un día y una hora.</span>
+        <a href="#" id="calBoton" class="boton boton--zest" disabled>Reservar sesión gratis ↗</a>
+      </div>
+      <p class="cal__nota">Demo con horarios de ejemplo — se configura con sus horarios reales de Gimnasio Enzo antes de publicarse.</p>
+    </div>
+  </div>
+</section>
+
+<section class="paso" id="paso3">
+  <div class="paso__head">
+    <span class="paso__num">Paso 3</span>
+    <h2>Lo que ya tiene a su favor</h2>
+  </div>
+  <div class="paso__grid activos__grid">
+    <div class="activo">
+      <img src="../carlosedu/assets/resultados/r-flex-izq.jpg" alt="Resultado real de un alumno de Carlos Edu" loading="lazy">
+      <div class="activo__cuerpo"><span class="num">★★★★★</span><p>reseñas de Google de alumnos reales, no compradas.</p></div>
+    </div>
+    <div class="activo">
+      <img src="../carlosedu/assets/carlos/gym-interior.jpg" alt="Interior de Gimnasio Enzo" loading="lazy">
+      <div class="activo__cuerpo"><span class="num">41</span><p>años de Gimnasio Enzo formando gente en San Borja.</p></div>
+    </div>
+    <div class="activo">
+      <img src="../carlosedu/assets/testimonios/nathan.jpg" alt="Testimonio real de alumno" loading="lazy">
+      <div class="activo__cuerpo"><span class="num">1 a 1</span><p>el mismo entrenador de principio a fin, nunca uno distinto cada vez.</p></div>
+    </div>
+  </div>
+  <div class="wrap prensa">
+    <img src="../carlosedu/assets/prensa/elcomercio-mono.png" alt="El Comercio">
+    <img src="../carlosedu/assets/prensa/peru21-mono.png" alt="Perú21">
+    <img src="../carlosedu/assets/prensa/somos-mono.png" alt="Somos">
+  </div>
+</section>
+
+<section class="paso" id="paso4">
+  <div class="paso__head">
+    <span class="paso__num">Paso 4</span>
+    <h2>Lo que se le puede sumar</h2>
+  </div>
+  <div class="paso__grid sumar__grid" id="sumarGrid">
+    <div class="suma-card">
+      <span class="tag">Calendario real</span>
+      <h3>De la demo a producción, sin doble reserva</h3>
+      <p>Lo que acaba de probar arriba es el concepto. Para producción, sin que dos personas reserven la misma hora, se monta sobre Cal.com — gratis de verdad, sin vencimiento, no un trial.</p>
+      <span class="fuente">Fuente: Cal.com, plan gratuito permanente, 2026.</span>
+    </div>
+    <div class="suma-card">
+      <span class="tag">No-show</span>
+      <h3>Recordatorio automático por WhatsApp</h3>
+      <p>Un solo recordatorio de WhatsApp el día antes reduce las ausencias casi tanto como dos recordatorios — y WhatsApp se abre casi siempre, a diferencia del correo.</p>
+      <span class="fuente">Fuente: estudio clínico sobre recordatorios y ausencias (475,214 citas), 2026.</span>
+    </div>
+    <div class="suma-card">
+      <span class="tag">Cobros</span>
+      <h3>Paquetes de sesiones por Yape o Plin</h3>
+      <p>Cobrar el paquete por adelantado con Yape o Plin — como ya hacen los gimnasios peruanos — baja las ausencias de raíz, antes de necesitar ningún recordatorio.</p>
+      <span class="fuente">Fuente: práctica ya extendida en gimnasios peruanos (Izipay, sistemas de gestión locales).</span>
+    </div>
+    <div class="suma-card">
+      <span class="tag">Crecimiento</span>
+      <h3>Pedir el referido, no esperarlo</h3>
+      <p>La mayoría de sus alumnos satisfechos lo recomendaría si se le pide — pero casi nadie lo hace sin que se le pida. Un link simple después de cada sesión lo convierte en sistema.</p>
+      <span class="fuente">Fuente: benchmarks de la industria fitness en programas de referidos, 2026.</span>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" id="cierre">
+  <h2>Conversemos los próximos pasos</h2>
+  <p>Su página ya está lista. El calendario se activa en cuanto confirmemos sus horarios.</p>
+  <a href="#hero" class="boton">Volver al inicio</a>
+</section>
+
+<script>
+/* ---- navegación de pasos ---- */
+const pasos=[...document.querySelectorAll('section')];
+const botones=[...document.querySelectorAll('#progreso button')];
+botones.forEach(b=>b.addEventListener('click',()=>{document.querySelector(b.dataset.target).scrollIntoView({behavior:'smooth'})}));
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){const id='#'+e.target.id;botones.forEach(b=>b.classList.toggle('activo', b.dataset.target===id))}})},{threshold:.5});
+pasos.forEach(s=>obs.observe(s));
+document.addEventListener('keydown',(e)=>{
+  const activo=botones.findIndex(b=>b.classList.contains('activo'));
+  if(e.key==='ArrowDown'||e.key==='PageDown'){ if(botones[activo+1]) botones[activo+1].click(); }
+  if(e.key==='ArrowUp'||e.key==='PageUp'){ if(botones[activo-1]) botones[activo-1].click(); }
+});
+
+/* ---- calendario funcional (demo con horarios de ejemplo, reemplazar por los reales de Carlos) ---- */
+const NUMERO_WHATSAPP = "51925713315";
+const diasNombre = ["Lun","Mar","Mié","Jue","Vie","Sáb"];
+const horasBase = ["06:00","07:00","08:00","17:00","18:00","19:00","20:00"];
+// marca algunas como ocupadas solo para que la demo se vea real; editar con la agenda real de Carlos
+const ocupadasPorDia = {0:["07:00","18:00"],1:["06:00"],2:["19:00","20:00"],3:["08:00"],4:["17:00","18:00"],5:["06:00","07:00","08:00"]};
+
+const hoy = new Date();
+const dias = [];
+for(let i=1;i<=6;i++){
+  const d = new Date(hoy); d.setDate(hoy.getDate()+i);
+  dias.push({idx:i-1, fecha:d, nombre:diasNombre[d.getDay()===0?5:d.getDay()-1]});
+}
+let diaSel=null, horaSel=null;
+const calDias=document.getElementById('calDias');
+const calHoras=document.getElementById('calHoras');
+const calResumen=document.getElementById('calResumen');
+const calBoton=document.getElementById('calBoton');
+
+function pintarDias(){
+  calDias.innerHTML='';
+  dias.forEach((d,i)=>{
+    const el=document.createElement('div');
+    el.className='dia'+(diaSel===i?' seleccionado':'');
+    el.innerHTML=`<span class="nombre">${d.nombre}</span><span class="fecha">${d.fecha.getDate()}</span>`;
+    el.addEventListener('click',()=>{diaSel=i;horaSel=null;pintarDias();pintarHoras();actualizarResumen()});
+    calDias.appendChild(el);
+  });
+}
+function pintarHoras(){
+  calHoras.innerHTML='';
+  if(diaSel===null) return;
+  const ocupadas = ocupadasPorDia[diaSel]||[];
+  horasBase.forEach(h=>{
+    const libre = !ocupadas.includes(h);
+    const el=document.createElement('div');
+    el.className='hora'+(horaSel===h?' seleccionada':'')+(libre?'':' ocupada');
+    el.textContent = h+(libre?'':' · ocupado');
+    if(libre) el.addEventListener('click',()=>{horaSel=h;pintarHoras();actualizarResumen()});
+    calHoras.appendChild(el);
+  });
+}
+function actualizarResumen(){
+  if(diaSel===null){ calResumen.textContent='Elija un día y una hora.'; calBoton.setAttribute('disabled',''); return; }
+  const d=dias[diaSel];
+  const fechaTxt = d.fecha.toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'});
+  if(!horaSel){ calResumen.innerHTML=`<b>${fechaTxt}</b> — elija una hora.`; calBoton.setAttribute('disabled',''); return; }
+  calResumen.innerHTML=`<b>${fechaTxt} a las ${horaSel}</b>`;
+  calBoton.removeAttribute('disabled');
+  const msg = encodeURIComponent(`Hola Carlos, quiero reservar mi sesión gratis el ${fechaTxt} a las ${horaSel}`);
+  calBoton.href = `https://wa.me/${NUMERO_WHATSAPP}?text=${msg}`;
+  calBoton.target = '_blank';
+}
+pintarDias(); pintarHoras(); actualizarResumen();
+</script>
+</body>
+</html>
