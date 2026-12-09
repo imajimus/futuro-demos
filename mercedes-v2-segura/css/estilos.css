@@ -1170,3 +1170,119 @@ h3{font-weight:600}
 html { overflow-x: clip; }
 body { overflow-x: clip; }
 .marquesina { overflow: hidden; }
+
+/* ===========================================================================
+   9-dic (noche) · LA V2 DEJA DE PARECER PLANTILLA
+   Tres decisiones de dirección de arte, no de maquillaje:
+   1 · la tipografía de titulares es la MISMA que la v1 (Noto Serif Display
+       Extra Condensed): es la que Jim reconoce como elegante y la que usa el
+       logotipo real. Playfair era correcta pero no era de esta casa.
+   2 · el fondo deja de ser crema y pasa a blanco: el crema es lo que hacía
+       que el teal se leyera opaco, no el teal.
+   3 · el teal recupera su saturación real (#1F9297, el del logotipo) y todo
+       lo pastel se DERIVA de él, en vez de ser grises teñidos.
+   =========================================================================== */
+@font-face{
+  font-family:"Noto Serif Display";
+  src:url(../assets/fonts/noto-serif-display-cond.woff2) format("woff2");
+  font-weight:400 600;font-style:normal;font-stretch:62.5%;font-display:swap;
+}
+@font-face{
+  font-family:"Noto Serif Display";
+  src:url(../assets/fonts/noto-serif-display-cond-italic.woff2) format("woff2");
+  font-weight:400;font-style:italic;font-stretch:62.5%;font-display:swap;
+}
+:root{
+  --f-display:"Noto Serif Display","Times New Roman",serif;
+
+  --marca:#1f9297;            /* el teal real del logotipo, sin apagar */
+  --marca-fuerte:#0f5f63;
+  --turquesa:#1f9297;
+  --blanco:#ffffff;
+  --crema:#ffffff;            /* el fondo claro es BLANCO */
+  --crema-2:#f4fafb;          /* el segundo plano, un velo de teal sobre blanco */
+  --pizarra:#10383a;
+  --pizarra-900:#07211f;
+
+  --azul:#cfe9eb;             /* celeste derivado del teal, no un gris teñido */
+  --azul-profundo:#7cc0c5;
+  --ocre:#e0b58d;
+  --mantequilla:#fbf0e6;
+  --oliva:#cfa98c;
+  --salvia:#eadbce;
+  --salmon:#f0bdb0;
+  --terracota:#c98773;
+}
+body{background:#fff}
+
+/* Los titulares, con el aire de la v1 */
+h1,h2,h3,.hero__titulo{font-stretch:62.5%;font-weight:400;letter-spacing:0}
+.hero__titulo{line-height:1.02}
+h2{line-height:1.04}
+
+/* La barra superior: blanca, no crema */
+.nav{background:rgb(255 255 255 / 0.9)}
+.nav--compacta{background:rgb(255 255 255 / 0.96)}
+
+/* El punto del eyebrow: un rombo fino, no una mancha. Y en la portada, nada. */
+.eyebrow::before{
+  width:.46em;height:.46em;border-radius:0;rotate:45deg;
+  background:var(--marca);
+}
+.eyebrow--claro::before{background:var(--azul)}
+.eyebrow--sin-punto::before{content:none}
+.eyebrow--sin-punto{letter-spacing:.2em}
+
+/* ---- LA PORTADA ----
+   El postre estaba enorme y apoyado en el piso del bloque sin necesidad: es un
+   recorte entero. Baja de tamaño, sube de posición y se sienta al lado del
+   texto, no debajo. */
+.hero__producto{
+  right:0;top:46%;width:86%;
+  filter:drop-shadow(0 22px 34px rgb(16 56 58 / .16));
+}
+@media (min-width:960px){
+  .hero__producto{right:-2%;width:96%;top:44%}
+  .hero__visual{margin-bottom:0;align-self:center}
+}
+
+/* ---- EL HORNO ----
+   Entra el pan, que es lo que sale de un horno, y entra GRANDE. Sin sombra:
+   el recorte ya trae la suya y la de CSS era la que se veía sucia. */
+.felino__gatos{width:min(94%,520px);filter:none}
+
+/* ---- CÓMO TRABAJAMOS: el pan, un paso más grande ---- */
+@media (min-width:960px){
+  .principios__husky{width:min(86%,330px)}
+}
+
+/* ---- LA BANDA DE CIERRE: la pieza deja de estar escondida en el borde ---- */
+.banda__perro{right:auto;left:50%;translate:-50% 0;height:auto;width:min(88%,420px)}
+@media (min-width:768px){
+  .banda__visual{width:42%}
+  .banda__perro{top:50%;left:46%;translate:-50% -50%;height:auto;width:min(96%,460px)}
+}
+
+/* ---- VISÍTANOS: la bebida pasa DETRÁS de la tarjeta ----
+   Crece y la tarjeta la recorta por arriba, como si estuviera apoyada sobre
+   una mesa. Antes flotaba encima del título y se leía como un error. */
+.info-caja{position:relative;z-index:1;isolation:isolate}
+.info-caja__mascota{
+  z-index:-1;right:1.25rem;bottom:calc(100% - 4.5rem);
+  width:clamp(130px,16vw,205px);
+}
+
+/* El subrayado del titular venía en rojo, de la plantilla veterinaria: sobre
+   un sitio teal se leía como un color prestado. Pasa al teal de la casa. */
+.subrayado{
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cpath d='M5 15c46-8 104-12 158-9 46 2 88 8 132 1' fill='none' stroke='%231f9297' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M30 21c42-4 94-6 146-3' fill='none' stroke='%231f9297' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E") no-repeat 0 96% / 100% 0.3em;
+}
+/* Los separadores de la cinta eran manchas orgánicas; un rombo fino es el
+   mismo gesto pero con oficio. */
+.marquesina__lista li::after{
+  width:.3em;height:.3em;border-radius:0;rotate:45deg;
+  background:rgb(255 255 255 / .85);
+}
+.marquesina__lista li:nth-child(3n + 2)::after{background:rgb(255 255 255 / .55)}
+.marquesina__lista li:nth-child(3n)::after{background:rgb(255 255 255 / .85)}
+.marquesina__lista{font-weight:400}

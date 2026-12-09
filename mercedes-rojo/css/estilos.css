@@ -646,3 +646,82 @@ html { overflow-x: clip; }
 body { overflow-x: clip; }
 .historia-grilla > * { min-width: 0; }
 .historia-titulo { max-width: 100%; }
+
+/* ===========================================================================
+   9-dic (noche) · segunda vuelta de correcciones
+   =========================================================================== */
+
+/* ---- LA LÓGICA DE LAS LÍNEAS, corregida ----
+   Medida en la referencia: la línea que SALE de un bloque no lleva travesaño;
+   el travesaño aparece recién cuando la línea CIERRA, ya dentro del bloque
+   siguiente. Así las dos mitades se leen como una sola línea que cruza el
+   borde de color. Antes yo ponía travesaño en las dos puntas y no calzaban. */
+.linea--simple::after { content: none; }
+
+/* La que cuelga de un titular: travesaño ARRIBA y la línea bajando. Cierra el
+   bloque de la carta y entrega al rojo que viene. */
+.linea--colgante { --linea-alto: 150px; margin-top: clamp(2.2rem, 5vh, 3.4rem); color: var(--rojo-vivo); }
+.linea--colgante::after { top: 0; bottom: auto; }
+
+/* ---- M1 · el sello, centrado respecto de la PANTALLA ----
+   Estaba centrado en el espacio sobre la línea, que no es lo mismo: con la
+   línea ocupando los últimos 180px, el logo se leía por encima de la mitad.
+   Ahora el logo cae en el centro real de la ventana y la línea cuelga debajo. */
+/* padding 0 arriba y abajo: cualquier padding desplaza el centro del logo
+   respecto del centro real de la ventana (medido: 32px de padding lo bajaban 16px). */
+.sello { position: relative; justify-content: center; padding-block: 0; }
+.sello-circulo { flex: 0 0 auto; }
+.sello .linea { position: absolute; left: 50%; bottom: 0; transform-origin: top; }
+.sello .linea:not(.viva) { transform: translateX(-50%) scaleY(0); }
+.sello .linea.viva { transform: translateX(-50%) scaleY(1); }
+
+/* ---- M2 + M3 · la carta: los recortes al tamaño de la referencia ----
+   Medido en vivo sobre theolly.it: su recorte ocupa 728px de ancho en una
+   ventana de 1440 (el mío iba a 310) y sangra el borde. Y su titular respira:
+   line-height 185px sobre 150px de cuerpo = 1.23, no 1.0. */
+.carta h2 { line-height: 1.23; }
+.flota--croissant { left: -6%;  top: 2%;    width: min(42vw, 560px); }
+.flota--brioche   { right: -8%; top: 10%;   width: min(44vw, 600px); }
+.flota--copa      { left: -4%;  bottom: 0%; width: min(26vw, 330px); }
+@media (max-width: 719px) {
+  .flota--croissant { width: 56vw; top: 1%; left: -14%; }
+  .flota--brioche   { width: 54vw; top: auto; bottom: 38%; right: -16%; }
+  .flota--copa      { width: 32vw; bottom: 0; left: -8%; }
+}
+
+/* ---- Equilibrio del bloque de la carta ----
+   Sobraba aire arriba de "Empanadas" y faltaba debajo de "y mucho más". */
+.carta { padding-top: clamp(2.2rem, 5vh, 3.4rem); padding-bottom: calc(var(--aire) * 0.7); }
+.carta-linea { margin-bottom: clamp(1rem, 2.4vh, 1.6rem); }
+
+/* ---- M5 + M6 + M7 · la cita ----
+   Sin líneas arriba ni abajo (solo el aire), entre comillas, con guion y el
+   nombre pesando más que antes. */
+.firma { padding-block: calc(var(--aire) * 1.25); }
+.firma p { max-width: 26ch; margin-bottom: clamp(1.6rem, 4vh, 2.6rem); }
+.firma cite {
+  font-size: clamp(1.35rem, 1rem + 1.2vw, 2.1rem);
+  color: var(--crema);
+  letter-spacing: 0.01em;
+}
+.firma-guion { opacity: .55; margin-right: .2em; }
+
+/* ---- M8 + M9 · el titular de las reseñas, acompañado ---- */
+.resenas-cabeza h2 { display: flex; align-items: center; justify-content: center; gap: .5em; }
+.estrella-titular { width: .78em; height: .78em; fill: #FBBC05; flex: none; }
+
+/* ---- M11 · el logotipo del pie respira ---- */
+.pie-marca img { margin-bottom: 1.9rem; }
+.pie-bajada { opacity: .88; }
+
+/* ---- El bloque del panetón, con su foto a sangre como el de la carta ---- */
+.bloque-gigante--rojo .cinta { background: var(--crema); }
+.bloque-gigante--rojo .sangre--ancha img { height: clamp(300px, 56vh, 640px); object-position: center 58%; }
+
+/* ---- La foto del horno: el encuadre deja fuera al panadero del borde ---- */
+.sangre--ancha img { object-position: 72% 55%; }
+
+/* Los precios suben hacia la foto del horno: quedaban demasiado despegados de
+   ella y el bloque se leía flotando. */
+.precios { padding-top: calc(var(--aire) * 0.55); }
+.precios > .envoltura > .linea { --linea-alto: 90px; margin-bottom: clamp(1.2rem, 3vh, 1.8rem); }

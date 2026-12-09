@@ -1249,3 +1249,72 @@
 @media (prefers-reduced-motion:reduce){
   .pie__franja,.pie__franja::after{animation:none}
 }
+
+/* ===========================================================================
+   9-dic (noche) · correcciones de la v2
+   =========================================================================== */
+
+/* ---- 13 · las manchas del hero ----
+   Los dos brochazos con filtro de textura se quitaron del SVG: lo que se leía
+   como una raya marrón sobre el hombro era uno de ellos. Las manchas crecen,
+   se corren a la derecha y quedan en color plano, sin textura sucia. */
+@media (min-width:960px){
+  .hero__visual .manchas{ scale:1.62; transform-origin:62% 88%; translate:4% 0; }
+}
+.manchas{filter:none}
+
+/* ---- 11 · las reseñas dejan de ser cuadradas ---- */
+.resena-tarjeta{padding-block:clamp(1.1rem,2vw,1.5rem)}
+.resena-tarjeta__texto{font-size:1rem;line-height:1.45;max-width:46ch}
+@media (min-width:960px){
+  .resenas__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+}
+
+/* ---- 10 · EL AGENDADOR ----
+   Recuperado del calendario que ya existía en la presentación de Carlos Edu.
+   Cierra por WhatsApp con el día y la hora escritos: cero servicio externo. */
+.agenda{
+  margin-top:1.6rem;max-width:620px;
+  background:var(--blanco);color:var(--pizarra-900);
+  border-radius:var(--r-l,24px);padding:clamp(1.1rem,2.4vw,1.6rem);
+  box-shadow:0 26px 60px -24px rgb(7 33 31 / .45);
+}
+.agenda__dias{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin-bottom:.9rem}
+.agenda__dia{
+  border:1.5px solid rgb(42 29 31 / .14);border-radius:12px;padding:.6rem .25rem;
+  background:none;cursor:pointer;text-align:center;font:inherit;color:inherit;
+  transition:border-color .2s,background .2s;
+}
+.agenda__dia:hover{border-color:var(--marca)}
+.agenda__dia.es-sel{border-color:var(--marca);background:color-mix(in srgb,var(--marca) 9%,#fff)}
+.agenda__dia-n{display:block;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.agenda__dia-f{display:block;font-family:var(--f-display);font-size:1.3rem;line-height:1.1;margin-top:.1rem}
+.agenda__horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.5rem;margin-bottom:1rem}
+.agenda__hora{
+  border:1.5px solid rgb(42 29 31 / .14);border-radius:10px;padding:.62rem .4rem;
+  background:none;cursor:pointer;font:inherit;font-weight:700;font-size:.9rem;color:inherit;
+  transition:all .2s;
+}
+.agenda__hora:hover:not(:disabled){border-color:var(--marca)}
+.agenda__hora.es-sel{background:var(--pizarra-900);color:var(--crema);border-color:var(--pizarra-900)}
+.agenda__hora.es-ocupada{opacity:.28;cursor:not-allowed;text-decoration:line-through}
+.agenda__resumen{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  border-top:1.5px solid rgb(42 29 31 / .12);padding-top:.9rem;
+}
+.agenda__txt{font-size:.92rem;opacity:.75}
+.agenda__txt b{opacity:1;font-weight:700}
+.agenda .btn[disabled]{opacity:.42;pointer-events:none}
+.agenda__nota{margin:.9rem 0 0;font-size:.74rem;opacity:.55;line-height:1.4}
+@media (min-width:768px){
+  .banda__texto{max-width:60%}
+  .banda__visual{width:38%}
+}
+
+/* La figura del cierre vuelve a quedar DENTRO de su mancha, no colgando del
+   borde: la mancha se achica un paso y la figura se centra sobre ella. */
+@media (min-width:768px){
+  .banda__visual{width:40%;right:1%}
+  .banda__visual .manchas{top:2%;right:auto;left:50%;translate:-50% 0;width:min(100%,400px);height:92%}
+  .banda__objeto{left:50%;right:auto;translate:-50% 0;width:min(78%,330px)}
+}

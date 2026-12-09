@@ -670,3 +670,71 @@ body{background:#fff}
 
 /* última sombra azul de la plantilla */
 .recurso-card:hover{box-shadow:0 .5rem 1.5rem rgba(42,36,34,.18)}
+
+/* ===========================================================================
+   9-dic (noche) · la v1 deja de verse tibia
+   =========================================================================== */
+
+/* ---- 1 · TIPOGRAFÍA ----
+   Archivo Black es correcta pero es la grotesca por defecto de cualquier
+   landing. Big Shoulders Display viene del sistema de señalética de Chicago:
+   condensada, industrial, atlética. Es la diferencia entre "una web de gym" y
+   "una marca de entrenamiento". El cuerpo sigue en Archivo, que ya funcionaba. */
+:root{ --font-heading:"Big Shoulders Display", "Archivo Black", Helvetica, sans-serif; }
+h1,h2,h3,h4,.h1,.h2,.h3{font-family:var(--font-heading);font-weight:800;letter-spacing:-.005em}
+.hero-contenido h1{font-weight:800;letter-spacing:0}
+h2,.h2{line-height:1.02}
+
+/* ---- 3 · COLORES ENCENDIDOS ----
+   Los iconos venían en beige y crema: color de spa, no de sala de pesas.
+   Pasan al rojo de marca, al negro y a un ámbar encendido, que son los tres
+   colores que ya están en la foto de portada. */
+.stat:nth-child(1) .stat-icon{background:var(--rojo-500);color:#fff}
+.stat:nth-child(2) .stat-icon{background:var(--tinta);color:#fff}
+.stat:nth-child(3) .stat-icon{background:#F2A33C;color:var(--tinta)}
+.features-lista>:nth-child(1) .highlight-icon{background:var(--rojo-500);color:#fff}
+.features-lista>:nth-child(2) .highlight-icon{background:var(--tinta);color:#fff}
+.highlight-icon img,.stat-icon img{filter:brightness(0) invert(1)}
+.stat:nth-child(3) .stat-icon img{filter:none}
+
+/* ---- 5 · LAS TARJETAS ROJAS ----
+   El contenido colgaba desde arriba y, con tarjetas de distinto alto, los
+   títulos quedaban a alturas distintas. Ahora el texto se reparte: cabecera
+   arriba, imagen abajo, título centrado en lo que queda. */
+.recurso-card{align-content:space-between;min-height:100%}
+.recurso-titulo{align-self:center;margin-block:.4rem}
+
+/* ---- 6 · LA PESA QUE ACOMPAÑA LAS RESEÑAS ---- */
+.google-resenas{position:relative;overflow:hidden}
+.google-resenas>.page-width,.google-resenas>div{position:relative;z-index:1}
+.resenas-objeto{
+  position:absolute;right:-2%;top:4%;width:min(12vw,150px);z-index:0;
+  opacity:.9;rotate:-10deg;pointer-events:none;
+}
+@media (max-width:1100px){.resenas-objeto{display:none}}
+
+/* ---- 8 · LA FIRMA ----
+   Una web de una persona se cierra como se cierra una carta. */
+.firma-web{
+  margin:2.5rem 0 0;text-align:center;line-height:1;
+  font-family:"Caveat",cursive;font-weight:600;
+  font-size:clamp(2.6rem,2rem+2vw,3.8rem);
+  color:#fff;opacity:.9;
+}
+.firma-web span{display:inline-block;rotate:-4deg}
+
+/* El velo superior se acorta: ahora la portada tiene la cara de Carlos y el
+   degradado le caía encima. Oscurece sólo la franja donde vive el titular. */
+.hero-imagen::after{
+  background:
+    linear-gradient(180deg,rgba(11,10,12,.92) 0%,rgba(11,10,12,.74) 18%,rgba(11,10,12,.28) 30%,rgba(11,10,12,0) 40%),
+    linear-gradient(90deg,rgba(11,10,12,.42) 0%,rgba(11,10,12,0) 32%,rgba(11,10,12,0) 68%,rgba(11,10,12,.28) 100%);
+}
+.hero-contenido{padding-top:1.6rem}
+@media (min-width:48rem){.hero-contenido{padding-top:2rem}}
+@media (min-width:64rem){.hero-contenido{padding-top:2.4rem}}
+
+/* La foto trae lienzo extra arriba (el techo del gimnasio) y se ancla al borde
+   superior: así la cabeza de Carlos baja y el botón rojo queda sobre el aire,
+   no sobre su cara. Lo que se recorta es esterilla que sobraba. */
+.hero-imagen img{object-position:center top}
