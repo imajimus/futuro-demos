@@ -1358,3 +1358,33 @@
   .banda__visual{width:40%;height:clamp(360px,40vw,560px)}
   .banda__objeto{left:50%;right:auto;translate:-50% 0;bottom:0;width:min(86%,400px)}
 }
+
+/* ---- LA TERCERA TOMA ----
+   Charlie con los brazos cruzados entra más grande y más al centro que las
+   otras dos: es la que mejor lo presenta, así que se le da el peso. */
+.hero__objeto--grande[data-toma="brazos"]{height:min(78vh,700px)}
+@media (min-width:960px){
+  .hero__swap{right:-12%}
+  .hero__objeto--grande[data-toma="brazos"]{right:-8%}
+}
+
+/* ---- EL BOTÓN DE WHATSAPP SE ENCIENDE EN VERDE AL PASAR ----
+   En reposo sigue siendo el botón de contorno oscuro de la página; el verde
+   solo aparece cuando la persona lo apunta, y se va cuando saca el mouse. */
+.hero__ctas .btn--contorno, .btn--whatsapp{
+  position:relative;overflow:hidden;isolation:isolate;
+  transition:color .3s ease, border-color .3s ease;
+}
+.hero__ctas .btn--contorno::before, .btn--whatsapp::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:linear-gradient(110deg,#128C7E,#25D366 38%,#5BF08A 55%,#25D366 72%,#128C7E);
+  background-size:260% 100%;
+  opacity:0;transition:opacity .3s ease;
+  animation:wa-tornasol 3.4s linear infinite;
+}
+.hero__ctas .btn--contorno:hover::before, .btn--whatsapp:hover::before{opacity:1}
+.hero__ctas .btn--contorno:hover, .btn--whatsapp:hover{color:#fff;border-color:transparent}
+@keyframes wa-tornasol{from{background-position:0% 50%}to{background-position:260% 50%}}
+@media (prefers-reduced-motion:reduce){
+  .hero__ctas .btn--contorno::before,.btn--whatsapp::before{animation:none}
+}

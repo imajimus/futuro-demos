@@ -32,7 +32,7 @@
   <link rel="preload" href="assets/fonts/livvic-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/objetos/charlie-recorte.png" as="image" type="image/png" fetchpriority="high">
 
-  <link rel="stylesheet" href="css/estilos.css?v=7">
+  <link rel="stylesheet" href="css/estilos.css?v=8">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -140,7 +140,7 @@ html.fp-bloqueado{overflow:hidden}
       </p>
       <a class="barra-sup__tel enlace" href="#contacto" data-tel>
         <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
-        <span>Llamar ahora</span><span class="tel-num" data-tel-num></span>
+        <span>Te asesoro</span><span class="tel-num" data-tel-num></span>
       </a>
     </div>
   </div>
@@ -191,7 +191,7 @@ html.fp-bloqueado{overflow:hidden}
       </a>
       <a class="btn btn--contorno btn--ancho" href="#" data-wa target="_blank" rel="noopener">
         <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-        <span>Escríbeme por WhatsApp</span>
+        <span>Hablemos de tus objetivos</span>
       </a>
     </div>
     <img class="menu-movil__objeto" src="assets/objetos/obj-barra.png" alt="" width="1024" height="663" loading="lazy" decoding="async">
@@ -213,7 +213,7 @@ html.fp-bloqueado{overflow:hidden}
             </a>
             <a class="btn btn--contorno btn--grande" href="#" data-wa target="_blank" rel="noopener">
               <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-              <span>Escríbeme por WhatsApp</span>
+              <span>Hablemos de tus objetivos</span>
             </a>
           </div>
         </div>
@@ -227,8 +227,8 @@ html.fp-bloqueado{overflow:hidden}
           </svg>
           <button class="hero__swap" type="button" data-hero-swap aria-label="Cambiar la foto" title="Clic para cambiar la foto">
             <img class="hero__objeto hero__objeto--grande" id="heroRecorte"
-                 src="assets/objetos/charlie-recorte.png"
-                 data-alterna="assets/objetos/coach-recorte.png"
+                 src="assets/objetos/charlie-recorte.png" data-toma="charlie"
+                 data-tomas="assets/objetos/charlie-recorte.png|assets/objetos/coach-recorte.png|assets/objetos/charlie-brazos.png"
                  alt="Carlos Edu" width="1418" height="2277" fetchpriority="high" decoding="async">
           </button>
         </div>
@@ -277,7 +277,7 @@ html.fp-bloqueado{overflow:hidden}
             <p>Rutinas diseñadas para tu nivel, tu cuerpo y tu objetivo.</p>
             <a class="btn btn--blanco btn--grande" href="#" data-wa target="_blank" rel="noopener">
               <svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-              <span>Escríbeme por WhatsApp</span>
+              <span>Hablemos de tus objetivos</span>
             </a>
             <svg class="tarjeta__mancha" viewBox="0 0 200 200" aria-hidden="true"><path fill="#faf7f5" d="M120 18c30 6 56 30 62 60 6 28-10 52-14 80-4 26-24 42-50 42-28 0-46-22-70-34C24 154 4 136 8 108c4-30 34-44 48-70 12-24 34-26 64-20z"/></svg>
           </li>
@@ -734,7 +734,7 @@ html.fp-bloqueado{overflow:hidden}
       <div class="pie__col">
         <h2 class="pie__titulo">Contacto</h2>
         <ul>
-          <li><a class="enlace" href="#contacto" data-tel><span>Llamar ahora</span><span class="tel-num" data-tel-num></span></a></li>
+          <li><a class="enlace" href="#contacto" data-tel><span>Te asesoro</span><span class="tel-num" data-tel-num></span></a></li>
           <li><a class="enlace" href="#" data-wa target="_blank" rel="noopener">WhatsApp</a></li>
           <li><span data-direccion>San Borja, Lima</span></li>
         </ul>
@@ -814,10 +814,13 @@ html.fp-bloqueado{overflow:hidden}
 (function(){
   const b=document.querySelector('[data-hero-swap]'); if(!b) return;
   const img=b.querySelector('img');
+  const tomas=(img.dataset.tomas||'').split('|').filter(Boolean);
+  const nombres=['charlie','modelo','brazos'];
+  let i=0;
   b.addEventListener('click',()=>{
-    const otra=img.dataset.alterna;
-    img.dataset.alterna=img.getAttribute('src');
-    img.setAttribute('src',otra);
+    i=(i+1)%tomas.length;
+    img.setAttribute('src',tomas[i]);
+    img.dataset.toma=nombres[i];
     b.classList.add('es-cambiando');
     setTimeout(()=>b.classList.remove('es-cambiando'),400);
   });

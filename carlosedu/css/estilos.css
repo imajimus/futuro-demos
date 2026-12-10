@@ -801,3 +801,26 @@ h2,.h2{line-height:1.05;font-weight:600}
    arriba que la de Carlos sentado, así que no pueden compartir el mismo. */
 .hero-swap[data-toma="principal"] img{object-position:center 46%}
 .hero-swap[data-toma="sentado"] img{object-position:center 28%}
+
+/* ---- LA PORTADA, SIN LA LÍNEA DE EN MEDIO ----
+   El titular entrega directo al botón: se gana la altura que ocupaba la bajada
+   y la cabeza de Carlos entra entera debajo. */
+.hero-contenido{gap:1.1rem}
+@media (min-width:64rem){.hero-contenido{gap:1.4rem;padding-top:2.2rem}}
+.boton--whatsapp{display:inline-flex;align-items:center;gap:.6rem}
+.boton--whatsapp svg{flex:none}
+
+/* "tus resultados" tiene su propio brillo: una luz que cruza la palabra */
+.brilla{
+  font-style:normal;color:var(--rojo-500);position:relative;
+  background:linear-gradient(100deg,var(--rojo-500) 20%,#fff 46%,#FFD9DF 52%,var(--rojo-500) 78%);
+  background-size:280% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:brillo 4.5s ease-in-out infinite;
+  border-bottom:3px solid var(--rojo-500);
+}
+@keyframes brillo{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){.brilla{animation:none}}
+
+/* La barra roja acompaña al bajar, más delgada: la página deja de verse plana */
+.header-nav,.nav-principal,header.sitio,.barra{transition:padding .25s ease}

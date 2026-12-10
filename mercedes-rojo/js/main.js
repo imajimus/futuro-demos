@@ -128,3 +128,9 @@
   window.addEventListener('scroll', function () { window.requestAnimationFrame(pintar); }, { passive: true });
   window.addEventListener('resize', pintar);
 })();
+
+/* El retrato del fundador entra con la misma señal que la cita. */
+(function(){
+  const f=document.querySelector('.firma'); if(!f) return;
+  new IntersectionObserver((e,o)=>{e.forEach(x=>{if(x.isIntersecting){f.classList.add('viva');o.disconnect();}})},{threshold:.25}).observe(f);
+})();

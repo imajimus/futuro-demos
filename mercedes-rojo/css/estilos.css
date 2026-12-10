@@ -783,3 +783,46 @@ body { overflow-x: clip; }
   aspect-ratio: auto; object-fit: contain; filter: none;
   width: min(82%, 340px); margin-inline: auto;
 }
+
+/* ===========================================================================
+   10-dic · cuarta vuelta
+   =========================================================================== */
+
+/* ---- LOS RECORTES DE LA CARTA, REPARTIDOS COMO EN LA REFERENCIA ----
+   Tres piezas, tres tamaños y tres alturas distintas: la grande arriba a la
+   izquierda, la mediana a media altura por la derecha y la tercera abajo a la
+   izquierda, pero GRANDE. Antes la de abajo era un adorno de 330px y el bloque
+   se caía hacia arriba. Ahora el peso zigzaguea y el aire se reparte. */
+.flota--croissant { left: -7%;  top: 1%;     width: min(44vw, 620px); }
+.flota--brioche   { right: -9%; top: 34%;    width: min(42vw, 580px); }
+.flota--copa      { left: -5%;  bottom: -2%; width: min(34vw, 460px); }
+@media (max-width: 719px) {
+  .flota--croissant { width: 58vw; top: 0;    left: -15%; }
+  .flota--brioche   { width: 54vw; top: auto; bottom: 42%; right: -17%; }
+  .flota--copa      { width: 46vw; bottom: -1%; left: -13%; }
+}
+
+/* ---- LA FOTO DEL HORNO: el panadero con el polo ajeno, fuera de cuadro ----
+   Se recorta el tercio izquierdo y se amplía lo que queda: la pala, los panes
+   y el horno. Ningún logotipo de nadie. */
+.sangre--ancha img { object-position: 96% 60%; height: clamp(400px, 72vh, 820px); }
+
+/* ---- EL FUNDADOR ACOMPAÑA SU PROPIA CITA ---- */
+.firma cite { justify-items: center; }
+.firma-retrato {
+  width: clamp(92px, 11vw, 136px); height: auto; margin-bottom: .9rem;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .7s var(--curva) .2s, transform .7s var(--curva) .2s;
+}
+.firma.viva .firma-retrato, .viva .firma-retrato { opacity: .95; transform: none; }
+
+/* ---- EL BOTÓN QUE LLEVA A LAS RESEÑAS REALES ---- */
+.cta--resenas {
+  margin-top: 1.4rem;
+  background: color-mix(in srgb, var(--crema) 10%, transparent);
+  border-color: color-mix(in srgb, var(--crema) 45%, transparent);
+  padding: .68rem 1.3rem;
+}
+.cta--resenas:hover { background: var(--crema); color: var(--rojo-vivo); }
+.g-logo--cta { width: 50px; height: 17px; margin: 0; }
+.cta--resenas:hover .g-logo--cta path { fill: currentColor; }
