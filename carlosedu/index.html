@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="css/estilos.css?v=20261209g"/>
+<link rel="stylesheet" href="css/estilos.css?v=20261209k"/>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -117,10 +117,12 @@ html.fp-bloqueado{overflow:hidden}
        No lleva cara visible (gorra + mirada abajo): no hace falta reemplazo de rostro. -->
   <header class="hero">
     <div class="hero-imagen">
-      <picture>
-        <source media="(min-width:48rem)" srcset="assets/coach/hero-charlie-gym.jpg"/>
-        <img src="assets/coach/hero-charlie-gym.jpg" alt="Carlos Edu en el gimnasio" loading="eager"/>
-      </picture>
+      <button class="hero-swap" type="button" data-hero-swap
+              aria-label="Cambiar la foto de portada" title="Clic para cambiar la foto">
+        <img id="heroFoto" src="assets/coach/hero-charlie-gym.jpg"
+             data-alterna="assets/coach/charlie-principal.jpg"
+             alt="Carlos Edu en el gimnasio" loading="eager"/>
+      </button>
     </div>
     <div class="hero-contenido">
       <h1>El entrenador al que le importan <em>tus resultados</em></h1>
@@ -321,7 +323,6 @@ html.fp-bloqueado{overflow:hidden}
        de Jim). Se reemplazan por las reseñas reales de Carlos/Gimnasio Enzo en cuanto existan.
        El botón "Ver en Google" SÍ es funcional: abre una búsqueda real de Google Maps. -->
   <section class="google-resenas" id="resenas">
-    <img class="resenas-objeto" src="assets/objetos/pesa-rusa.png" alt="" width="643" height="1000" aria-hidden="true" loading="lazy"/>
     <svg style="display:none" aria-hidden="true">
       <symbol id="ic-estrella" viewBox="0 0 20 20">
         <path fill="currentColor" d="M10 1.3l2.64 5.47 6.03.7-4.45 4.16 1.14 5.97L10 14.6l-5.36 2.99 1.14-5.97L1.33 7.47l6.03-.7z"/>
@@ -650,9 +651,9 @@ html.fp-bloqueado{overflow:hidden}
         </ul>
       </div>
     </div>
-    <p class="firma-web" aria-label="Carlos Edu"><span>Charlie</span></p>
-      <div class="pie-bottom">
+    <div class="pie-bottom">
       <span>© Carlos Edu Trainer 2026</span>
+      <span class="firma-web" aria-label="Carlos Edu">Charlie</span>
       <span>Gimnasio Enzo · Av. San Borja Sur 225, San Borja</span>
     </div>
   </div>
@@ -669,6 +670,23 @@ html.fp-bloqueado{overflow:hidden}
   close.addEventListener('click', shut);
   overlay.addEventListener('click', function(e){ if(e.target === overlay) shut(); });
   overlay.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', shut); });
+})();
+</script>
+<script>
+/* La portada tiene dos tomas de Carlos y se cambia con un clic. Ambas están en
+   16:9 y en alta, así que el intercambio no mueve nada de la maqueta. */
+(function(){
+  const b = document.querySelector('[data-hero-swap]');
+  if (!b) return;
+  const img = b.querySelector('img');
+  b.addEventListener('click', () => {
+    const otra = img.dataset.alterna;
+    img.dataset.alterna = img.getAttribute('src');
+    img.setAttribute('src', otra);
+    b.dataset.toma = otra.includes('principal') ? 'principal' : 'sentado';
+    b.classList.add('es-cambiando');
+    setTimeout(() => b.classList.remove('es-cambiando'), 420);
+  });
 })();
 </script>
 </body>

@@ -30,9 +30,9 @@
 
   <link rel="preload" href="assets/fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/livvic-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/objetos/coach-recorte.png" as="image" type="image/png" fetchpriority="high">
+  <link rel="preload" href="assets/objetos/charlie-recorte.png" as="image" type="image/png" fetchpriority="high">
 
-  <link rel="stylesheet" href="css/estilos.css?v=6">
+  <link rel="stylesheet" href="css/estilos.css?v=7">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -225,7 +225,12 @@ html.fp-bloqueado{overflow:hidden}
             <g class="deriva deriva--c"><path fill="#c9b29b" d="M78 110c30-24 76-30 110-12 30 16 40 52 36 84-4 34-28 58-60 70-30 12-68 10-92-12-26-24-34-62-24-94 6-16 16-26 30-36z"/></g>
             <g class="deriva deriva--d"><path fill="#f3e2d2" d="M486 330c26-8 56 4 70 28 12 22 8 52-10 70-20 20-52 26-76 14-26-12-36-44-28-70 6-20 22-36 44-42z"/></g>
           </svg>
-          <img class="hero__objeto hero__objeto--grande" src="assets/objetos/coach-recorte.png" alt="" width="1347" height="1400" fetchpriority="high" decoding="async">
+          <button class="hero__swap" type="button" data-hero-swap aria-label="Cambiar la foto" title="Clic para cambiar la foto">
+            <img class="hero__objeto hero__objeto--grande" id="heroRecorte"
+                 src="assets/objetos/charlie-recorte.png"
+                 data-alterna="assets/objetos/coach-recorte.png"
+                 alt="Carlos Edu" width="1418" height="2277" fetchpriority="high" decoding="async">
+          </button>
         </div>
       </div>
     </section>
@@ -800,6 +805,22 @@ html.fp-bloqueado{overflow:hidden}
     elBtn.target='_blank'; elBtn.rel='noopener';
   }
   pintarDias(); pintarHoras(); resumen();
+})();
+</script>
+<script>
+/* La figura de la portada alterna entre Carlos y el modelo con un clic. Las dos
+   están recortadas a la misma altura y apoyadas en el mismo piso, así que el
+   intercambio no mueve nada de la maqueta. */
+(function(){
+  const b=document.querySelector('[data-hero-swap]'); if(!b) return;
+  const img=b.querySelector('img');
+  b.addEventListener('click',()=>{
+    const otra=img.dataset.alterna;
+    img.dataset.alterna=img.getAttribute('src');
+    img.setAttribute('src',otra);
+    b.classList.add('es-cambiando');
+    setTimeout(()=>b.classList.remove('es-cambiando'),400);
+  });
 })();
 </script>
 </body>

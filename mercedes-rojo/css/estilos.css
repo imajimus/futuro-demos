@@ -725,3 +725,61 @@ body { overflow-x: clip; }
    ella y el bloque se leía flotando. */
 .precios { padding-top: calc(var(--aire) * 0.55); }
 .precios > .envoltura > .linea { --linea-alto: 90px; margin-bottom: clamp(1.2rem, 3vh, 1.8rem); }
+
+/* ===========================================================================
+   9-dic (noche 2) · LOS CONECTORES, COMO SON DE VERDAD
+   La regla, dicha por Jim y verificada contra la referencia:
+     · un bloque ABRE con una T invertida (⊥) PEGADA a su borde superior
+     · y CIERRA con la misma línea pero SIN travesaño, pegada al borde inferior
+   Al apilarse, la vertical que cierra se enchufa con la vertical de la T que
+   abre el bloque siguiente: se lee como una sola línea larga que cruza el
+   cambio de color y remata en el travesaño. La "T normal" que había puesto
+   antes no existe en este sistema.
+   =========================================================================== */
+.linea--abre, .linea--cierra { --linea-alto: 150px; margin-inline: auto; }
+/* pegadas al borde: el aire va DESPUÉS de la línea, nunca antes */
+.linea--abre  { margin: 0 auto clamp(2.2rem, 5.5vh, 3.6rem); }
+.linea--cierra{ margin: clamp(2.2rem, 5.5vh, 3.6rem) auto 0; }
+.linea--cierra::after { content: none; }
+
+/* las secciones que llevan conector no empujan con padding propio arriba */
+.rojo:has(> .linea--abre) { padding-top: 0; }
+.manifiesto { padding-top: 0; }
+.carta { padding-top: 0; padding-bottom: 0; }
+.mesa { padding-top: 0; }
+.hashtag { padding-top: 0; }
+.precios { padding-top: calc(var(--aire) * 0.5); }
+/* color de cada conector según el fondo que lo sostiene */
+.rojo .linea--abre, .rojo .linea--cierra { color: var(--crema); }
+.carta .linea--abre, .carta .linea--cierra,
+.mesa .linea--abre, .hashtag .linea--abre { color: var(--rojo-vivo); }
+
+/* ---- LA CITA, con más aire a los dos lados y el nombre con peso ---- */
+.firma { padding-block: clamp(5rem, 13vh, 8.5rem); }
+.firma cite { display: grid; gap: .35rem; }
+.firma cite b {
+  font-weight: 400; font-style: normal; color: #fff;
+  font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.6rem); line-height: 1.05;
+}
+.firma-rol {
+  font-family: var(--texto); font-size: .72rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--crema) 62%, var(--rojo-vivo));
+}
+
+/* ---- EL ROSETÓN: en la referencia gira, acá estaba quieto ---- */
+.roseta { animation: roseta-gira 14s linear infinite; }
+@keyframes roseta-gira { to { transform: rotate(360deg); } }
+.pilar.viva .roseta { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .roseta { animation: none; } }
+
+/* ---- LA FOTO DEL HORNO: el panadero con el logo sale de escena ----
+   Se amplía y se desplaza al extremo derecho, que es donde está la pala
+   sacando el pan. El hombre queda fuera del encuadre. */
+.sangre--ancha img { object-position: 88% 62%; height: clamp(380px, 68vh, 780px); }
+
+/* ---- LA ILUSTRACIÓN DEL FUNDADOR ---- */
+.historia-foto--ilustracion img {
+  aspect-ratio: auto; object-fit: contain; filter: none;
+  width: min(82%, 340px); margin-inline: auto;
+}

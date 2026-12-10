@@ -32,7 +32,7 @@
   <link rel="preload" href="assets/fonts/livvic-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/objetos/postre-grande.webp" as="image" type="image/webp" fetchpriority="high">
 
-  <link rel="stylesheet" href="css/estilos.css?v=20261209g">
+  <link rel="stylesheet" href="css/estilos.css?v=20261209h">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -132,21 +132,6 @@ html.fp-bloqueado{overflow:hidden}
   </svg>
 
   <!-- 0 · Barra superior -->
-  <div class="barra-sup">
-    <div class="contenedor barra-sup__fila">
-      <p class="estado" data-abierto>
-        <span class="estado__punto" aria-hidden="true"></span>
-        <span data-i18n="estado.abierto">Abierto hoy</span>
-        <span aria-hidden="true">·</span>
-        <span data-i18n="estado.urgencias">Lunes a sábado, 7 a.m. a 8:30 p.m.</span>
-      </p>
-      <a class="barra-sup__tel enlace" href="#contacto" data-tel>
-        <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
-        <span data-i18n="cta.llamar">Llamar ahora</span><span class="tel-num" data-tel-num></span>
-      </a>
-      </div>
-  </div>
-
   <!-- 1 · Navegación -->
   <header class="nav" data-nav>
     <div class="contenedor nav__fila">
@@ -162,9 +147,8 @@ html.fp-bloqueado{overflow:hidden}
           <li><a class="enlace" href="#contacto" data-i18n="nav.contacto">Contacto</a></li>
         </ul>
       </nav>
-      <a class="btn btn--marca nav__cta" href="#agenda" data-agendar>
-        <span data-i18n="cta.agendar">Hacer un pedido</span>
-        <svg class="icono btn__flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+      <a class="btn btn--marca nav__cta" href="https://wa.me/5151354904?text=Hola%20Mercedes%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-i18n="cta.agendar">Hacer un pedido</span>
+        
       </a>
       <button type="button" class="nav__menu" aria-expanded="false" aria-controls="menu-movil" data-menu-btn>
         <svg class="icono icono--abrir" aria-hidden="true"><use href="#i-menu"/></svg>
@@ -186,9 +170,8 @@ html.fp-bloqueado{overflow:hidden}
       </ul>
     </nav>
     <div class="menu-movil__acciones">
-      <a class="btn btn--marca btn--ancho" href="#agenda" data-agendar>
-        <span data-i18n="cta.agendar">Hacer un pedido</span>
-        <svg class="icono btn__flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+      <a class="btn btn--marca btn--ancho" href="https://wa.me/5151354904?text=Hola%20Mercedes%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-i18n="cta.agendar">Hacer un pedido</span>
+        
       </a>
       <a class="btn btn--contorno btn--ancho" href="#contacto" data-tel>
         <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
@@ -208,9 +191,8 @@ html.fp-bloqueado{overflow:hidden}
           <h1 class="hero__titulo" id="hero-titulo" data-i18n-html="hero.titulo">34 años con el <em class="subrayado">sabor de siempre</em>.</h1>
           <p class="hero__bajada" data-i18n="hero.bajada">Empanadas de queso, pan artesanal y tortas horneadas cada día en Jr. Arequipa 144. Abierto de lunes a sábado, de 7 a.m. a 8:30 p.m.</p>
           <div class="hero__ctas">
-            <a class="btn btn--marca btn--grande" href="#agenda" data-agendar>
-              <span data-i18n="cta.agendar">Hacer un pedido</span>
-              <svg class="icono btn__flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+            <a class="btn btn--marca btn--grande" href="https://wa.me/5151354904?text=Hola%20Mercedes%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-i18n="cta.agendar">Hacer un pedido</span>
+              
             </a>
             <a class="btn btn--contorno btn--grande" href="#contacto" data-tel>
               <svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>
@@ -228,7 +210,14 @@ html.fp-bloqueado{overflow:hidden}
             <path class="brochazo" filter="url(#seco)" fill="none" stroke="#7fa8ad" stroke-width="10" stroke-linecap="round" d="M318 74c40-14 92-18 136-6"/>
             <path class="brochazo" filter="url(#seco)" fill="none" stroke="#fffdf8" stroke-width="7" stroke-linecap="round" d="M150 430c34 12 80 14 118 4"/>
           </svg>
-          <img class="hero__producto" src="assets/objetos/postre-grande.webp" alt="" width="1362" height="1155" fetchpriority="high" decoding="async">
+          <div class="hero__carrusel" data-rotador aria-hidden="true">
+            <img class="hero__producto es-activa" src="assets/objetos/postre-grande.webp" alt="" width="1362" height="1155" fetchpriority="high" decoding="async">
+            <img class="hero__producto" src="assets/objetos/p-croissant.png" alt="" width="1000" height="756" loading="lazy" decoding="async">
+            <img class="hero__producto" src="assets/objetos/obj-brioches.png" alt="" width="1067" height="654" loading="lazy" decoding="async">
+            <img class="hero__producto" src="assets/objetos/p-pan.png" alt="" width="1000" height="996" loading="lazy" decoding="async">
+            <img class="hero__producto" src="assets/objetos/obj-pane.png" alt="" width="984" height="1382" loading="lazy" decoding="async">
+            <img class="hero__producto" src="assets/objetos/p-brioche.png" alt="" width="1000" height="847" loading="lazy" decoding="async">
+          </div>
         </div>
       </div>
     </section>
@@ -284,7 +273,7 @@ html.fp-bloqueado{overflow:hidden}
           </li>
 
           <li class="tarjeta tarjeta--foto tarjeta--consulta reveal">
-            <img src="assets/photos/panel-pan.jpg" alt="Pan artesanal recién horneado de Mercedes Pastelería" width="1600" height="1067" loading="lazy" decoding="async">
+            <img src="assets/photos/carta-pan.jpg" alt="Pan artesanal recién horneado de Mercedes Pastelería" width="1400" height="933" loading="lazy" decoding="async">
             <div class="tarjeta__cuerpo">
               <span class="icono-caja"><svg class="icono" aria-hidden="true"><use href="#i-pan"/></svg></span>
               <h3 data-i18n="servicios.consulta.t">Pan artesanal</h3>
@@ -314,7 +303,7 @@ html.fp-bloqueado{overflow:hidden}
               <figcaption class="etiqueta" data-i18n="servicios.hosp.ejemplo">Ejemplo de confirmación</figcaption>
               <div class="wa-mock__chat">
                 <div class="wa-mock__cabeza">
-                  <img src="assets/brand/logo-mercedes-solo.png" alt="" width="1312" height="190" loading="lazy" decoding="async" style="width:104px;height:auto">
+                  <img src="assets/brand/favicon-192.png" alt="" width="192" height="192" loading="lazy" decoding="async">
                   <div><strong>Mercedes</strong><span data-i18n="servicios.hosp.enLinea">en línea</span></div>
                 </div>
                 <div class="wa-mock__burbuja">
@@ -599,9 +588,8 @@ html.fp-bloqueado{overflow:hidden}
         <div class="banda__texto reveal">
           <h2 id="banda-titulo" data-i18n="banda.titulo">¿Hace cuánto no pruebas una empanada recién horneada?</h2>
           <p class="lead" data-i18n="banda.texto">Si no te acuerdas, ya es tiempo.</p>
-          <a class="btn btn--marca btn--grande" href="#agenda" data-agendar>
-            <span data-i18n="banda.cta">Agenda hoy mismo</span>
-            <svg class="icono btn__flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+          <a class="btn btn--marca btn--grande" href="https://wa.me/5151354904?text=Hola%20Mercedes%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-i18n="cta.agendar">Agenda hoy mismo</span>
+            
           </a>
         </div>
       </div>
@@ -814,5 +802,19 @@ html.fp-bloqueado{overflow:hidden}
       <svg class="icono" aria-hidden="true"><use href="#i-calendario"/></svg><span data-i18n="movil.agendar">Pedir</span>
     </a>
   </nav>
+<script>
+/* La portada va mostrando los productos de la casa, uno cada 2,5 s, con un
+   fundido corto. Se detiene si la persona prefiere menos movimiento. */
+(function(){
+  const c=document.querySelector('[data-rotador]'); if(!c) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const fotos=[...c.querySelectorAll('.hero__producto')]; let i=0;
+  setInterval(()=>{
+    fotos[i].classList.remove('es-activa');
+    i=(i+1)%fotos.length;
+    fotos[i].classList.add('es-activa');
+  }, 2500);
+})();
+</script>
 </body>
 </html>

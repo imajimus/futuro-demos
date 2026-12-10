@@ -1318,3 +1318,43 @@
   .banda__visual .manchas{top:2%;right:auto;left:50%;translate:-50% 0;width:min(100%,400px);height:92%}
   .banda__objeto{left:50%;right:auto;translate:-50% 0;width:min(78%,330px)}
 }
+
+/* ===========================================================================
+   9-dic (noche 2) · la v2, tercera vuelta
+   =========================================================================== */
+
+/* ---- LA PORTADA ALTERNA ENTRE CARLOS Y EL MODELO ----
+   El botón ocupa exactamente el sitio que ocupaba la figura: mismo alto,
+   mismo anclaje al piso, misma posición. Lo único que cambia es quién está. */
+.hero__swap{
+  position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer;z-index:2;
+}
+.hero__swap img{transition:opacity .35s ease}
+.hero__swap.es-cambiando img{opacity:.25}
+.hero__swap::after{
+  content:"⟲";position:absolute;right:4%;bottom:6%;
+  width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:50%;
+  background:rgb(42 29 31 / .14);color:var(--pizarra-900);font-size:1rem;
+  opacity:0;transition:opacity .25s;
+}
+.hero__visual:hover .hero__swap::after{opacity:1}
+@media (min-width:960px){
+  .hero__objeto--grande{object-position:bottom center}
+}
+
+/* ---- LAS RESEÑAS OCUPAN MENOS, no más: vuelven a tres columnas ---- */
+@media (min-width:960px){
+  .resenas__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+}
+.resena-tarjeta{padding:clamp(.9rem,1.8vw,1.2rem)}
+.resena-tarjeta__texto{font-size:.92rem;line-height:1.4;max-width:none}
+.resena-tarjeta__estrellas{margin-bottom:.4rem}
+.resena-tarjeta__pie{margin-top:.6rem}
+.resena-tarjeta__foto{width:2rem;height:2rem}
+
+/* ---- EL CIERRE: la figura nueva, más grande y apoyada en el piso ---- */
+.banda__objeto{width:min(84%,360px)}
+@media (min-width:768px){
+  .banda__visual{width:40%;height:clamp(360px,40vw,560px)}
+  .banda__objeto{left:50%;right:auto;translate:-50% 0;bottom:0;width:min(86%,400px)}
+}

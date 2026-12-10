@@ -1286,3 +1286,43 @@ h2{line-height:1.04}
 .marquesina__lista li:nth-child(3n + 2)::after{background:rgb(255 255 255 / .55)}
 .marquesina__lista li:nth-child(3n)::after{background:rgb(255 255 255 / .85)}
 .marquesina__lista{font-weight:400}
+
+/* ===========================================================================
+   9-dic (noche 2) · la v2, más elegante y más corta
+   =========================================================================== */
+
+/* ---- TIPOGRAFÍA DEL MENÚ Y LOS BOTONES ----
+   El cuerpo seguía en la grotesca de la plantilla. Menú, botones y rótulos
+   pasan a la serif de la casa: es lo que hace que se lea a marca y no a
+   plantilla, incluso en piezas chicas. */
+.nav__enlaces a, .nav__cta, .btn, .eyebrow, .pie__titulo, .marca-texto b{
+  font-family:var(--f-display);
+}
+.nav__enlaces a{font-size:1.06rem;letter-spacing:.005em;font-stretch:62.5%}
+.btn{font-stretch:62.5%;font-weight:500;font-size:1.08rem;letter-spacing:.01em}
+.btn--grande{font-size:1.14rem}
+.eyebrow{font-stretch:62.5%;font-weight:600;letter-spacing:.16em;font-size:.82rem}
+
+/* ---- LA PORTADA, ROTANDO ----
+   Seis productos de la casa, uno cada 2,5 s. Todas las piezas comparten caja,
+   así que el fundido no mueve nada alrededor. */
+.hero__carrusel{position:absolute;right:0;top:46%;translate:0 -50%;width:86%;aspect-ratio:1/1}
+.hero__carrusel .hero__producto{
+  position:absolute;inset:0;right:auto;top:auto;translate:none;
+  width:100%;height:100%;object-fit:contain;
+  opacity:0;scale:.965;transition:opacity .75s ease, scale .75s ease;
+}
+.hero__carrusel .hero__producto.es-activa{opacity:1;scale:1}
+@media (min-width:960px){ .hero__carrusel{right:-2%;width:96%} }
+@media (max-width:639px){
+  .hero__carrusel{position:relative;top:auto;translate:none;width:100%;margin-inline:auto}
+}
+
+/* ---- EL AVATAR DE LA CONFIRMACIÓN ----
+   Era el logotipo apaisado (1312x190) metido en un círculo de 36px: se veía
+   como una elipse estirada. Ahora va la M de la marca, que es cuadrada. */
+.wa-mock__cabeza img{padding:.3rem;object-fit:cover}
+
+/* ---- MENOS ALTURA, MÁS AIRE ÚTIL ---- */
+.seccion{padding-block:clamp(3.2rem,6.5vw,5.2rem)}
+.servicios__grid{gap:1rem}

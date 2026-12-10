@@ -738,3 +738,66 @@ h2,.h2{line-height:1.02}
    superior: así la cabeza de Carlos baja y el botón rojo queda sobre el aire,
    no sobre su cara. Lo que se recorta es esterilla que sobraba. */
 .hero-imagen img{object-position:center top}
+
+/* ===========================================================================
+   9-dic (noche 2) · la v1, tercera vuelta
+   =========================================================================== */
+
+/* ---- TIPOGRAFÍA CON IMPACTO ----
+   Clash Display (Fontshare, gratis), la misma familia que usa la web del
+   Gimnasio Enzo. Big Shoulders era condensada de señalética y se leía
+   estrecha; esta tiene peso y carácter sin perder legibilidad. */
+@font-face{font-family:"Clash Display";src:url(../assets/fonts/clash-display-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Clash Display";src:url(../assets/fonts/clash-display-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Clash Display";src:url(../assets/fonts/clash-display-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{ --font-heading:"Clash Display","Archivo Black",Helvetica,sans-serif; }
+h1,h2,h3,h4,.h1,.h2,.h3{font-family:var(--font-heading);font-weight:600;letter-spacing:-.02em}
+.hero-contenido h1{font-weight:700;letter-spacing:-.025em;line-height:1.02}
+@media (min-width:64rem){.hero-contenido h1{font-size:clamp(2rem,5.4svh,2.9rem)}}
+h2,.h2{line-height:1.05;font-weight:600}
+
+/* ---- LA PORTADA SE CAMBIA CON UN CLIC ---- */
+.hero-swap{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.hero-swap img{width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+.hero-swap.es-cambiando img{opacity:.25}
+.hero-swap::after{
+  content:"⟲";position:absolute;right:1.25rem;bottom:1.25rem;z-index:3;
+  width:2.5rem;height:2.5rem;display:grid;place-items:center;border-radius:50%;
+  background:rgb(255 255 255 / .16);color:#fff;font-size:1.1rem;
+  backdrop-filter:blur(6px);opacity:0;transition:opacity .25s;
+}
+.hero-imagen:hover .hero-swap::after{opacity:1}
+
+/* Charlie, un punto más centrado y con más piso a la vista */
+.hero-imagen img{object-position:center 28%}
+
+/* ---- LA FIRMA, dentro de la línea del pie ---- */
+.firma-web{
+  font-family:"Caveat",cursive;font-weight:600;line-height:1;
+  font-size:1.9rem;color:#fff;opacity:.92;
+  display:inline-block;rotate:-4deg;margin:0;
+}
+.pie-bottom{align-items:center}
+
+/* El velo degradado de la portada no debe robarse el clic del intercambio */
+.hero-imagen::after{pointer-events:none}
+.hero-swap{position:relative;z-index:2}
+
+/* El titular entra en DOS líneas y no en tres: así termina antes de la cara de
+   Carlos en las dos tomas, y el velo superior no necesita ser tan pesado. */
+@media (min-width:64rem){
+  .hero-contenido{max-width:48rem}
+  .hero-contenido h1{font-size:clamp(1.8rem,4.6svh,2.5rem);max-width:19ch;margin-inline:auto}
+}
+.hero-imagen::after{
+  background:
+    linear-gradient(180deg,rgba(11,10,12,.90) 0%,rgba(11,10,12,.72) 20%,rgba(11,10,12,.22) 34%,rgba(11,10,12,0) 46%),
+    linear-gradient(90deg,rgba(11,10,12,.40) 0%,rgba(11,10,12,0) 30%,rgba(11,10,12,0) 70%,rgba(11,10,12,.26) 100%);
+}
+/* la toma de brazos cruzados tiene la cara más arriba: se compensa el encuadre */
+.hero-imagen img{object-position:center 34%}
+
+/* Cada toma tiene su propio encuadre: la de brazos cruzados trae la cara más
+   arriba que la de Carlos sentado, así que no pueden compartir el mismo. */
+.hero-swap[data-toma="principal"] img{object-position:center 46%}
+.hero-swap[data-toma="sentado"] img{object-position:center 28%}

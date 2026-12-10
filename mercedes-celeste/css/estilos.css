@@ -1,0 +1,801 @@
+/* ===========================================================================
+   MERCEDES CELESTE — la misma pieza, en el color real de su local.
+
+   De dónde sale el color: el letrero de la calle y el logotipo de Mercedes son
+   un teal azulado (#1F9297 medido sobre el archivo del logo). Llevado a su
+   versión de dirección de arte, ese teal se vuelve un AZUL PETRÓLEO: mismo
+   matiz, más profundidad y menos verde, que es lo que aguanta un bloque entero
+   de color con texto encima sin verse ni a farmacia ni a clínica.
+
+     #0E7490  el azul de marca, para las pantallas grandes
+     #0B6179  el mismo, un paso más hondo, para acentos sobre crema
+     #06384A  el fondo de los detalles (lo que en la versión roja era el vino)
+
+   Todo lo demás es idéntico a la versión roja: misma estructura, mismos
+   conectores, misma tipografía, mismas fotos.
+   =========================================================================== */
+/* ===========================================================================
+   MERCEDES PASTELERÍA CAFÉ — versión roja
+   Calco de una referencia italiana de panadería de tradición, obedecido:
+   misma estructura, mismas fotografías, mismo rojo, misma pareja tipográfica.
+   Lo único que cambia es el discurso y la marca.
+
+   DOS CORRECCIONES PEDIDAS SOBRE LA REFERENCIA (y son las que la mejoran):
+     1 · en cuanto termina la línea animada, entra la pantalla roja. La
+         referencia mete aire y una foto en medio; acá no hay espacio muerto.
+     2 · el bloque rojo entrega directo a la carta. La referencia deja un
+         vacío rojo larguísimo antes; acá se acorta la lectura.
+
+   PALETA — medida del archivo de la referencia con un contador de píxeles:
+   #0b6179 (390 apariciones, el rojo de marca) · #0e7490 (el rojo de pantalla)
+   · #eeeeef (el crema) · #06384a (el vino de los detalles).
+
+   TIPOGRAFÍA — la de la referencia, encontrada y servida desde Google Fonts:
+   Noto Serif Display Extra Condensed (font-stretch 62.5%) para el display, e
+   Inter para el texto. La marca es el serif; Inter solo hace de voz de lectura.
+   =========================================================================== */
+
+:root {
+  --rojo:       #0b6179;
+  --rojo-vivo:  #0e7490;
+  --vino:       #06384a;
+  --crema:      #eeeeef;
+  --crema-2:    #f8f9f9;
+  --tinta:      #1a1718;
+
+  --display: "Noto Serif Display", "Times New Roman", serif;
+  --texto:   "Inter", system-ui, sans-serif;
+
+  /* Escala que responde al ANCHO Y AL ALTO: en una laptop de 1280×720 el
+     titular encoge en vez de empujar la línea fuera de la pantalla. */
+  --fs-gigante: clamp(3.2rem, 1rem + 7.2vw + 1.4vh, 9.5rem);
+  --fs-manifiesto: clamp(1.6rem, 0.6rem + 2.5vw + 1.1vh, 3.9rem);
+  --fs-titulo: clamp(1.8rem, 1rem + 2.6vw, 3.4rem);
+  --fs-lead: clamp(0.95rem, 0.86rem + 0.3vw, 1.12rem);
+
+  /* Un solo valor de aire vertical para TODOS los bloques: arriba y abajo lo
+     mismo. Antes cada sección traía su propio par de números y por eso unos
+     bloques se sentían pegados al piso y otros flotando. */
+  --aire: clamp(3.4rem, 8.5vh, 5.6rem);
+
+  --ancho: 1240px;
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+/* <figure> trae margen propio del navegador (1em 40px): sin esto la foto a
+   sangre empieza corrida 40px y abre barra horizontal. */
+figure { margin: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Sin esto el navegador usa el atributo height del HTML y deforma la foto. */
+img { display: block; max-width: 100%; height: auto; border-radius: 0; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-stretch: 62.5%;
+  font-weight: 400;
+  margin: 0;
+  line-height: 0.96;
+}
+
+.envoltura { width: min(var(--ancho), 100% - 3rem); margin-inline: auto; }
+
+.rotulo {
+  font-family: var(--texto);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ===========================================================================
+   LA LÍNEA — el recurso que ordena toda la referencia: una vertical fina con
+   un travesaño abajo que presenta cada sección. Crece al entrar en pantalla.
+   =========================================================================== */
+.linea {
+  position: relative;
+  width: 1px;
+  height: var(--linea-alto, 180px);
+  background: currentColor;
+  margin: 0 auto;
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 1.1s var(--curva);
+}
+.linea.viva { transform: scaleY(1); }
+.linea::after {
+  content: "";
+  position: absolute;
+  left: -75px; bottom: 0;
+  width: 150px; height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.7s var(--curva) 0.75s;
+}
+.linea.viva::after { transform: scaleX(1); }
+.linea--corta { --linea-alto: 120px; }
+/* La línea de cierre: baja desde el último texto del bloque y entrega al
+   siguiente. Es lo que le faltaba a la cita de Julio para no quedar pegada
+   al piso. */
+.linea--cierre { --linea-alto: 110px; margin-top: clamp(2rem, 5vh, 3.2rem); }
+.firma .linea--cierre { color: var(--crema); }
+.mesa > .envoltura > .linea, .precios > .envoltura > .linea {
+  color: var(--rojo);
+  margin-bottom: clamp(1.8rem, 4.5vh, 2.8rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linea, .linea::after { transition: none; transform: none; }
+}
+
+/* ===========================================================================
+   1 · PRIMERA PANTALLA — el sello de la marca y nada más.
+   Alto exacto de ventana: el travesaño de la línea cierra DENTRO, y lo que
+   sigue es rojo de inmediato.
+   =========================================================================== */
+.sello {
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  background: var(--crema);
+  color: var(--rojo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem 1.5rem 0;
+}
+/* El sello ocupa TODO el espacio que queda por encima de la línea y se centra
+   dentro de él: mismo aire arriba que abajo. Antes iba empujado contra la
+   línea con un margen automático y se leía bajo, nunca centrado. */
+.sello-circulo {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+.sello .linea { margin-bottom: 0; }
+.sello-circulo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sello-circulo svg text {
+  font-family: var(--texto);
+  font-size: 4.5px;
+  font-weight: 600;
+  letter-spacing: 2.1px;
+  fill: var(--tinta);
+}
+.sello-marca { width: clamp(240px, 21vw + 11vh, 420px); }
+
+/* ===========================================================================
+   2B · EL SELLO SE ABRE — foto circular que crece a pantalla completa.
+   La referencia abre con un círculo que se expande hasta cubrir la pantalla;
+   acá se logra con clip-path animado por scroll (mismo motor que .linea: sin
+   librerías nuevas).
+   =========================================================================== */
+.circular {
+  position: relative;
+  height: 160vh;
+  background: var(--crema);
+}
+.circular-marco {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.circular-marco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: circle(var(--circulo-r, 18%) at 50% 50%);
+  will-change: clip-path;
+}
+@media (prefers-reduced-motion: reduce) {
+  .circular { height: auto; }
+  .circular-marco { position: relative; height: 70vh; }
+  .circular-marco img { clip-path: none; }
+}
+
+/* ===========================================================================
+   3 · EL MANIFIESTO EN ROJO — entra pegado a la línea, con el aire que pedía
+   la referencia (la versión anterior lo tenía demasiado apretado).
+   =========================================================================== */
+.rojo {
+  background: var(--rojo-vivo);
+  color: var(--crema);
+}
+.manifiesto {
+  padding: var(--aire) 0;
+  text-align: center;
+}
+.manifiesto .linea { color: var(--crema); margin-bottom: clamp(3rem, 7vh, 4.8rem); }
+.manifiesto p {
+  font-family: var(--display);
+  font-stretch: 62.5%;
+  font-size: var(--fs-manifiesto);
+  line-height: 1.14;
+  max-width: 30ch;
+  margin: 0 auto;
+}
+/* Cada palabra arranca apagada sobre el rojo y se enciende al pasar. */
+.rev { color: color-mix(in srgb, var(--vino) 78%, var(--rojo-vivo)); transition: color 0.45s linear; }
+.rev.on { color: var(--crema); }
+
+/* 4 · LAS TRES COLUMNAS, con más aire arriba y entre columnas que antes */
+.pilares { padding: clamp(1rem, 3vh, 2rem) 0 clamp(4rem, 9vh, 6rem); }
+.pilares-grilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.4rem, 6vw, 4.6rem);
+}
+.pilar { display: flex; gap: 1rem; align-items: flex-start; }
+/* El rosetón: el dibujo de la referencia, reconstruido en CSS */
+.roseta {
+  flex: 0 0 auto;
+  width: 34px; height: 34px;
+  background: var(--vino);
+  clip-path: polygon(50% 0%,61% 9%,75% 5%,80% 19%,94% 21%,93% 35%,105% 44%,98% 56%,
+                     105% 68%,93% 77%,94% 91%,80% 93%,75% 107%,61% 103%,50% 112%,
+                     39% 103%,25% 107%,20% 93%,6% 91%,7% 77%,-5% 68%,2% 56%,
+                     -5% 44%,7% 35%,6% 21%,20% 19%,25% 5%,39% 9%);
+  opacity: 0;
+  transform: scale(0.3) rotate(-60deg);
+  transition: opacity .6s var(--curva), transform .8s var(--curva);
+}
+.pilar.viva .roseta { opacity: 1; transform: scale(1) rotate(0deg); }
+.pilar h3, .pilar p { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--curva) .12s, transform .6s var(--curva) .12s; }
+.pilar.viva h3, .pilar.viva p { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .roseta, .pilar h3, .pilar p { opacity: 1 !important; transform: none !important; }
+}
+.pilar h3 {
+  font-family: var(--texto);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+.pilar p { margin: 0; font-size: 0.95rem; line-height: 1.55; }
+
+/* ===========================================================================
+   6 · LA CARTA EN TIPOGRAFÍA GIGANTE — 5 líneas, línea roja que cae desde
+   arriba con su rótulo, y los recortes de producto se mueven con el scroll
+   (igual que la referencia: no quedan estáticos).
+   =========================================================================== */
+.carta {
+  position: relative;
+  background: var(--crema);
+  padding: var(--aire) 0;
+  overflow: hidden;
+  text-align: center;
+}
+.carta-linea {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: clamp(1.6rem, 4vh, 2.6rem);
+}
+.carta-linea .linea { color: var(--rojo-vivo); }
+.carta-linea-texto {
+  margin-top: 0.6rem;
+  font-family: var(--texto);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rojo-vivo);
+  opacity: 0;
+  transition: opacity 0.6s var(--curva) 0.5s;
+}
+.carta.viva .carta-linea-texto { opacity: 1; }
+.carta h2 {
+  position: relative;
+  z-index: 2;
+  font-size: var(--fs-gigante);
+  color: var(--rojo-vivo);
+  line-height: 1.0;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+
+/* Los flotantes se mueven con el scroll: data-flota="-1" entra por la
+   izquierda, "1" por la derecha, controlado desde main.js (sin libs nuevas). */
+.flota {
+  position: absolute; z-index: 1; pointer-events: none;
+  transition: transform 0.1s linear;
+}
+.flota--croissant { left: -3%;   top: 3%;     width: min(25vw, 310px); }
+.flota--brioche   { right: -4%;  top: 8%;     width: min(27vw, 340px); }
+.flota--pan       { left: -5%;   bottom: 2%;  width: min(23vw, 280px); }
+/* La bebida: en Mercedes también se vende café y jugo, no solo pan. */
+.flota--copa      { right: -1%;  bottom: 1%;  width: min(15vw, 185px); }
+
+/* 5 · FOTO A SANGRE */
+.sangre { display: block; width: 100%; }
+.sangre img { width: 100%; height: clamp(300px, 52vh, 560px); object-fit: cover; }
+.sangre--cierre img { height: clamp(420px, 92vh, 980px); }
+/* Entera: se ve completa, sin recorte (pedido de Jim) */
+.sangre--entera img { height: auto; }
+.sangre--ancha img { width: 100%; height: clamp(340px, 62vh, 720px); object-fit: cover; }
+
+/* 6 · LA MESA — tres fotos verticales y el texto al costado */
+.mesa { background: var(--crema); padding: var(--aire) 0; }
+.mesa-cabeza { max-width: 46ch; margin: 0 auto clamp(2rem, 4vh, 3rem); text-align: center; }
+.mesa-cabeza .rotulo { color: var(--rojo); display: block; margin-bottom: 0.8rem; }
+.mesa-cabeza h2 { font-size: var(--fs-titulo); color: var(--tinta); margin-bottom: 0.9rem; }
+.mesa-cabeza p { margin: 0; font-size: var(--fs-lead); color: #4a4446; }
+.mesa-fotos { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.mesa-fotos figure { margin: 0; }
+.mesa-fotos img { width: 100%; aspect-ratio: 2/3; object-fit: cover; }
+.mesa-fotos figcaption {
+  font-family: var(--texto);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rojo);
+  padding-top: 0.7rem;
+}
+
+/* 7 · PRECIOS — lista seca, sin tarjetas */
+.precios { background: var(--crema-2); padding: var(--aire) 0; }
+.precios-grilla { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 4rem); }
+.precios h3 {
+  font-family: var(--texto);
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--rojo);
+  padding-bottom: 0.9rem; margin-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(26,23,24,.16);
+}
+.precio {
+  display: flex; align-items: baseline; gap: 0.8rem;
+  padding: 0.62rem 0;
+  border-bottom: 1px solid rgba(26,23,24,.08);
+}
+.precio b { font-weight: 500; font-size: 1rem; }
+.precio small { color: #6d6668; font-size: 0.82rem; }
+.precio span {
+  margin-left: auto;
+  font-family: var(--display); font-stretch: 62.5%;
+  font-size: 1.45rem; color: var(--rojo-vivo); white-space: nowrap;
+}
+.nota { margin-top: 1.2rem; font-size: 0.8rem; color: #6d6668; max-width: 62ch; }
+
+/* 8 · LA FIRMA — cita del fundador sobre rojo */
+.firma { padding: var(--aire) 0; text-align: center; }
+.firma .linea { color: var(--crema); margin-bottom: clamp(2rem, 5vh, 3.2rem); }
+.firma p {
+  font-family: var(--display); font-stretch: 62.5%;
+  font-size: clamp(1.4rem, 0.7rem + 2vw + 0.8vh, 3rem);
+  line-height: 1.12; max-width: 24ch; margin: 0 auto 2.2rem;
+}
+.firma cite {
+  display: block;
+  font-family: var(--display); font-stretch: 62.5%; font-style: normal;
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.7rem);
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--crema) 88%, var(--rojo-vivo));
+  max-width: 26ch; margin: 0 auto;
+}
+.firma cite b { font-weight: 400; font-style: italic; }
+
+/* 9 · ENCABEZADO DE LA CARTA — antes del precio, el salto que pedía la referencia */
+.menu-intro { background: var(--crema-2); padding: clamp(3.4rem, 8vh, 5.6rem) 0; }
+.menu-intro-grilla { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 3.2rem); align-items: center; }
+.menu-intro .rotulo { color: var(--rojo); display: block; margin-bottom: 0.8rem; }
+.menu-intro h2 { font-size: var(--fs-titulo); margin-bottom: 0.9rem; }
+.menu-intro p { font-size: var(--fs-lead); color: #4a4446; max-width: 46ch; margin: 0; }
+.menu-intro figure { margin: 0; }
+.menu-intro img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+
+/* 11 · ROJO — PANETÓN MERCEDES */
+.rojo--producto { padding: clamp(3.4rem, 8vh, 5.6rem) 0; }
+.producto-grilla { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 3.2rem); align-items: center; }
+.rotulo--claro { color: color-mix(in srgb, var(--crema) 85%, var(--rojo-vivo)); }
+.rojo--producto h2 { font-size: var(--fs-titulo); margin: 0.6rem 0 0.9rem; color: var(--crema); }
+.rojo--producto p { font-size: var(--fs-lead); max-width: 42ch; margin: 0; opacity: 0.92; }
+.rojo--producto figure { margin: 0; }
+.rojo--producto img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+
+/* 12 · LA HISTORIA — capítulos, título con el desvanecido repetido de la referencia */
+.historia { background: var(--crema); padding: var(--aire) 0; }
+.historia-titulo {
+  font-size: clamp(2.4rem, 1.4rem + 4vw, 5.2rem);
+  color: var(--rojo-vivo);
+  font-style: italic;
+  margin-bottom: clamp(2.2rem, 6vh, 4rem);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.historia-titulo span { opacity: 0.14; }
+.historia-capitulos { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 3.6rem); }
+.capitulo { border-top: 1px solid rgba(26,23,24,.14); padding-top: clamp(1.2rem, 3vh, 1.8rem); }
+.capitulo .rotulo { color: var(--rojo); display: block; margin-bottom: 0.6rem; }
+.capitulo h3 { font-size: clamp(1.4rem, 1rem + 1.4vw, 2.1rem); margin-bottom: 0.7rem; }
+.capitulo p { margin: 0; font-size: 0.98rem; color: #3a3537; max-width: 42ch; }
+.borrador { font-style: italic; color: #8a8385 !important; }
+
+/* 14 · HASHTAG */
+.hashtag { background: var(--crema); padding: var(--aire) 0; text-align: center; }
+.hashtag .linea { color: var(--rojo); margin-bottom: clamp(1.6rem, 4vh, 2.6rem); }
+.hashtag .rotulo { color: var(--rojo); display: block; margin-bottom: 0.8rem; }
+.hashtag h2 {
+  font-size: clamp(2rem, 1.2rem + 3.6vw, 4.6rem);
+  color: var(--rojo-vivo);
+  letter-spacing: -0.01em;
+}
+.hashtag p { font-size: var(--fs-lead); color: #4a4446; margin: 1rem auto 2.2rem; max-width: 40ch; }
+.hashtag-logo { width: 160px; margin: 0 auto; opacity: 0.85; }
+
+/* 17 · SUBIR — esquina inferior derecha, fijo en toda la página */
+.subir {
+  position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 40;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--rojo-vivo); color: var(--crema);
+  display: grid; place-items: center;
+  box-shadow: 0 6px 18px rgba(26,23,24,.22);
+  opacity: 0; pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.3s var(--curva), transform 0.3s var(--curva);
+}
+.subir.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.subir svg { width: 20px; height: 20px; }
+
+/* 9 · RESEÑAS */
+
+.resenas-cabeza { text-align: center; margin-bottom: clamp(1.8rem, 4vh, 2.8rem); }
+
+
+
+
+
+
+
+/* 10 · PIE */
+footer { background: var(--rojo-vivo); color: var(--crema); padding: clamp(2.6rem, 6vh, 4rem) 0 2rem; }
+.pie-top { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
+.pie-marca img { width: 230px; margin-bottom: 1rem; }
+.pie-marca p { margin: 0; font-size: 0.92rem; max-width: 34ch; opacity: 0.9; }
+.pie-col h4 {
+  font-family: var(--texto); font-size: 0.76rem; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 0.7rem; opacity: 0.75;
+}
+.pie-col a, .pie-col span { display: block; font-size: 0.95rem; margin-bottom: 0.3rem; }
+.pie-col a:hover { text-decoration: underline; }
+.pie-abajo {
+  margin-top: 2.4rem; padding-top: 1.3rem;
+  border-top: 1px solid rgba(238,238,239,.28);
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; justify-content: space-between;
+  font-size: 0.78rem; opacity: 0.78;
+}
+
+.cta {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--texto); font-weight: 700; font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  padding: 0.78rem 1.6rem; border: 1px solid currentColor; border-radius: 900px;
+  transition: background 0.25s var(--curva), color 0.25s var(--curva);
+}
+.rojo .cta:hover, footer .cta:hover { background: var(--crema); color: var(--rojo-vivo); }
+
+/* ===========================================================================
+   ESCALONES
+   =========================================================================== */
+@media (min-width: 720px) {
+  .pilares-grilla { grid-template-columns: repeat(3, 1fr); }
+  .mesa-fotos { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .precios-grilla { grid-template-columns: 1fr 1fr; }
+  .resenas-grilla { grid-template-columns: repeat(2, 1fr); }
+  .pie-top { grid-template-columns: 1.5fr 1fr 1fr; }
+  .menu-intro-grilla { grid-template-columns: 1fr 1fr; text-align: left; }
+  .producto-grilla { grid-template-columns: 1fr 1fr; text-align: left; }
+  .producto-grilla p { margin-inline: 0; }
+  .historia-capitulos { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1040px) {
+  .resenas-grilla { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 719px) {
+  /* En celular los recortes sobre los bordes tapan el titular: se achican y
+     se mandan a las esquinas bajas, que es donde no estorban. */
+  .flota--croissant { width: 44vw; top: auto; bottom: 46%; left: -8%; opacity: .95; }
+  .flota--brioche   { width: 42vw; top: 2%; right: -10%; transform: none; }
+  .flota--pan       { width: 36vw; bottom: 1%; left: -8%; }
+}
+
+/* ===========================================================================
+   BLOQUE GIGANTE — el calco literal de PANETTERIA / PASTICCERIA:
+   titular enorme, texto a la izquierda, dibujo de línea a la derecha,
+   cinta roja y foto a lo ancho.
+   =========================================================================== */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.bloque-gigante { background: var(--crema); padding: var(--aire) 0 0; }
+.gigante {
+  font-size: clamp(3rem, 0.5rem + 9.5vw, 11rem);
+  line-height: 0.9;
+  color: var(--rojo-vivo);
+  letter-spacing: -0.012em;
+  margin-bottom: clamp(1.6rem, 4vh, 2.8rem);
+}
+.bloque-gigante-cuerpo {
+  display: grid; grid-template-columns: 1fr; gap: 2rem;
+  align-items: start;
+  padding-bottom: clamp(2.4rem, 6vh, 4rem);
+}
+.bloque-gigante-cuerpo p {
+  margin: 0; max-width: 62ch;
+  font-size: var(--fs-lead); line-height: 1.6;
+  color: var(--rojo-vivo);
+}
+.dibujo { width: clamp(130px, 16vw, 190px); justify-self: start; }
+.dibujo path { fill: none; stroke: var(--rojo-vivo); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cinta { height: 18px; background: var(--rojo-vivo); }
+
+.bloque-gigante--rojo { background: var(--rojo-vivo); }
+.bloque-gigante--rojo .gigante { color: var(--crema); }
+.bloque-gigante--rojo .bloque-gigante-cuerpo p { color: var(--crema); }
+.bloque-gigante--rojo .dibujo path { stroke: var(--crema); }
+
+/* ===========================================================================
+   LA HISTORIA — "Hubo una vez", capítulos en tarjetas blancas, sello y foto
+   =========================================================================== */
+.historia { background: var(--crema); padding: var(--aire) 0; }
+.historia-grilla { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 3.4rem); align-items: start; }
+.historia-titulo {
+  font-size: clamp(2.4rem, 1.2rem + 4.4vw, 5.4rem);
+  color: var(--rojo-vivo);
+  margin-bottom: clamp(2rem, 5vh, 3.4rem);
+  white-space: nowrap; overflow: hidden;
+}
+.historia-titulo em { font-style: italic; }
+.historia-titulo span { opacity: 0.16; font-style: italic; }
+.historia-capitulos { display: grid; gap: 1rem; }
+.capitulo {
+  position: relative;
+  background: #fff; padding: clamp(1.2rem, 3vw, 1.8rem) 3.4rem clamp(1.6rem, 4vw, 2.4rem) clamp(1.2rem, 3vw, 1.8rem);
+  min-height: 9rem; display: flex; flex-direction: column; justify-content: space-between;
+}
+.capitulo .rotulo { color: var(--vino); font-size: 0.7rem; }
+.capitulo h3 { font-size: clamp(1.3rem, 1rem + 1.2vw, 2rem); color: var(--tinta); margin-top: 2.2rem; }
+.capitulo-mano { position: absolute; right: 1.2rem; bottom: 1.3rem; color: var(--rojo); font-size: 1.1rem; }
+
+.historia-visual { position: relative; }
+.sello-historia { position: absolute; left: 0; top: -18px; width: 104px; z-index: 2; }
+.sello-historia svg text { font-family: var(--texto); font-size: 7.6px; font-weight: 700; letter-spacing: 1.2px; fill: var(--crema); }
+.historia-foto img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  filter: grayscale(1) contrast(1.08) sepia(1) hue-rotate(-28deg) saturate(3.4);
+}
+
+/* ===========================================================================
+   RESEÑAS SOBRE ROJO — con foto, estrellas y el logotipo de Google
+   =========================================================================== */
+.resenas { position: relative; overflow: hidden; background: var(--rojo-vivo); color: var(--crema); padding: var(--aire) 0; }
+.resenas-cabeza { text-align: center; margin-bottom: clamp(2rem, 5vh, 3rem); }
+.resenas-cabeza h2 { font-size: var(--fs-titulo); color: var(--crema); }
+.estrellas {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  margin-top: 0.8rem; font-size: 1rem; color: var(--crema);
+}
+.estrellas b { font-family: var(--display); font-stretch: 62.5%; font-size: 1.6rem; }
+.estrellas span { opacity: 0.86; font-size: 0.92rem; }
+.estrella { width: 22px; height: 22px; fill: #FBBC05; display: block; }
+.resena-estrellas { display: flex; gap: 2px; margin-bottom: 0.9rem; }
+.resena-estrellas .estrella { width: 15px; height: 15px; }
+
+.resenas-grilla { display: grid; grid-template-columns: 1fr; gap: 1rem; background: none; border: 0; }
+.resena {
+  background: color-mix(in srgb, var(--vino) 34%, var(--rojo-vivo));
+  color: var(--crema);
+  padding: clamp(1.3rem, 3vw, 1.9rem);
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.resena p { margin: 0 0 0.6rem; font-size: 0.95rem; line-height: 1.55; }
+.resena-pie { display: flex; align-items: center; gap: 0.7rem; margin-top: auto; }
+.resena-pie img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex: none; }
+.resena-pie b { font-size: 0.86rem; font-weight: 600; }
+.g-logo { width: 54px; height: 18px; margin-left: auto; flex: none; }
+
+/* Un solo objeto de la casa adornando el bloque, sin tapar texto: entra por
+   el borde y se va. Sobre el rojo basta con uno. */
+.adorno { position: absolute; z-index: 0; pointer-events: none; }
+.adorno--resenas { right: -6%; top: -8%; width: min(14vw, 185px); transform: rotate(18deg); opacity: .96; }
+.resenas .envoltura { position: relative; z-index: 1; }
+@media (max-width: 1039px) { .adorno--resenas { display: none; } }
+
+@media (min-width: 720px) {
+  .bloque-gigante-cuerpo { grid-template-columns: 1.55fr 1fr; gap: 3rem; align-items: center; }
+  .dibujo { justify-self: end; }
+  .historia-grilla { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; }
+  .sello-historia { left: -34px; width: 118px; }
+}
+@media (min-width: 1040px) {
+  .resenas-grilla { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 720px) and (max-width: 1039px) {
+  .resenas-grilla { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* El panetón real de Mercedes, recortado, en vez de un dibujo */
+.bloque-gigante--producto { padding-bottom: var(--aire); }
+.producto-suelto { width: clamp(190px, 26vw, 330px); justify-self: center; filter: drop-shadow(0 18px 30px rgba(0,0,0,.22)); }
+@media (min-width: 720px) { .producto-suelto { justify-self: end; } }
+
+/* El segundo objeto de la casa, en el bloque del hashtag: entra por la
+   izquierda, detrás del texto, sin taparlo. Dos en toda la página es
+   "una que otra", no una guarnición. */
+.hashtag { position: relative; overflow: hidden; }
+.hashtag .envoltura { position: relative; z-index: 1; }
+.adorno--hashtag { left: -4%; bottom: -14%; width: min(15vw, 200px); transform: rotate(-12deg); }
+@media (max-width: 1039px) { .adorno--hashtag { display: none; } }
+
+/* ===========================================================================
+   QA 390px · la página no se corre de lado
+   Dos causas medidas: (1) el título "Hubo una vez…" va en una sola línea y,
+   dentro de una grilla, su ancho mínimo empujaba TODO el documento a 467px en
+   un teléfono de 390; (2) los recortes que sangran el borde sumaban scroll.
+   =========================================================================== */
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+.historia-grilla > * { min-width: 0; }
+.historia-titulo { max-width: 100%; }
+
+/* ===========================================================================
+   9-dic (noche) · segunda vuelta de correcciones
+   =========================================================================== */
+
+/* ---- LA LÓGICA DE LAS LÍNEAS, corregida ----
+   Medida en la referencia: la línea que SALE de un bloque no lleva travesaño;
+   el travesaño aparece recién cuando la línea CIERRA, ya dentro del bloque
+   siguiente. Así las dos mitades se leen como una sola línea que cruza el
+   borde de color. Antes yo ponía travesaño en las dos puntas y no calzaban. */
+.linea--simple::after { content: none; }
+
+/* La que cuelga de un titular: travesaño ARRIBA y la línea bajando. Cierra el
+   bloque de la carta y entrega al rojo que viene. */
+.linea--colgante { --linea-alto: 150px; margin-top: clamp(2.2rem, 5vh, 3.4rem); color: var(--rojo-vivo); }
+.linea--colgante::after { top: 0; bottom: auto; }
+
+/* ---- M1 · el sello, centrado respecto de la PANTALLA ----
+   Estaba centrado en el espacio sobre la línea, que no es lo mismo: con la
+   línea ocupando los últimos 180px, el logo se leía por encima de la mitad.
+   Ahora el logo cae en el centro real de la ventana y la línea cuelga debajo. */
+/* padding 0 arriba y abajo: cualquier padding desplaza el centro del logo
+   respecto del centro real de la ventana (medido: 32px de padding lo bajaban 16px). */
+.sello { position: relative; justify-content: center; padding-block: 0; }
+.sello-circulo { flex: 0 0 auto; }
+.sello .linea { position: absolute; left: 50%; bottom: 0; transform-origin: top; }
+.sello .linea:not(.viva) { transform: translateX(-50%) scaleY(0); }
+.sello .linea.viva { transform: translateX(-50%) scaleY(1); }
+
+/* ---- M2 + M3 · la carta: los recortes al tamaño de la referencia ----
+   Medido en vivo sobre theolly.it: su recorte ocupa 728px de ancho en una
+   ventana de 1440 (el mío iba a 310) y sangra el borde. Y su titular respira:
+   line-height 185px sobre 150px de cuerpo = 1.23, no 1.0. */
+.carta h2 { line-height: 1.23; }
+.flota--croissant { left: -6%;  top: 2%;    width: min(42vw, 560px); }
+.flota--brioche   { right: -8%; top: 10%;   width: min(44vw, 600px); }
+.flota--copa      { left: -4%;  bottom: 0%; width: min(26vw, 330px); }
+@media (max-width: 719px) {
+  .flota--croissant { width: 56vw; top: 1%; left: -14%; }
+  .flota--brioche   { width: 54vw; top: auto; bottom: 38%; right: -16%; }
+  .flota--copa      { width: 32vw; bottom: 0; left: -8%; }
+}
+
+/* ---- Equilibrio del bloque de la carta ----
+   Sobraba aire arriba de "Empanadas" y faltaba debajo de "y mucho más". */
+.carta { padding-top: clamp(2.2rem, 5vh, 3.4rem); padding-bottom: calc(var(--aire) * 0.7); }
+.carta-linea { margin-bottom: clamp(1rem, 2.4vh, 1.6rem); }
+
+/* ---- M5 + M6 + M7 · la cita ----
+   Sin líneas arriba ni abajo (solo el aire), entre comillas, con guion y el
+   nombre pesando más que antes. */
+.firma { padding-block: calc(var(--aire) * 1.25); }
+.firma p { max-width: 26ch; margin-bottom: clamp(1.6rem, 4vh, 2.6rem); }
+.firma cite {
+  font-size: clamp(1.35rem, 1rem + 1.2vw, 2.1rem);
+  color: var(--crema);
+  letter-spacing: 0.01em;
+}
+.firma-guion { opacity: .55; margin-right: .2em; }
+
+/* ---- M8 + M9 · el titular de las reseñas, acompañado ---- */
+.resenas-cabeza h2 { display: flex; align-items: center; justify-content: center; gap: .5em; }
+.estrella-titular { width: .78em; height: .78em; fill: #FBBC05; flex: none; }
+
+/* ---- M11 · el logotipo del pie respira ---- */
+.pie-marca img { margin-bottom: 1.9rem; }
+.pie-bajada { opacity: .88; }
+
+/* ---- El bloque del panetón, con su foto a sangre como el de la carta ---- */
+.bloque-gigante--rojo .cinta { background: var(--crema); }
+.bloque-gigante--rojo .sangre--ancha img { height: clamp(300px, 56vh, 640px); object-position: center 58%; }
+
+/* ---- La foto del horno: el encuadre deja fuera al panadero del borde ---- */
+.sangre--ancha img { object-position: 72% 55%; }
+
+/* Los precios suben hacia la foto del horno: quedaban demasiado despegados de
+   ella y el bloque se leía flotando. */
+.precios { padding-top: calc(var(--aire) * 0.55); }
+.precios > .envoltura > .linea { --linea-alto: 90px; margin-bottom: clamp(1.2rem, 3vh, 1.8rem); }
+
+/* ===========================================================================
+   9-dic (noche 2) · LOS CONECTORES, COMO SON DE VERDAD
+   La regla, dicha por Jim y verificada contra la referencia:
+     · un bloque ABRE con una T invertida (⊥) PEGADA a su borde superior
+     · y CIERRA con la misma línea pero SIN travesaño, pegada al borde inferior
+   Al apilarse, la vertical que cierra se enchufa con la vertical de la T que
+   abre el bloque siguiente: se lee como una sola línea larga que cruza el
+   cambio de color y remata en el travesaño. La "T normal" que había puesto
+   antes no existe en este sistema.
+   =========================================================================== */
+.linea--abre, .linea--cierra { --linea-alto: 150px; margin-inline: auto; }
+/* pegadas al borde: el aire va DESPUÉS de la línea, nunca antes */
+.linea--abre  { margin: 0 auto clamp(2.2rem, 5.5vh, 3.6rem); }
+.linea--cierra{ margin: clamp(2.2rem, 5.5vh, 3.6rem) auto 0; }
+.linea--cierra::after { content: none; }
+
+/* las secciones que llevan conector no empujan con padding propio arriba */
+.rojo:has(> .linea--abre) { padding-top: 0; }
+.manifiesto { padding-top: 0; }
+.carta { padding-top: 0; padding-bottom: 0; }
+.mesa { padding-top: 0; }
+.hashtag { padding-top: 0; }
+.precios { padding-top: calc(var(--aire) * 0.5); }
+/* color de cada conector según el fondo que lo sostiene */
+.rojo .linea--abre, .rojo .linea--cierra { color: var(--crema); }
+.carta .linea--abre, .carta .linea--cierra,
+.mesa .linea--abre, .hashtag .linea--abre { color: var(--rojo-vivo); }
+
+/* ---- LA CITA, con más aire a los dos lados y el nombre con peso ---- */
+.firma { padding-block: clamp(5rem, 13vh, 8.5rem); }
+.firma cite { display: grid; gap: .35rem; }
+.firma cite b {
+  font-weight: 400; font-style: normal; color: #fff;
+  font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.6rem); line-height: 1.05;
+}
+.firma-rol {
+  font-family: var(--texto); font-size: .72rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--crema) 62%, var(--rojo-vivo));
+}
+
+/* ---- EL ROSETÓN: en la referencia gira, acá estaba quieto ---- */
+.roseta { animation: roseta-gira 14s linear infinite; }
+@keyframes roseta-gira { to { transform: rotate(360deg); } }
+.pilar.viva .roseta { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .roseta { animation: none; } }
+
+/* ---- LA FOTO DEL HORNO: el panadero con el logo sale de escena ----
+   Se amplía y se desplaza al extremo derecho, que es donde está la pala
+   sacando el pan. El hombre queda fuera del encuadre. */
+.sangre--ancha img { object-position: 88% 62%; height: clamp(380px, 68vh, 780px); }
+
+/* ---- LA ILUSTRACIÓN DEL FUNDADOR ---- */
+.historia-foto--ilustracion img {
+  aspect-ratio: auto; object-fit: contain; filter: none;
+  width: min(82%, 340px); margin-inline: auto;
+}
