@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Header: fondo sólido al hacer scroll
   const header = document.querySelector('.header');
   if (header) {
-    const toggle = () => header.classList.toggle('is-scrolled', window.scrollY > 4);
+    const toggle = () => header.classList.toggle('is-scrolled', window.scrla referencia aprobada > 4);
     toggle();
     window.addEventListener('scroll', toggle, { passive: true });
   }
@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ---- WHY US: tarjetas apiladas al hacer scroll (misma mecánica que
-       Nova Dental — gsap.matchMedia por orientación, timeline por índice,
+       la referencia aprobada — gsap.matchMedia por orientación, timeline por índice,
        pin del contenedor via ScrollTrigger) ---- */
     (function whyUsStack() {
       // Pin nativo por CSS (.why-us__sticky{position:sticky}) — nunca JS pin.

@@ -7,12 +7,12 @@
 export const IDIOMAS = ['es', 'en'];
 
 export const EN = {
-  'meta.titulo': 'Curantis Veterinary Hospital · Quito · 24/7 Emergencies',
+  'meta.titulo': 'la referencia aprobada Veterinary Hospital · Quito · 24/7 Emergencies',
   'meta.desc': 'Full-service veterinary hospital for dogs and cats in Quito: primary care, surgery, in-house lab, imaging, species-separated hospitalization and 24/7 emergencies.',
 
   'a11y.saltar': 'Skip to content',
   'a11y.idioma': 'Language',
-  'a11y.inicio': 'Curantis Veterinary Hospital, home',
+  'a11y.inicio': 'la referencia aprobada Veterinary Hospital, home',
   'a11y.navPrincipal': 'Main',
   'a11y.menu': 'Menu',
   'a11y.valores': 'Our values',
@@ -29,7 +29,7 @@ export const EN = {
   'cta.comoLlegar': 'Get directions',
 
   'nav.servicios': 'Services',
-  'nav.felino': 'Curantis Feline',
+  'nav.felino': 'la referencia aprobada Feline',
   'nav.hospital': 'The hospital',
   'nav.nosotros': 'About us',
   'nav.contacto': 'Contact',
@@ -67,7 +67,7 @@ export const EN = {
   'servicios.farmacia.t': 'Pharmacy',
   'servicios.farmacia.d': 'Our own pharmacy, fairly priced. We also supply fellow veterinarians.',
 
-  'felino.eyebrow': 'Curantis Feline',
+  'felino.eyebrow': 'la referencia aprobada Feline',
   'felino.titulo': 'Cats come in through their own door.',
   'felino.texto': 'A dedicated entrance, plus separate waiting and hospitalization areas. No barking, no strange smells, no stress from sharing space: a standard of feline welfare that’s rare in Ecuador.',
   'felino.p1': 'Dedicated entrance',
@@ -103,7 +103,7 @@ export const EN = {
 
   'nosotros.eyebrow': 'About us',
   'nosotros.titulo': 'Built by veterinarians who love animals.',
-  'nosotros.texto': 'Our symbol joins two crosses: the founders of Curantis and a shared vision. Here, to heal means, above all, to care.',
+  'nosotros.texto': 'Our symbol joins two crosses: the founders of la referencia aprobada and a shared vision. Here, to heal means, above all, to care.',
 
   'banda.titulo': 'When was their last check-up?',
   'banda.texto': 'If you can’t remember, it’s time.',
@@ -114,7 +114,7 @@ export const EN = {
   'faq.q1': 'Do I need an appointment for an emergency?',
   'faq.a1': 'No. Emergencies are seen 24/7, no appointment needed: come in or call us any time. If you can, call while you’re on your way.',
   'faq.q2': 'Do you see cats separately?',
-  'faq.a2': 'Yes. With Curantis Feline, cats have their own entrance, waiting and hospitalization areas apart from dogs, and low-stress handling.',
+  'faq.a2': 'Yes. With la referencia aprobada Feline, cats have their own entrance, waiting and hospitalization areas apart from dogs, and low-stress handling.',
   'faq.q3': 'What tests can you run at the hospital?',
   'faq.a3': 'We have an in-house lab, ultrasound, X-rays and ECG in the same building, so results arrive without transfers or waiting.',
   'faq.q4': 'How will I hear about my pet if they’re hospitalized?',
@@ -178,16 +178,16 @@ export const EN = {
   'e404.titulo': 'This page is hiding under the sofa.',
   'e404.texto': 'We looked everywhere and couldn’t find it. Let’s head back home — or, if it’s an emergency, call us now.',
   'e404.volver': 'Back to home',
-  'e404.metaTitulo': 'Page not found · Curantis Veterinary Hospital',
+  'e404.metaTitulo': 'Page not found · la referencia aprobada Veterinary Hospital',
 };
 
 // Frases que arma main.js (no están en el HTML)
 export const FRASES = {
   es: {
     locale: 'es-EC',
-    saludoWa: 'Hola Curantis, quiero hacer una consulta.',
+    saludoWa: 'Hola la referencia aprobada, quiero hacer una consulta.',
     cita: ({ nombre, mascota, especie, fecha, motivo }) =>
-      `Hola Curantis, soy ${nombre}. Quiero agendar una cita para ${mascota} (${especie}) ${fecha}. Motivo: ${motivo}.`,
+      `Hola la referencia aprobada, soy ${nombre}. Quiero agendar una cita para ${mascota} (${especie}) ${fecha}. Motivo: ${motivo}.`,
     fechaPref: (f) => `el ${f}`,
     sinFecha: 'lo antes posible',
     nota: 'Comentario',
@@ -195,9 +195,9 @@ export const FRASES = {
   },
   en: {
     locale: 'en-US',
-    saludoWa: 'Hi Curantis, I have a question.',
+    saludoWa: 'Hi la referencia aprobada, I have a question.',
     cita: ({ nombre, mascota, especie, fecha, motivo }) =>
-      `Hi Curantis, I’m ${nombre}. I’d like to book a visit for ${mascota} (${especie}) ${fecha}. Reason: ${motivo}.`,
+      `Hi la referencia aprobada, I’m ${nombre}. I’d like to book a visit for ${mascota} (${especie}) ${fecha}. Reason: ${motivo}.`,
     fechaPref: (f) => `on ${f}`,
     sinFecha: 'as soon as possible',
     nota: 'Note',

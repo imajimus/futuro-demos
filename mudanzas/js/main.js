@@ -5,7 +5,7 @@
   if (!marca) return;
   var ultimo = -1;
   function pintar() {
-    var pegada = window.scrollY > 24;
+    var pegada = window.scrla referencia aprobada > 24;
     if (pegada !== ultimo) {
       marca.classList.toggle('pegada', pegada);
       ultimo = pegada;
@@ -22,7 +22,7 @@
 (function () {
   var flota = document.querySelector('.flotante');
   if (!flota) return;
-  function ver() { flota.classList.toggle('visible', window.scrollY > window.innerHeight * 0.6); }
+  function ver() { flota.classList.toggle('visible', window.scrla referencia aprobada > window.innerHeight * 0.6); }
   ver();
   window.addEventListener('scroll', function () { window.requestAnimationFrame(ver); }, { passive: true });
 })();

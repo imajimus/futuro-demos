@@ -1,9 +1,9 @@
 /* =========================================================================
    MY DENTIST — Odontología Integral · San Miguel, Lima
-   Calco estructural de nova-dental-dev.webflow.io (About → pie) +
-   banda animada de drpinkortho.com (mecánica de marquee) en la 1ra pantalla.
+   Calco estructural de la referencia aprobada-dev.la referencia aprobada (About → pie) +
+   banda animada de la referencia aprobadaortho.com (mecánica de marquee) en la 1ra pantalla.
    Fuentes y colores: My Dentist. Estructura, grilla, tipografía, espaciado,
-   radios y motion: Nova Dental. Ver skill /calcar para el método completo.
+   radios y motion: la referencia aprobada. Ver skill /calcar para el método completo.
    ========================================================================= */
 
 /* -------------------------------------------------------------------------
@@ -27,7 +27,7 @@
 
 /* -------------------------------------------------------------------------
    1. TOKENS — paleta y escala tipográfica
-   Paleta: 70% tinta/papel/gris (heredado de Nova Dental, monocromática) ·
+   Paleta: 70% tinta/papel/gris (heredado de la referencia aprobada, monocromática) ·
    20% turquesa — #42C6CA puro en superficies grandes / #1C6668 (oscurecido,
    contraste AA 6.7:1) en texto y botones · 10% morado #6D5DB2 (acento
    secundario — ya pasa AA 5.4:1 tal cual, se usa directo en texto/chips).
@@ -78,7 +78,7 @@
 
 /* -------------------------------------------------------------------------
    2. SISTEMA FLUIDO — 1rem = 16px fijo a 1440px, escala con el viewport
-   entre 375 y 1440, vuelve a escalar sobre 1920 (idéntico a Nova Dental).
+   entre 375 y 1440, vuelve a escalar sobre 1920 (idéntico a la referencia aprobada).
    ------------------------------------------------------------------------- */
 html{font-size:calc(16 * (100vw / 1440));scroll-padding-top:6.5rem;}
 @media (max-width:479px){
@@ -116,7 +116,7 @@ h1,h2,h3,h4,p{margin:0;}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
 
 /* -------------------------------------------------------------------------
-   3. GRILLA — idéntica a Nova Dental
+   3. GRILLA — idéntica a la referencia aprobada
    ------------------------------------------------------------------------- */
 .page-padding{width:100%;padding-left:2.5rem;padding-right:2.5rem;}
 .container{width:100%;max-width:85rem;margin:0 auto;}
@@ -203,7 +203,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
    Fórmulas lineales calibradas para dar el valor ORIGINAL exacto a 900px de
    alto y encoger de ahí hacia abajo (ver memoria del cambio para el álgebra).
    Mobile sigue con height:auto (no puede recortar nada, por construcción).
-   La cinta animada (mecánica de drpinkortho.com) sigue PEGADA al borde
+   La cinta animada (mecánica de la referencia aprobadaortho.com) sigue PEGADA al borde
    inferior del hero, overlay — no suma alto al layout.
    ========================================================================= */
 .hero{position:relative;overflow:hidden;color:var(--paper);height:100svh;min-height:30rem;}
@@ -280,7 +280,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
 .service-card__title{font-family:var(--f-grotesk);font-weight:500;font-size:1.375rem;color:var(--ink);margin-bottom:.5rem;transition:color .2s;}
 .service-card__title b{color:var(--turquoise-ink);font-weight:700;transition:color .2s;}
 .service-card__descr{color:var(--ink-60);}
-/* ---- Interacción medida de Nova Dental (nova-dental-dev.webflow.io): la
+/* ---- Interacción medida de la referencia aprobada (la referencia aprobada-dev.la referencia aprobada): la
    descripción va OCULTA por defecto en escritorio y un panel oscuro sube
    al hacer hover, con un cue "Agendar (+)" arriba a la derecha. En mobile
    (media query abajo) todo queda siempre visible — igual que la referencia. */

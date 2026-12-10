@@ -676,7 +676,7 @@ body { overflow-x: clip; }
 .sello .linea.viva { transform: translateX(-50%) scaleY(1); }
 
 /* ---- M2 + M3 · la carta: los recortes al tamaño de la referencia ----
-   Medido en vivo sobre theolly.it: su recorte ocupa 728px de ancho en una
+   Medido en vivo sobre la referencia aprobada.it: su recorte ocupa 728px de ancho en una
    ventana de 1440 (el mío iba a 310) y sangra el borde. Y su titular respira:
    line-height 185px sobre 150px de cuerpo = 1.23, no 1.0. */
 .carta h2 { line-height: 1.23; }
@@ -883,3 +883,64 @@ body { overflow-x: clip; }
   max-width: 27ch;
 }
 @media (min-width: 720px) { .firma p { max-width: 27ch; } }
+
+/* ---------------------------------------------------------------------------
+   EL PIE JUNTA LO QUE ESTABA DISPERSO (Jim, 10-dic)
+   Redes + idioma. La página es el único sitio al que hay que llegar: desde acá
+   sale todo lo demás.
+   --------------------------------------------------------------------------- */
+.pie-col--redes h4 { margin-bottom: .8rem; }
+.redes { display: flex; gap: .55rem; }
+.red {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--crema) 14%, transparent);
+  color: var(--crema);
+  transition: background .22s var(--curva), transform .22s var(--curva);
+}
+.red svg { width: 19px; height: 19px; fill: currentColor; }
+.red:hover { background: var(--crema); color: var(--rojo-vivo); transform: translateY(-2px); }
+/* Las que todavía no existen se ven, pero apagadas: muestran el sitio que les
+   espera sin fingir una cuenta que no hay. */
+.red--apagada { opacity: .34; cursor: default; }
+.red--apagada:hover { background: color-mix(in srgb, var(--crema) 14%, transparent); color: var(--crema); transform: none; }
+
+.idiomas { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
+  background: color-mix(in srgb, var(--crema) 12%, transparent); }
+.idiomas button {
+  font-family: var(--texto); font-size: .78rem; font-weight: 600; letter-spacing: .06em;
+  padding: .4rem .78rem; border-radius: 999px; border: 0; cursor: pointer;
+  background: transparent; color: color-mix(in srgb, var(--crema) 78%, transparent);
+  transition: background .2s var(--curva), color .2s var(--curva);
+}
+.idiomas button:hover { color: var(--crema); }
+.idiomas button[aria-current="true"] { background: var(--crema); color: var(--rojo-vivo); }
+/* El chino pide más cuerpo para leerse bien. */
+.idiomas button[lang] { letter-spacing: 0; font-size: .86rem; }
+html.en-chino body { font-synthesis-weight: none; }
+
+/* ---------------------------------------------------------------------------
+   EL PAN QUE HABLA (Jim, 10-dic)
+   El objeto de la esquina del hashtag no es un adorno: al pasar el mouse se
+   mueve y suelta su deseo. Un guiño que la gente recuerda y comenta.
+   --------------------------------------------------------------------------- */
+.hashtag { position: relative; }
+.pan-vivo { position: absolute; z-index: 3; cursor: default; }
+.pan-vivo img { transition: transform .5s var(--curva); display: block; width: 100%; height: auto; }
+.pan-vivo:hover img, .pan-vivo:focus-within img { transform: translateX(16px) rotate(-4deg); }
+.pan-globo {
+  position: absolute; left: 86%; bottom: 72%; width: max-content; max-width: 15rem;
+  background: var(--crema); color: var(--rojo-vivo);
+  font-family: var(--texto); font-size: .9rem; font-weight: 500; line-height: 1.35;
+  padding: .7rem .95rem; border-radius: 14px;
+  opacity: 0; transform: translateY(8px) scale(.96); transform-origin: 0 100%;
+  transition: opacity .28s var(--curva), transform .32s var(--curva);
+  pointer-events: none; box-shadow: 0 14px 34px rgba(0,0,0,.22);
+}
+.pan-globo::after {
+  content: ""; position: absolute; left: 16px; bottom: -7px;
+  border: 8px solid transparent; border-top-color: var(--crema); border-bottom: 0;
+}
+.pan-vivo:hover .pan-globo, .pan-vivo:focus-within .pan-globo { opacity: 1; transform: none; }
+@media (max-width: 720px) { .pan-globo { left: auto; right: 0; bottom: 86%; font-size: .82rem; } }
+@media (prefers-reduced-motion: reduce) { .pan-vivo img { transition: none; } }

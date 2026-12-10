@@ -8,38 +8,39 @@
 <link rel="icon" href="assets/img/favicon.png">
 
 <!-- ===========================================================================
-     PRESENTACIÓN PARA MECHITA — Mercedes Pastelería Café, Puno
-     Diez pantallas de APOYO. Jim habla; la pantalla sostiene UNA idea por vez.
+     PARA MECHITA — Mercedes Pastelería Café, Puno
+     Pantallas de APOYO. Jim habla; cada pantalla sostiene UNA idea.
 
-     LA NARRATIVA, en orden (dictada por Jim el 10-dic):
+     EL ORDEN (dictado por Jim, 10-dic):
        1  saludo
        2  de dónde viene Futuro
-       3  cambió cómo la gente busca          -> la prensa lo cuenta
-       4  y la IA solo recomienda tres        -> el dato duro
-       5  casi ningún negocio está listo      -> el hueco
-       6  qué mira la IA antes de recomendar  -> le faltan dos de cinco
-       7  tu página ya está construida        -> sin revelarla todavía
-       8  y está a la altura de las mejores   -> acá sí se revela
-       9  cuánto cuesta + qué incluye
-      10  el objetivo final: que ChatGPT la recomiende
+       3  la gente ya no busca: le pregunta a una IA
+       4  y la IA solo recomienda tres
+       5  lo que la IA mira antes de recomendarte
+       6  lo que la IA realmente LEE          -> acá va el collage de prensa
+       7  la buena noticia: ya nos encargamos -> la página, todavía oculta
+       8  y está a la altura de las mejores   -> se abren al pasar el mouse
+       9  la revelación                        -> las tres versiones
+      10  ¿y cuál es la inversión?             -> 990 que baja a 590
+      11  ahora tienes
+      12  que cuando pregunten, digan Mercedes
+      13  Futuro
 
-     DIRECCIÓN DE ARTE (HiperArte):
+     DIRECCIÓN DE ARTE
      · Paleta medida de la web real de Futuro: navy #010050, coral #f93e45 y su
-       degradado #5d41f8 -> #b85cac -> #f93e45. El celeste #0092c7 de Mercedes
+       degradado #5d41f8 → #b85cac → #f93e45. El celeste #0092c7 de Mercedes
        aparece solo cuando se habla de ella.
-     · Gloock y Outfit, las de Futuro, servidas desde este repo (en una llamada
-       no se depende del wifi).
+     · Gloock y Outfit, las de Futuro, servidas desde este repo: en una llamada
+       no se depende del wifi.
      · El degradado está VIVO: se mueve dentro de las letras como una lámpara de
-       lava (keyframes `lava`), nunca congelado.
-     · UNA escala tipográfica para todo el deck: display / titulo / cuerpo /
-       micro. Ninguna pantalla inventa su propio tamaño.
-     · Ancho útil 1560px: el contenido usa la pantalla completa, no la mitad
-       izquierda.
-     · Blanco sobre navy = 17:1 y lavanda #c9c6e8 = 9,8:1. Cero texto claro
-       sobre fondo claro.
+       lava. Se resaltan IDEAS, no palabras sueltas — y el punto final de una
+       idea resaltada va resaltado con ella.
+     · UNA escala tipográfica para todo el deck. Ninguna pantalla inventa la
+       suya. Ancho útil 1560px: el contenido usa la pantalla entera.
+     · Blanco sobre navy = 17:1. Lavanda #c9c6e8 = 9,8:1.
 
-     CÓMO SE MANEJA: flechas, barra espaciadora, clic en el fondo, deslizar en
-     el celular, los puntos de abajo o las teclas 1-9 y 0.
+     SE MANEJA con flechas, barra espaciadora, clic en el fondo, deslizar en el
+     celular, los puntos de abajo, o escribiendo el número de pantalla.
      =========================================================================== -->
 
 <style>
@@ -50,23 +51,18 @@
 @font-face{font-family:Outfit;src:url(assets/fonts/outfit-600.woff2) format('woff2');font-weight:600;font-display:swap}
 
 :root{
-  color-scheme: dark;
+  color-scheme:dark;
   --tinta:#010050; --tinta-2:#0a0566; --papel:#fff; --humo:#c9c6e8; --coral:#f93e45;
-  --celeste:#0092c7;
-  --curva:cubic-bezier(.23,1,.32,1);
+  --celeste:#0092c7; --curva:cubic-bezier(.23,1,.32,1);
 
-  /* UNA sola escala para las diez pantallas. Responde al ancho Y al alto. */
-  --t-display: clamp(2.5rem, .6rem + 4.6vw + 2.1vh, 6.4rem);
-  --t-titulo:  clamp(1.45rem, .9rem + 1.5vw + .6vh, 2.5rem);
-  --t-cuerpo:  clamp(1.05rem, .92rem + .52vw + .22vh, 1.5rem);
-  --t-micro:   clamp(.72rem, .68rem + .18vw, .9rem);
-  --t-cifra:   clamp(4rem, 1rem + 11vw + 3vh, 15rem);
+  --t-display: clamp(2.5rem,.6rem + 4.6vw + 2.1vh,6.4rem);
+  --t-titulo:  clamp(1.45rem,.9rem + 1.5vw + .6vh,2.5rem);
+  --t-cuerpo:  clamp(1.05rem,.92rem + .52vw + .22vh,1.5rem);
+  --t-micro:   clamp(.72rem,.68rem + .18vw,.9rem);
+  --t-cifra:   clamp(3.4rem,1rem + 8.5vw + 2.4vh,11rem);
 
-  --ancho: 1560px;
-  --borde: clamp(1.4rem, 3.6vw, 4.6rem);
-  --icono: clamp(48px, 6.4vh, 76px);
+  --ancho:1560px; --borde:clamp(1.4rem,3.6vw,4.6rem); --icono:clamp(48px,6.4vh,76px);
 }
-
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;padding:0;height:100%}
 body{background:var(--tinta);color:var(--papel);font-family:Outfit,'Helvetica Neue',Arial,sans-serif;
@@ -77,7 +73,6 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-/* --- textura y fondo vivo --- */
 .grano{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 .halo{position:fixed;z-index:0;pointer-events:none;filter:blur(100px);opacity:.4;
@@ -85,23 +80,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:linear-gradient(118deg,#5d41f8,#b85cac 52%,#f93e45);
   top:-20vh;right:-14vw;transition:transform 1.3s var(--curva)}
 
-/* --- EL DEGRADADO VIVO: se mueve dentro de las letras, como lámpara de lava.
-       Se anima background-position sobre un degradado sobredimensionado: es lo
-       único que la GPU puede mover barato dentro de un background-clip:text. --- */
+/* EL DEGRADADO VIVO — se mueve dentro de las letras, como lámpara de lava. */
 .degrade{
   background:linear-gradient(118deg,#5d41f8 0%,#7b4de6 18%,#b85cac 38%,#f93e45 58%,#b85cac 78%,#5d41f8 100%);
-  background-size:300% 300%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:lava 15s ease-in-out infinite;
-}
-@keyframes lava{
-  0%{background-position:0% 50%} 22%{background-position:58% 14%}
-  48%{background-position:100% 52%} 74%{background-position:42% 88%}
-  100%{background-position:0% 50%}
-}
+  background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:lava 15s ease-in-out infinite}
+@keyframes lava{0%{background-position:0% 50%}22%{background-position:58% 14%}
+  48%{background-position:100% 52%}74%{background-position:42% 88%}100%{background-position:0% 50%}}
 @media (prefers-reduced-motion:reduce){.degrade{animation:none}}
 
-/* --- las pantallas --- */
 #deck{position:relative;z-index:1;height:100svh;height:100vh}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
   padding:calc(var(--borde) + 3rem) var(--borde) calc(var(--borde) + 3.2rem);
@@ -122,67 +109,64 @@ h2.titular{font-size:var(--t-display)}
   transition:transform .22s var(--curva),box-shadow .22s var(--curva)}
 .boton:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.4)}
 .boton--linea{background:transparent;color:var(--papel);box-shadow:inset 0 0 0 1px rgba(201,198,232,.45)}
-.boton--linea:hover{box-shadow:inset 0 0 0 1px var(--papel)}
 
-/* 1 · saludo ------------------------------------------------------------- */
-.saludo{align-items:flex-start}
+/* 1 · el saludo — el icono 3D tiene su propio lado, no es un adorno suelto */
+.saludo{align-items:stretch}
+.saludo .marco{display:grid;grid-template-columns:1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+@media(min-width:900px){.saludo .marco{grid-template-columns:1.25fr .75fr}}
 .saludo h1{font-size:clamp(3.4rem,1rem + 8.4vw + 2.2vh,11rem);line-height:.92}
-.saludo .pie{margin-top:clamp(1.6rem,5vh,3rem);font-size:var(--t-micro);letter-spacing:.2em;
+.saludo .pie{margin-top:clamp(1.4rem,4vh,2.6rem);font-size:var(--t-micro);letter-spacing:.2em;
   text-transform:uppercase;color:var(--humo);padding-left:1rem;border-left:1px solid rgba(201,198,232,.32)}
+.icono-grande{width:min(100%,clamp(170px,30vh,340px));height:auto;margin-inline:auto;
+  filter:drop-shadow(0 40px 70px rgba(0,0,0,.55));animation:flotar 7s ease-in-out infinite}
+@keyframes flotar{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.icono-grande{animation:none}}
 
-/* 2 · la evolución -------------------------------------------------------- */
-.evolucion{display:grid;grid-template-columns:1fr;gap:clamp(1.4rem,3vw,3rem);align-items:center}
-@media(min-width:960px){.evolucion{grid-template-columns:1.05fr .95fr}}
-.hitos{display:grid;gap:clamp(.9rem,2.4vh,1.5rem);margin-top:clamp(1.2rem,3vh,2rem)}
+/* 2 · la evolución */
+.hitos{display:grid;gap:clamp(.9rem,2.4vh,1.5rem);margin-top:clamp(1.2rem,3vh,2rem);max-width:68ch}
 .hito{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:baseline;
   padding-bottom:clamp(.8rem,2vh,1.2rem);border-bottom:1px solid rgba(201,198,232,.18)}
 .hito:last-child{border-bottom:0}
 .hito b{font-family:Gloock,serif;font-weight:400;font-size:var(--t-titulo);color:var(--coral);min-width:1.5em}
 .hito span{font-size:var(--t-cuerpo);color:var(--humo)}
 .hito:last-child span{color:var(--papel)}
-.marcas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.marcas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(1.2rem,3vh,2rem)}
 .marca{font-size:var(--t-micro);letter-spacing:.12em;text-transform:uppercase;color:var(--humo);
-  padding:.45rem .85rem;border-radius:999px;background:rgba(255,255,255,.07)}
-.captura{border-radius:12px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1)}
+  padding:.5rem .95rem;border-radius:999px;background:rgba(255,255,255,.07);
+  transition:background .2s var(--curva),color .2s var(--curva)}
+a.marca:hover{background:rgba(255,255,255,.16);color:var(--papel)}
 
-/* 3 · el collage de prensa ------------------------------------------------ */
-.prensa{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.5rem,1vw,.9rem);
-  margin-top:clamp(1rem,2.6vh,1.8rem)}
-/* El collage no puede crecer más que la pantalla: las filas se reparten el
-   alto disponible y cada recorte se adapta. Medido en 1366x768 y 1280x720. */
-.prensa{max-height:min(54svh,560px);grid-auto-rows:minmax(0,1fr)}
-.prensa img{width:100%;height:100%;object-fit:cover;object-position:top center}
-.prensa figure{min-height:0}
-.prensa figure:last-of-type{grid-column:span 2}
-@media(max-width:760px){.prensa figure:last-of-type{grid-column:span 2}}
-@media(max-height:760px){.prensa{max-height:48svh}}
-@media(max-width:760px){.prensa{max-height:56svh}}
-.prensa figure{margin:0;border-radius:9px;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.42);
-  opacity:.82;transition:opacity .3s var(--curva),transform .3s var(--curva)}
-.prensa figure:hover{opacity:1;transform:translateY(-3px)}
-.prensa .destacada{grid-column:span 2;grid-row:span 2;opacity:1;box-shadow:0 26px 60px rgba(0,0,0,.55)}
-@media(max-width:760px){.prensa{grid-template-columns:repeat(2,1fr)}.prensa .destacada{grid-column:span 2;grid-row:span 1}}
+/* 3 · el buscador */
+.centrado{text-align:center}
+.centrado .cuerpo{margin-inline:auto}
+.buscador{max-width:min(760px,92%);margin:clamp(1.6rem,4.5vh,3rem) auto 0;
+  background:#fff;border-radius:999px;display:flex;align-items:center;gap:.9rem;
+  padding:.95rem 1.4rem;box-shadow:0 26px 70px rgba(0,0,0,.5);text-align:left}
+.buscador .g{flex:none;width:22px;height:22px}
+.buscador .consulta{flex:1;color:#1f1f1f;font-size:clamp(.95rem,.85rem + .5vw,1.25rem);white-space:nowrap;overflow:hidden}
+.buscador .cursor{display:inline-block;width:2px;height:1.05em;background:#1f1f1f;vertical-align:-.15em;
+  animation:late 1.05s steps(2) infinite;margin-left:1px}
+@keyframes late{50%{opacity:0}}
+.buscador .chispa{flex:none;width:24px;height:24px}
+.pie-buscador{margin-top:clamp(.9rem,2.4vh,1.5rem);font-size:var(--t-micro);color:var(--humo);opacity:.72;letter-spacing:.04em}
 
-/* 4 · la IA recomienda tres ----------------------------------------------- */
-.contraste{display:grid;grid-template-columns:1fr;gap:clamp(1.2rem,3vw,3.4rem);align-items:center;
-  margin-top:clamp(1rem,3vh,2rem)}
+/* 4 · el contraste */
+.contraste{display:grid;grid-template-columns:1fr;gap:clamp(1.2rem,3vw,3rem);align-items:center;
+  margin-top:clamp(1.4rem,3.6vh,2.6rem)}
 @media(min-width:900px){.contraste{grid-template-columns:1fr auto 1fr}}
-.lado b{display:block;font-family:Gloock,serif;font-weight:400;font-size:clamp(2.6rem,1rem + 5vw + 1.4vh,6.4rem);line-height:.95}
-.lado span{display:block;font-size:var(--t-cuerpo);color:var(--humo);margin-top:.5rem;max-width:22ch}
-.flecha-contraste{font-size:var(--t-titulo);color:var(--coral);text-align:center}
-@media(max-width:899px){.flecha-contraste{display:none}}
-.fuente{display:inline-flex;align-items:center;gap:.7rem;margin-top:clamp(1.2rem,3vh,2rem);
-  padding:.7rem 1.05rem;border-radius:10px;background:rgba(255,255,255,.055);
-  font-size:var(--t-micro);color:var(--humo);transition:background .2s var(--curva)}
-.fuente:hover{background:rgba(255,255,255,.12)}
-.fuente em{font-style:normal;font-family:Gloock,serif;font-size:var(--t-cuerpo);color:var(--papel)}
+.lado{padding:clamp(1.1rem,2.6vh,1.8rem) clamp(1.2rem,2vw,2rem);border-radius:16px;background:rgba(255,255,255,.05)}
+.lado em{display:block;font-style:normal;font-family:Outfit,sans-serif;font-weight:600;
+  font-size:clamp(2.2rem,.8rem + 3.6vw + 1vh,4.4rem);line-height:1;letter-spacing:-.02em}
+.lado small{display:block;font-size:var(--t-micro);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--humo);margin-bottom:.55rem}
+.lado span{display:block;font-size:var(--t-cuerpo);color:var(--humo);margin-top:.7rem;max-width:26ch}
+.lado--ia{background:rgba(249,62,69,.1);box-shadow:inset 0 0 0 1px rgba(249,62,69,.4)}
+.paso-flecha{display:grid;place-items:center;gap:.4rem}
+.paso-flecha svg{width:clamp(44px,5vw,78px);height:auto}
+.paso-flecha span{font-size:var(--t-micro);letter-spacing:.2em;text-transform:uppercase;color:var(--humo)}
+@media(max-width:899px){.paso-flecha{transform:rotate(90deg);margin:.4rem 0}}
 
-/* 5 · el 99% -------------------------------------------------------------- */
-.cifra{display:inline-block;width:fit-content;font-family:Gloock,serif;font-size:var(--t-cifra);
-  line-height:.8;letter-spacing:-.045em}
-.cifra sup{font-size:.33em;vertical-align:super;letter-spacing:0}
-
-/* 6 · los cinco elementos ------------------------------------------------- */
+/* 5 · los cinco elementos */
 .escalera{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(.55rem,1.1vw,.9rem);
   margin-top:clamp(1rem,2.6vh,1.8rem)}
 @media(min-width:900px){.escalera{grid-template-columns:repeat(5,1fr)}}
@@ -193,73 +177,142 @@ h2.titular{font-size:var(--t-display)}
 .paso small{font-size:var(--t-micro);color:var(--humo);letter-spacing:.04em;line-height:1.35}
 .paso .tiene{position:absolute;top:.8rem;right:.9rem;font-size:var(--t-micro);color:#7ee0a8}
 .paso--falta{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(249,62,69,.55)}
-.paso--falta .marcado{font-family:Gloock,serif;font-size:var(--t-titulo);line-height:1}
 .paso--falta .tiene{color:var(--coral)}
-.remate{font-size:var(--t-titulo);font-family:Gloock,serif;line-height:1.18;margin-top:clamp(1rem,2.6vh,1.8rem);max-width:30ch}
+.remate{font-size:var(--t-titulo);font-family:Gloock,serif;line-height:1.18;margin-top:clamp(1rem,2.6vh,1.8rem);max-width:34ch}
 
-/* 7 · la incógnita -------------------------------------------------------- */
-.incognita{display:grid;grid-template-columns:1fr;gap:clamp(1.4rem,3vw,3.4rem);align-items:center}
-@media(min-width:960px){.incognita{grid-template-columns:1.05fr .95fr}}
-.interrogante{font-family:Gloock,serif;font-size:clamp(11rem,5rem + 24vw + 7vh,34rem);line-height:.8;
-  text-align:center;user-select:none}
-.oficios{display:grid;gap:.55rem;margin-top:clamp(1rem,2.6vh,1.6rem)}
+/* 6 · el collage de prensa */
+.prensa{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.5rem,1vw,.9rem);
+  margin-top:clamp(1rem,2.6vh,1.8rem);max-height:min(52svh,540px);grid-auto-rows:minmax(0,1fr)}
+.prensa figure{margin:0;border-radius:9px;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.42);
+  opacity:.82;transition:opacity .3s var(--curva),transform .3s var(--curva);min-height:0}
+.prensa figure:hover{opacity:1;transform:translateY(-3px)}
+.prensa img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.prensa .destacada{grid-column:span 2;grid-row:span 2;opacity:1;box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.prensa figure:last-of-type{grid-column:span 2}
+@media(max-height:760px){.prensa{max-height:46svh}}
+@media(max-width:760px){.prensa{grid-template-columns:repeat(2,1fr);max-height:56svh}.prensa .destacada{grid-row:span 1}}
+
+/* 7 · la buena noticia + la laptop */
+.noticia{display:grid;grid-template-columns:1fr;gap:clamp(1.4rem,3vw,3.4rem);align-items:center}
+@media(min-width:1000px){.noticia{grid-template-columns:1fr 1fr}}
+.oficios{display:grid;gap:.6rem;margin-top:clamp(1rem,2.6vh,1.6rem)}
 .oficio{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:center;font-size:var(--t-cuerpo);color:var(--humo)}
 .oficio i{font-style:normal;width:7px;height:7px;border-radius:50%;background:var(--coral);display:block}
 .oficio b{color:var(--papel);font-weight:500}
+/* La laptop está dibujada en CSS: ni una imagen que se pueda ver pixelada. */
+.laptop{width:min(100%,560px);margin-inline:auto}
+.laptop-tapa{position:relative;border-radius:14px 14px 4px 4px;padding:9px 9px 14px;
+  background:linear-gradient(170deg,#d7d8e2,#9fa1b4 38%,#6d6f84);
+  box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.laptop-tapa::before{content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);
+  width:62px;height:4px;border-radius:0 0 4px 4px;background:rgba(0,0,0,.28)}
+.laptop-pantalla{position:relative;aspect-ratio:16/10.4;border-radius:7px;overflow:hidden;
+  background:radial-gradient(120% 100% at 30% 0%,#1a1070,#05023a 70%);
+  display:grid;place-items:center}
+.laptop-pantalla .interrogante{font-family:Gloock,serif;font-size:clamp(5rem,14vw + 2vh,12rem);line-height:.8}
+.laptop-pantalla .velo{position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.1),transparent 42%);pointer-events:none}
+.laptop-base{height:12px;border-radius:0 0 12px 12px;margin:0 -16px;
+  background:linear-gradient(180deg,#b9bbcb,#7d7f93);box-shadow:0 14px 26px rgba(0,0,0,.45)}
+.laptop-base::after{content:"";display:block;width:88px;height:4px;margin:4px auto 0;border-radius:0 0 5px 5px;background:rgba(0,0,0,.22)}
 
-/* 8 · el comparativo ------------------------------------------------------ */
+/* 8 · la vitrina */
 .vitrina{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(.6rem,1.2vw,1.1rem);
   margin-top:clamp(1rem,2.6vh,1.8rem)}
 @media(min-width:900px){.vitrina{grid-template-columns:repeat(5,1fr)}}
-.ficha{border-radius:11px;overflow:hidden;background:rgba(255,255,255,.055);opacity:.72;
-  transition:opacity .3s var(--curva),transform .3s var(--curva)}
-.ficha:hover{opacity:1;transform:translateY(-3px)}
-.ficha figcaption{font-size:var(--t-micro);letter-spacing:.12em;text-transform:uppercase;
-  color:var(--humo);padding:.6rem .7rem}
-.ficha--tuya{opacity:1;box-shadow:0 0 0 2px var(--celeste),0 24px 54px rgba(0,0,0,.5)}
+.ficha{position:relative;border-radius:11px;overflow:hidden;background:rgba(255,255,255,.055);
+  opacity:.72;transition:opacity .28s var(--curva),transform .28s var(--curva);margin:0}
+.ficha img{transition:transform .5s var(--curva)}
+.ficha:hover{opacity:1;transform:translateY(-4px)}
+.ficha figcaption{font-size:var(--t-micro);letter-spacing:.12em;text-transform:uppercase;color:var(--humo);padding:.6rem .7rem}
+.ficha--tuya{opacity:1;box-shadow:0 0 0 2px var(--celeste),0 24px 54px rgba(0,0,0,.5);cursor:pointer}
 .ficha--tuya figcaption{color:#8fd8f5;font-weight:600}
+.ficha--tuya .tapa{aspect-ratio:16/10;display:grid;place-items:center;
+  background:radial-gradient(120% 100% at 40% 0%,#0b4f72,#042136 72%)}
+.ficha--tuya .tapa span{font-family:Gloock,serif;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1;color:#8fd8f5}
+/* Al pasar el mouse, la ficha se abre al centro: se ve de verdad, no en miniatura. */
+.lupa{position:fixed;inset:0;z-index:40;display:grid;place-items:center;pointer-events:none;
+  opacity:0;transition:opacity .22s var(--curva);background:rgba(1,0,80,.72);backdrop-filter:blur(3px)}
+.lupa.viva{opacity:1}
+.lupa img{width:min(76vw,980px);border-radius:14px;box-shadow:0 50px 120px rgba(0,0,0,.7)}
+.lupa b{position:absolute;bottom:9vh;font-family:Outfit,sans-serif;font-weight:500;
+  font-size:var(--t-cuerpo);letter-spacing:.14em;text-transform:uppercase;color:var(--humo)}
 
-/* 9 · el precio ----------------------------------------------------------- */
-.precio-grid{display:grid;grid-template-columns:1fr;gap:clamp(1.4rem,3vw,3.4rem);align-items:center}
-@media(min-width:960px){.precio-grid{grid-template-columns:.95fr 1.05fr}}
-.antes{font-size:var(--t-cuerpo);color:var(--humo);margin-bottom:.9rem}
-.antes s{opacity:.72}
-.precio{display:inline-block;width:fit-content;font-family:Gloock,serif;
-  font-size:clamp(3.6rem,1.2rem + 8vw + 2vh,9.5rem);line-height:.88;letter-spacing:-.03em}
-.precio-nota{font-size:var(--t-cuerpo);color:var(--humo);margin-top:.7rem;max-width:30ch}
-.precio-nota b{color:var(--papel);font-weight:500}
-.incluye{display:grid;gap:.6rem}
-.incluye div{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:start;
-  font-size:var(--t-cuerpo);color:var(--humo);line-height:1.35}
-.incluye img{width:20px;height:20px;margin-top:.15rem}
+/* 9 · la revelación */
+.revelacion{display:grid;grid-template-columns:1fr;gap:clamp(.8rem,1.6vw,1.4rem);margin-top:clamp(1rem,2.6vh,1.8rem)}
+@media(min-width:900px){.revelacion{grid-template-columns:repeat(3,1fr)}}
+.version{border-radius:13px;overflow:hidden;background:rgba(255,255,255,.055);margin:0;
+  transition:transform .28s var(--curva),box-shadow .28s var(--curva)}
+.version:hover{transform:translateY(-5px);box-shadow:0 28px 60px rgba(0,0,0,.5)}
+.version figcaption{padding:.8rem .9rem}
+.version b{display:block;font-size:var(--t-cuerpo);font-weight:500}
+.version small{display:block;font-size:var(--t-micro);color:var(--humo);margin-top:.2rem;letter-spacing:.04em}
+
+/* 10 · la inversión */
+.inversion{display:grid;grid-template-columns:1fr;gap:clamp(1.4rem,3vw,3.4rem);align-items:center}
+@media(min-width:1000px){.inversion{grid-template-columns:1.05fr .95fr}}
+.antes{font-size:var(--t-cuerpo);color:var(--humo)}
+.antes s{opacity:.7}
+.precio-caja{margin:clamp(.8rem,2.4vh,1.4rem) 0 .5rem}
+.precio{display:inline-block;font-family:Gloock,serif;font-size:var(--t-cifra);line-height:.88;letter-spacing:-.03em}
+.precio .moneda{font-size:.42em;vertical-align:.5em;letter-spacing:0;margin-right:.1em}
+.precio-tag{display:block;font-size:var(--t-micro);letter-spacing:.2em;text-transform:uppercase;color:var(--humo);margin-bottom:.4rem}
+.oferta-aviso{display:inline-flex;align-items:center;gap:.6rem;margin-top:.9rem;padding:.55rem 1.05rem;
+  border-radius:999px;background:rgba(249,62,69,.16);box-shadow:inset 0 0 0 1px rgba(249,62,69,.5);
+  color:#ffb3b6;font-size:var(--t-micro);font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;transform:translateY(6px);transition:opacity .4s var(--curva),transform .4s var(--curva)}
+.oferta-aviso.viva{opacity:1;transform:none;animation:latir 1.5s ease-in-out infinite}
+@keyframes latir{50%{box-shadow:inset 0 0 0 1px rgba(249,62,69,.95),0 0 28px rgba(249,62,69,.35)}}
+.en-oferta .precio{color:var(--coral);background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none}
+.incluye{display:grid;gap:.52rem}
+.incluye h4{margin:0 0 .35rem;font-family:Outfit,sans-serif;font-size:var(--t-micro);font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--humo)}
+.incluye div{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start;
+  font-size:clamp(.95rem,.88rem + .35vw,1.18rem);color:var(--humo);line-height:1.35}
+.incluye img{width:17px;height:17px;margin-top:.18rem}
 .incluye b{color:var(--papel);font-weight:500}
+.pulsa{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;font-size:var(--t-micro);
+  letter-spacing:.14em;text-transform:uppercase;color:var(--humo);opacity:.8}
 
-/* 10 · el mockup de ChatGPT ----------------------------------------------- */
-.gpt{background:#fff;color:#0d0d0d;border-radius:16px;overflow:hidden;
-  box-shadow:0 36px 90px rgba(0,0,0,.55);width:100%;
+/* 11 · ahora tienes */
+.tienes{display:grid;gap:.7rem;margin-top:clamp(1.2rem,3vh,2.2rem);max-width:60ch}
+.tienes div{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;
+  font-size:var(--t-cuerpo);color:var(--humo);line-height:1.38}
+.tienes img{width:21px;height:21px;margin-top:.15rem}
+.tienes b{color:var(--papel);font-weight:500}
+
+/* 12 · el mockup */
+.gpt{background:#fff;color:#0d0d0d;border-radius:18px;overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.55);width:min(100%,900px);margin:clamp(.8rem,2.4vh,1.6rem) auto 0;
   font-family:Outfit,-apple-system,sans-serif}
-.gpt-barra{display:flex;align-items:center;gap:8px;padding:11px 15px;border-bottom:1px solid #ececec}
-.gpt-barra i{width:9px;height:9px;border-radius:50%;background:#dcdcdc;display:block}
-.gpt-barra span{margin-left:8px;font-size:12px;color:#8e8e8e;letter-spacing:.02em}
-.gpt-cuerpo{padding:clamp(1rem,2.4vh,1.6rem) clamp(1rem,2vw,1.6rem);display:grid;gap:1rem}
-.gpt-yo{justify-self:end;background:#f4f4f4;border-radius:18px;padding:.7rem 1rem;
-  font-size:clamp(.92rem,.85rem + .3vw,1.1rem);max-width:80%}
-.gpt-ia{display:grid;grid-template-columns:auto 1fr;gap:.85rem;align-items:start}
-.gpt-ia svg{width:26px;height:26px;flex:none;margin-top:2px}
-.gpt-ia p{font-size:clamp(.92rem,.85rem + .32vw,1.12rem);line-height:1.6;color:#2c2c2c}
-.gpt-ia strong{color:#0d0d0d;font-weight:600;background:linear-gradient(transparent 62%,rgba(0,146,199,.28) 62%)}
-.gpt-pie{font-size:var(--t-micro);color:var(--humo);margin-top:.9rem;opacity:.75}
+.gpt-barra{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #ececec}
+.gpt-barra i{width:10px;height:10px;border-radius:50%;background:#dcdcdc;display:block}
+.gpt-barra span{margin-left:8px;font-size:12.5px;color:#8e8e8e;letter-spacing:.02em}
+.gpt-cuerpo{padding:clamp(1.1rem,2.8vh,1.9rem) clamp(1.1rem,2.2vw,1.9rem);display:grid;gap:1.15rem;text-align:left}
+.gpt-yo{justify-self:end;background:#f4f4f4;border-radius:18px;padding:.75rem 1.1rem;
+  font-size:clamp(.92rem,.85rem + .3vw,1.1rem);max-width:82%}
+.gpt-ia{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start}
+.gpt-ia svg{width:27px;height:27px;flex:none;margin-top:2px}
+.gpt-ia p{font-size:clamp(.92rem,.85rem + .32vw,1.1rem);line-height:1.62;color:#2c2c2c}
+.gpt-ia p + p{margin-top:.7rem}
+.gpt-ia strong{color:#0d0d0d;font-weight:600;background:linear-gradient(transparent 62%,rgba(0,146,199,.3) 62%)}
+.gpt-ia .fuente-chip{display:inline-flex;align-items:center;gap:.3rem;margin-left:.35rem;padding:.1rem .45rem;
+  border-radius:5px;background:#f1f1f1;font-size:.78em;color:#6b6b6b;vertical-align:1px}
 
-/* --- el mando --- */
+/* 13 · el cierre */
+.cierre-logo{display:grid;place-items:center;gap:clamp(1rem,3vh,2rem);text-align:center}
+.cierre-logo img{width:min(46vw,440px)}
+.cierre-logo p{font-size:var(--t-micro);letter-spacing:.3em;text-transform:uppercase;color:var(--humo)}
+
+/* el mando */
 .hud{position:fixed;z-index:50;left:var(--borde);right:var(--borde);top:clamp(1rem,2.4vh,1.5rem);
   display:flex;align-items:center;justify-content:space-between;gap:1rem;pointer-events:none}
 .hud img{width:clamp(74px,7vw,100px);opacity:.72;pointer-events:auto}
 .hud .cuenta{font-size:var(--t-micro);letter-spacing:.22em;color:var(--humo);font-variant-numeric:tabular-nums}
 .puntos{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:clamp(.9rem,2.6vh,1.8rem);
-  display:flex;gap:.5rem;padding:.5rem .72rem;border-radius:999px;background:rgba(255,255,255,.07);backdrop-filter:blur(8px)}
-.puntos button{width:8px;height:8px;border-radius:50%;background:rgba(201,198,232,.4);transition:background .2s var(--curva),transform .2s var(--curva)}
+  display:flex;gap:.46rem;padding:.5rem .72rem;border-radius:999px;background:rgba(255,255,255,.07);backdrop-filter:blur(8px)}
+.puntos button{width:7px;height:7px;border-radius:50%;background:rgba(201,198,232,.4);transition:background .2s var(--curva),transform .2s var(--curva)}
 .puntos button:hover{background:rgba(255,255,255,.75)}
-.puntos button[aria-current="true"]{background:var(--coral);transform:scale(1.35)}
+.puntos button[aria-current="true"]{background:var(--coral);transform:scale(1.4)}
 .flecha{position:fixed;z-index:50;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;
   display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--humo);
   transition:background .2s var(--curva),color .2s var(--curva),opacity .2s}
@@ -268,7 +321,6 @@ h2.titular{font-size:var(--t-display)}
 .flecha.ant{left:clamp(.4rem,1.2vw,1.1rem)} .flecha.sig{right:clamp(.4rem,1.2vw,1.1rem)}
 @media(max-width:760px){.flecha{display:none}}
 
-/* --- pantallas bajas: las laptops de 720 y 768 son las que delatan --- */
 @media (max-height:850px){
   :root{--t-display:clamp(2rem,.6rem + 3.6vw + 1.5vh,4.6rem);--t-titulo:clamp(1.25rem,.85rem + 1.1vw,2rem)}
   .slide{padding-top:calc(var(--borde) + 2.4rem);padding-bottom:calc(var(--borde) + 2.6rem)}
@@ -287,7 +339,7 @@ h2.titular{font-size:var(--t-display)}
 
 <header class="hud">
   <img src="assets/img/futuro-logo.png" alt="Futuro">
-  <span class="cuenta"><b id="nActual">1</b> / 10</span>
+  <span class="cuenta"><b id="nActual">1</b> / <span id="nTotal">13</span></span>
 </header>
 
 <main id="deck">
@@ -295,37 +347,92 @@ h2.titular{font-size:var(--t-display)}
 <!-- 1 ......................................................................... -->
 <section class="slide saludo" data-slide>
   <div class="marco">
-    <img class="icono" src="assets/iconos/chat-bubble.png" alt="" data-sube style="--d:0">
-    <h1 data-sube style="--d:1">Hola,<br><span class="degrade">Mechita.</span></h1>
-    <div class="pie" data-sube style="--d:3">Futuro · diciembre 2026</div>
+    <div>
+      <h1 data-sube style="--d:0">Hola,<br><span class="degrade">Mechita.</span></h1>
+      <div class="pie" data-sube style="--d:2">Futuro · diciembre 2026</div>
+    </div>
+    <img class="icono-grande" src="assets/iconos/chat-bubble.png" alt="" data-sube style="--d:1">
   </div>
 </section>
 
 <!-- 2 ......................................................................... -->
 <section class="slide" data-slide>
-  <div class="marco evolucion">
-    <div>
-      <span class="rotulo" data-sube style="--d:0">De dónde viene esto</span>
-      <h2 class="titular" style="margin:.5rem 0 0;--d:1" data-sube >La evolución<br>de <span class="degrade">Futuro</span>.</h2>
-      <div class="hitos">
-        <div class="hito" data-sube style="--d:2"><b>01</b><span>Nació antes de la pandemia. Marca, campañas y diseño para otros.</span></div>
-        <div class="hito" data-sube style="--d:3"><span style="grid-column:1"><b style="all:unset;font-family:Gloock,serif;color:var(--coral);font-size:var(--t-titulo)">02</b></span><span>Después lo apliqué en nuestros propios negocios inmobiliarios.</span></div>
-        <div class="hito" data-sube style="--d:4"><b>03</b><span>Llegó la IA, y con ella una forma nueva de existir en internet.</span></div>
-      </div>
-      <div class="marcas" data-sube style="--d:5">
-        <span class="marca">Citigram</span><span class="marca">Alta Casa</span><span class="marca">Props</span>
-      </div>
+  <div class="marco">
+    <span class="rotulo" data-sube style="--d:0">De dónde viene esto</span>
+    <h2 class="titular" style="margin:.5rem 0 0;--d:1" data-sube >La evolución<br><span class="degrade">del futuro.</span></h2>
+    <div class="hitos">
+      <div class="hito" data-sube style="--d:2"><b>01</b><span>Nació antes de la pandemia. Democratizamos el branding para todos.</span></div>
+      <div class="hito" data-sube style="--d:3"><b>02</b><span>Después lo aplicamos en nuestros propios negocios.</span></div>
+      <div class="hito" data-sube style="--d:4"><b>03</b><span>Llegó la IA, y con ella una forma nueva de existir en internet.</span></div>
     </div>
-    <figure class="captura" style="margin:0;--d:3" data-sube >
-      <img src="assets/img/citigram.webp" alt="Citigram, una de nuestras marcas inmobiliarias">
-    </figure>
+    <div class="marcas" data-sube style="--d:5">
+      <a class="marca" href="https://citigram.pe/" target="_blank" rel="noopener">Citigram ↗</a>
+      <span class="marca">Alta Casa</span>
+      <span class="marca">Props</span>
+      <span class="marca">Holmie</span>
+      <span class="marca">Propticante</span>
+    </div>
   </div>
 </section>
 
 <!-- 3 ......................................................................... -->
+<section class="slide centrado" data-slide>
+  <div class="marco">
+    <h2 class="titular" data-sube style="--d:0">La gente ya no busca.<br><span class="degrade">Le pregunta a una IA.</span></h2>
+    <div class="buscador" data-sube style="--d:1">
+      <svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.2-.4-4.7H24v8.9h11.9c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.5-9.5 6.5-16.4z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.6-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.5 2.1-5.8 0-10.7-3.9-12.4-9.1H4.3v5.7C8 41.6 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.6 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2V14H4.3A22 22 0 0 0 2 24c0 3.6.9 7 2.3 10l7.3-5.8z"/><path fill="#EA4335" d="M24 10.7c3.3 0 6.2 1.1 8.5 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.4 2 8 6.4 4.3 14l7.3 5.8c1.7-5.2 6.6-9.1 12.4-9.1z"/></svg>
+      <span class="consulta">¿Qué cafetería me recomiendas en Puno?<span class="cursor"></span></span>
+      <svg class="chispa" viewBox="0 0 24 24" aria-hidden="true">
+        <defs><linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4285F4"/><stop offset=".5" stop-color="#9b72f9"/><stop offset="1" stop-color="#EA4335"/>
+        </linearGradient></defs>
+        <path fill="url(#gem)" d="M12 2c.3 3.9 1.3 6.3 3 8s4.1 2.7 8 3c-3.9.3-6.3 1.3-8 3s-2.7 4.1-3 8c-.3-3.9-1.3-6.3-3-8s-4.1-2.7-8-3c3.9-.3 6.3-1.3 8-3s2.7-4.1 3-8z"/>
+      </svg>
+    </div>
+    <p class="pie-buscador" data-sube style="--d:2">Hoy la respuesta la escribe una IA, y casi nadie baja de ahí.</p>
+  </div>
+</section>
+
+<!-- 4 ......................................................................... -->
 <section class="slide" data-slide>
   <div class="marco">
-    <h2 class="titular" data-sube style="--d:0">La gente ya no busca.<br>Le <span class="degrade">pregunta</span> a una IA.</h2>
+    <h2 class="titular" data-sube style="--d:0">Y la IA solo<br><span class="degrade">recomienda tres.</span></h2>
+    <div class="contraste">
+      <div class="lado" data-sube style="--d:1"><small>Antes · Google</small><em>50 páginas</em><span>de resultados. Mirabas, comparabas y elegías tú.</span></div>
+      <div class="paso-flecha" data-sube style="--d:2">
+        <svg viewBox="0 0 120 26" fill="none" aria-hidden="true">
+          <defs><linearGradient id="fl" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5d41f8"/><stop offset=".55" stop-color="#b85cac"/><stop offset="1" stop-color="#f93e45"/>
+          </linearGradient></defs>
+          <path d="M2 13h108" stroke="url(#fl)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M98 4l14 9-14 9" stroke="url(#fl)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>hoy</span>
+      </div>
+      <div class="lado lado--ia" data-sube style="--d:3"><small>Hoy · la IA</small><em class="degrade">3 recomendaciones</em><span>Leyó cientos de páginas y eligió por ti. El resto no existe.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ......................................................................... -->
+<section class="slide" data-slide>
+  <div class="marco">
+    <h2 class="titular" data-sube style="--d:0">Lo que la IA mira<br><span class="degrade">antes de recomendarte.</span></h2>
+    <div class="escalera">
+      <div class="paso" data-sube style="--d:1"><span class="tiene">✓ lo tienes</span><img src="assets/iconos/crown.png" alt=""><b>Prestigio</b><small>34 años en Jr. Arequipa</small></div>
+      <div class="paso" data-sube style="--d:2"><span class="tiene">✓ lo tienes</span><img src="assets/iconos/star.png" alt=""><b>Validación social</b><small>Las reseñas de tus clientes</small></div>
+      <div class="paso" data-sube style="--d:3"><span class="tiene">✓ lo tienes</span><img src="assets/iconos/chat.png" alt=""><b>Redes sociales</b><small>Tu Facebook y tu gente</small></div>
+      <div class="paso paso--falta" data-sube style="--d:4"><span class="tiene">falta</span><img src="assets/iconos/computer.png" alt=""><b>Web · <span class="degrade">SEO</span></b><small>Lo que la gente ve</small></div>
+      <div class="paso paso--falta" data-sube style="--d:5"><span class="tiene">falta</span><img src="assets/iconos/sphere.png" alt=""><b>Datos · <span class="degrade">GEO</span></b><small>Lo que la IA lee</small></div>
+    </div>
+    <p class="remate" data-sube style="--d:6">Tienes tres de cinco. Y los dos que faltan se resuelven en una sola pieza.</p>
+  </div>
+</section>
+
+<!-- 6 ......................................................................... -->
+<section class="slide" data-slide>
+  <div class="marco">
+    <h2 class="titular" data-sube style="--d:0">Y esto es lo que<br><span class="degrade">la IA está leyendo.</span></h2>
     <div class="prensa">
       <figure class="destacada" data-sube style="--d:1"><img src="assets/prensa/esan.webp" alt="ESAN · Del SEO al GEO"></figure>
       <figure data-sube style="--d:2"><img src="assets/prensa/bbva.webp" alt="BBVA · Del SEO al GEO"></figure>
@@ -339,123 +446,140 @@ h2.titular{font-size:var(--t-display)}
   </div>
 </section>
 
-<!-- 4 ......................................................................... -->
-<section class="slide" data-slide>
-  <div class="marco">
-    <h2 class="titular" data-sube style="--d:0">Y la IA solo<br>recomienda <span class="degrade">tres</span>.</h2>
-    <div class="contraste">
-      <div class="lado" data-sube style="--d:1"><b>10 páginas</b><span>de resultados te daba Google. Mirabas, comparabas, elegías.</span></div>
-      <div class="flecha-contraste" data-sube style="--d:2">⟶</div>
-      <div class="lado" data-sube style="--d:3"><b class="degrade">3 nombres</b><span>te da la IA. Leyó cientos de páginas y decidió por ti. El resto no existe.</span></div>
-    </div>
-    <a class="fuente" href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" target="_blank" rel="noopener" data-sube style="--d:4">
-      <em>8%</em> Cuando aparece un resumen de IA, solo el 8% de la gente entra a una web · Pew Research, 2025 ↗
-    </a>
-  </div>
-</section>
-
-<!-- 5 ......................................................................... -->
-<section class="slide" data-slide>
-  <div class="marco">
-    <span class="rotulo" data-sube style="--d:0">Y mientras tanto</span>
-    <div class="cifra degrade" data-sube style="--d:1">99<sup>%</sup></div>
-    <p class="cuerpo" style="margin-top:clamp(.8rem,2.4vh,1.5rem);max-width:28ch;font-size:var(--t-titulo);line-height:1.25;color:var(--papel);--d:2" data-sube >
-      de los negocios todavía no aparece cuando alguien le pregunta a una IA.
-    </p>
-    <p class="cuerpo" style="margin-top:.9rem;--d:3" data-sube >Nadie se los recomienda. Y ni siquiera lo saben.</p>
-  </div>
-</section>
-
-<!-- 6 ......................................................................... -->
-<section class="slide" data-slide>
-  <div class="marco">
-    <h2 class="titular" data-sube style="--d:0">Lo que la IA mira<br>antes de <span class="degrade">recomendarte</span>.</h2>
-    <div class="escalera">
-      <div class="paso" data-sube style="--d:1"><span class="tiene">✓ lo tienes</span><img src="assets/iconos/crown.png" alt=""><b>Prestigio</b><small>34 años en Jr. Arequipa</small></div>
-      <div class="paso" data-sube style="--d:2"><span class="tiene">✓ lo tienes</span><img src="assets/iconos/star.png" alt=""><b>Validación social</b><small>182 reseñas en Google</small></div>
-      <div class="paso" data-sube style="--d:3"><span class="tiene">✓ lo tienes</span><img src="assets/iconos/chat.png" alt=""><b>Redes sociales</b><small>Tu Facebook y tus clientes</small></div>
-      <div class="paso paso--falta" data-sube style="--d:4"><span class="tiene">falta</span><img src="assets/iconos/computer.png" alt=""><b>Web · <span class="degrade">SEO</span></b><small>Lo que la gente ve</small></div>
-      <div class="paso paso--falta" data-sube style="--d:5"><span class="tiene">falta</span><img src="assets/iconos/sphere.png" alt=""><b>Datos · <span class="degrade">GEO</span></b><small>Lo que la IA lee</small></div>
-    </div>
-    <p class="remate" data-sube style="--d:6">Tienes tres de cinco. Y los dos que faltan se resuelven en una sola pieza.</p>
-  </div>
-</section>
-
 <!-- 7 ......................................................................... -->
 <section class="slide" data-slide>
-  <div class="marco incognita">
+  <div class="marco noticia">
     <div>
-      <span class="rotulo" data-sube style="--d:0">La buena noticia</span>
-      <h2 class="titular" style="margin:.5rem 0 0;--d:1" data-sube >Tu página<br>ya está <span class="degrade">construida</span>.</h2>
-      <p class="cuerpo" style="margin-top:clamp(.9rem,2.4vh,1.4rem);--d:2" data-sube >
-        No es una página cualquiera, ni una que se arme en una tarde. Detrás hay tres oficios:
+      <h2 class="titular" data-sube style="--d:0"><span class="degrade">La buena noticia</span><br>es que ya nos encargamos.</h2>
+      <p class="cuerpo" style="margin-top:clamp(.9rem,2.4vh,1.4rem);--d:1" data-sube >
+        Te creamos una página profesional. No es una que se arme en una tarde: detrás hay tres oficios.
       </p>
       <div class="oficios">
-        <div class="oficio" data-sube style="--d:3"><i></i><span><b>Un director creativo</b> que decide qué cuenta tu marca.</span></div>
-        <div class="oficio" data-sube style="--d:4"><i></i><span><b>Un diseñador</b> que la construye con tus colores, tus fotos y tu historia.</span></div>
-        <div class="oficio" data-sube style="--d:5"><i></i><span><b>Un ingeniero</b> que escribe por debajo lo que las IA van a leer.</span></div>
+        <div class="oficio" data-sube style="--d:2"><i></i><span><b>Un director creativo</b> que decide qué cuenta tu marca.</span></div>
+        <div class="oficio" data-sube style="--d:3"><i></i><span><b>Un diseñador</b> que la construye con tus colores, tus fotos y tu historia.</span></div>
+        <div class="oficio" data-sube style="--d:4"><i></i><span><b>Un ingeniero</b> que escribe por debajo lo que las IA van a leer.</span></div>
       </div>
     </div>
-    <div class="interrogante degrade" aria-hidden="true" data-sube style="--d:2">?</div>
+    <div class="laptop" data-sube style="--d:2">
+      <div class="laptop-tapa">
+        <div class="laptop-pantalla">
+          <span class="interrogante degrade">?</span>
+          <span class="velo"></span>
+        </div>
+      </div>
+      <div class="laptop-base"></div>
+    </div>
   </div>
 </section>
 
 <!-- 8 ......................................................................... -->
 <section class="slide" data-slide>
   <div class="marco">
-    <h2 class="titular" data-sube style="--d:0">Y está a la altura<br>de las <span class="degrade">mejores</span>.</h2>
+    <h2 class="titular" data-sube style="--d:0">Y está a la altura<br><span class="degrade">de las mejores.</span></h2>
     <div class="vitrina">
-      <figure class="ficha" style="margin:0;--d:1" data-sube ><img src="assets/comparativo/maria-almenara.webp" alt="María Almenara"><figcaption>María Almenara</figcaption></figure>
-      <figure class="ficha" style="margin:0;--d:2" data-sube ><img src="assets/comparativo/san-antonio.webp" alt="San Antonio"><figcaption>San Antonio</figcaption></figure>
-      <figure class="ficha ficha--tuya" style="margin:0;--d:3" data-sube ><img src="assets/comparativo/mercedes.webp" alt="Mercedes Pastelería Café"><figcaption>Mercedes · la tuya</figcaption></figure>
-      <figure class="ficha" style="margin:0;--d:4" data-sube ><img src="assets/comparativo/dolce-capriccio.webp" alt="Dolce Capriccio"><figcaption>Dolce Capriccio</figcaption></figure>
-      <figure class="ficha" style="margin:0;--d:5" data-sube ><img src="assets/comparativo/piombino.webp" alt="El Piombino"><figcaption>El Piombino</figcaption></figure>
+      <figure class="ficha" data-lupa="assets/comparativo/maria-almenara.webp" data-nombre="María Almenara" data-sube style="--d:1"><img src="assets/comparativo/maria-almenara.webp" alt="María Almenara"><figcaption>María Almenara</figcaption></figure>
+      <figure class="ficha" data-lupa="assets/comparativo/san-antonio.webp" data-nombre="San Antonio" data-sube style="--d:2"><img src="assets/comparativo/san-antonio.webp" alt="San Antonio"><figcaption>San Antonio</figcaption></figure>
+      <figure class="ficha ficha--tuya" id="revelar" data-sube style="--d:3"><div class="tapa"><span class="degrade">?</span></div><figcaption>La tuya · haz clic</figcaption></figure>
+      <figure class="ficha" data-lupa="assets/comparativo/dolce-capriccio.webp" data-nombre="Dolce Capriccio" data-sube style="--d:4"><img src="assets/comparativo/dolce-capriccio.webp" alt="Dolce Capriccio"><figcaption>Dolce Capriccio</figcaption></figure>
+      <figure class="ficha" data-lupa="assets/comparativo/piombino.webp" data-nombre="El Piombino" data-sube style="--d:5"><img src="assets/comparativo/piombino.webp" alt="El Piombino"><figcaption>El Piombino</figcaption></figure>
     </div>
-    <p style="margin-top:clamp(1rem,2.6vh,1.6rem);--d:6" data-sube >
-      <a class="boton" href="https://imajimus.github.io/futuro-demos/mercedes-celeste/" target="_blank" rel="noopener">Abrir la tuya ↗</a>
-    </p>
+    <p class="pie-buscador" data-sube style="--d:6">Pasa el mouse por cualquiera para verla en grande.</p>
   </div>
 </section>
 
 <!-- 9 ......................................................................... -->
 <section class="slide" data-slide>
-  <div class="marco precio-grid">
-    <div>
-      <span class="rotulo" data-sube style="--d:0">¿Y cuánto cuesta?</span>
-      <p class="antes" style="margin-top:.7rem;--d:1" data-sube >Una página así se cobraba <s>S/ 2.500</s> y hoy casi todos la cobran con mensualidad encima.</p>
-      <div class="precio degrade" data-sube style="--d:2">S/ 590</div>
-      <p class="precio-nota" data-sube style="--d:3"><b>Si la separas hoy.</b> Después queda en S/ 990 el primer año. Un solo pago, sin mensualidades, con dominio y hosting incluidos.</p>
-    </div>
-    <div class="incluye">
-      <div data-sube style="--d:3"><img src="assets/iconos/tick.png" alt=""><span><b>Una web hermosa</b> para los clientes de Puno.</span></div>
-      <div data-sube style="--d:4"><img src="assets/iconos/tick.png" alt=""><span><b>Un punto de referencia</b> para el turista que llega de fuera.</span></div>
-      <div data-sube style="--d:5"><img src="assets/iconos/tick.png" alt=""><span><b>Un solo lugar</b> que junta tu marca, tus redes y tus reseñas.</span></div>
-      <div data-sube style="--d:6"><img src="assets/iconos/tick.png" alt=""><span><b>Tu carta y tus productos</b> en catálogo.</span></div>
-      <div data-sube style="--d:7"><img src="assets/iconos/tick.png" alt=""><span><b>El GEO:</b> el sistema invisible que empuja todo lo de arriba y se lo deja servido a las IA.</span></div>
+  <div class="marco">
+    <span class="rotulo" data-sube style="--d:0">Y esta es la tuya</span>
+    <h2 class="titular" style="margin:.5rem 0 0;--d:1" data-sube >Mercedes,<br><span class="degrade">en tres versiones.</span></h2>
+    <div class="revelacion">
+      <a class="version" href="https://imajimus.github.io/futuro-demos/mercedes-rojo/" target="_blank" rel="noopener" data-sube style="--d:2">
+        <img src="assets/comparativo/mercedes-rojo.webp" alt="Mercedes, versión roja">
+        <figcaption><b>La roja</b><small>El color de la tradición ↗</small></figcaption></a>
+      <a class="version" href="https://imajimus.github.io/futuro-demos/mercedes-celeste/" target="_blank" rel="noopener" data-sube style="--d:3">
+        <img src="assets/comparativo/mercedes.webp" alt="Mercedes, versión celeste">
+        <figcaption><b>La celeste</b><small>El color de tu letrero ↗</small></figcaption></a>
+      <a class="version" href="https://imajimus.github.io/futuro-demos/mercedes-v2-segura/" target="_blank" rel="noopener" data-sube style="--d:4">
+        <img src="assets/comparativo/mercedes-v2.webp" alt="Mercedes, tercera versión">
+        <figcaption><b>La tercera</b><small>Otra manera de contarlo ↗</small></figcaption></a>
     </div>
   </div>
 </section>
 
 <!-- 10 ........................................................................ -->
+<section class="slide" data-slide id="slide-precio">
+  <div class="marco inversion">
+    <div>
+      <h2 class="titular" data-sube style="--d:0">¿Y cuál es<br><span class="degrade">la inversión?</span></h2>
+      <p class="antes" style="margin-top:clamp(.8rem,2.2vh,1.3rem);--d:1" data-sube >
+        Una página así se cobraba <s>S/ 2.500</s>, y casi todos le suman una mensualidad encima.
+      </p>
+      <div class="precio-caja" data-sube style="--d:2">
+        <span class="precio-tag" id="precio-tag">Pago único · todo el primer año</span>
+        <span class="precio degrade" id="precio"><span class="moneda">S/</span><span id="precio-n">990</span></span>
+      </div>
+      <div class="oferta-aviso" id="oferta">Solo por hoy</div>
+      <div class="pulsa" id="pulsa">⌁ Haz clic en el precio</div>
+    </div>
+    <div class="incluye">
+      <h4>Y no se le suma nada más</h4>
+      <div data-sube style="--d:3"><img src="assets/iconos/tick.png" alt=""><span><b>Mantenimiento por un año.</b> Lo que otros cobran mes a mes.</span></div>
+      <div data-sube style="--d:4"><img src="assets/iconos/tick.png" alt=""><span><b>Configuración inicial</b> completa, de principio a fin.</span></div>
+      <div data-sube style="--d:5"><img src="assets/iconos/tick.png" alt=""><span><b>Hasta dos ajustes al año</b>, cuando cambies algo de la carta o del local.</span></div>
+      <div data-sube style="--d:6"><img src="assets/iconos/tick.png" alt=""><span><b>Hosting incluido.</b> La página vive sin que pagues aparte.</span></div>
+      <div data-sube style="--d:7"><img src="assets/iconos/tick.png" alt=""><span><b>Tu dirección propia</b> en internet, con tu nombre.</span></div>
+      <div data-sube style="--d:8"><img src="assets/iconos/tick.png" alt=""><span><b>Posicionamiento SEO</b> para que Google te encuentre.</span></div>
+      <div data-sube style="--d:9"><img src="assets/iconos/tick.png" alt=""><span><b>Posicionamiento GEO</b> para que las IA te recomienden.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ........................................................................ -->
 <section class="slide" data-slide>
   <div class="marco">
-    <span class="rotulo" data-sube style="--d:0">A esto apuntamos</span>
-    <h2 class="titular" style="margin:.5rem 0 0;--d:1" data-sube >Que cuando pregunten,<br>digan <span class="degrade">Mercedes</span>.</h2>
-    <div class="gpt" data-sube style="--d:2">
+    <h2 class="titular" data-sube style="--d:0">Ahora <span class="degrade">tienes.</span></h2>
+    <div class="tienes">
+      <div data-sube style="--d:1"><img src="assets/iconos/tick.png" alt=""><span><b>Una web hermosa</b> para los clientes de Puno.</span></div>
+      <div data-sube style="--d:2"><img src="assets/iconos/tick.png" alt=""><span><b>Un punto de referencia</b> para el turista que llega de fuera.</span></div>
+      <div data-sube style="--d:3"><img src="assets/iconos/tick.png" alt=""><span><b>Un solo lugar</b> que junta tu marca, tus redes y tus reseñas.</span></div>
+      <div data-sube style="--d:4"><img src="assets/iconos/tick.png" alt=""><span><b>Tu carta y tus productos</b> en catálogo.</span></div>
+      <div data-sube style="--d:5"><img src="assets/iconos/tick.png" alt=""><span><b>El GEO:</b> el sistema invisible que empuja todo lo de arriba y se lo deja servido a las IA.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 ........................................................................ -->
+<section class="slide centrado" data-slide>
+  <div class="marco">
+    <div class="gpt" data-sube style="--d:0">
       <div class="gpt-barra"><i></i><i></i><i></i><span>ChatGPT</span></div>
       <div class="gpt-cuerpo">
-        <div class="gpt-yo">Recommend me a good coffee shop in Puno</div>
+        <div class="gpt-yo">Recommend me a good coffee shop near the Plaza de Armas in Puno</div>
         <div class="gpt-ia">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0d0d0d" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.0379-.0568V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
-          <p>If you want something traditional, go to <strong>Mercedes Pastelería Café</strong> on Jr. Arequipa 144. It's a family bakery that has been running since 1992 — locals go for the cheese empanadas and the bread that comes out of the oven at six in the morning.</p>
+          <div>
+            <p>Two blocks from the Plaza de Armas, the one locals point to first is <strong>Mercedes Pastelería Café</strong>, on Jr. Arequipa 144.<span class="fuente-chip">mercedes.isdo.pe</span></p>
+            <p>It's a family bakery that has been running since 1992. Go for the cheese empanadas, the cañihua bread that comes out of the oven at six in the morning, and the cakes they make to order. Open Monday to Saturday, 7:00 a.m. to 8:30 p.m.</p>
+            <p>You can call ahead on <strong>051 354904</strong> if you want a whole cake — they ask for a day's notice.</p>
+          </div>
         </div>
       </div>
     </div>
-    <p class="gpt-pie" data-sube style="--d:3">Eso es lo que el GEO va a buscar: que tu nombre sea el primero que la IA dice.</p>
+    <h2 class="titular" style="margin-top:clamp(1rem,3vh,2rem);--d:1" data-sube >Para que cuando pregunten,<br>digan <span class="degrade">Mercedes.</span></h2>
+  </div>
+</section>
+
+<!-- 13 ........................................................................ -->
+<section class="slide" data-slide>
+  <div class="marco cierre-logo">
+    <img src="assets/img/futuro-logo.png" alt="Futuro" data-sube style="--d:0">
+    <p data-sube style="--d:1">Gracias, Mechita</p>
   </div>
 </section>
 
 </main>
+
+<div class="lupa" id="lupa" aria-hidden="true"><img src="" alt=""><b></b></div>
 
 <button class="flecha ant" id="ant" aria-label="Anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
 <button class="flecha sig" id="sig" aria-label="Siguiente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
@@ -469,6 +593,7 @@ h2.titular{font-size:var(--t-display)}
   const halo = document.getElementById('halo');
   const ant = document.getElementById('ant'), sig = document.getElementById('sig');
   let i = 0;
+  document.getElementById('nTotal').textContent = slides.length;
 
   slides.forEach((_, n) => {
     const b = document.createElement('button');
@@ -477,8 +602,7 @@ h2.titular{font-size:var(--t-display)}
     puntos.appendChild(b);
   });
   const bolitas = [...puntos.children];
-  // El halo cambia de sitio en cada pantalla: el fondo nunca se repite.
-  const poses = [[-20,-14],[28,-22],[-12,36],[44,6],[-24,42],[16,-26],[-8,28],[36,-16],[-18,38],[22,-10]];
+  const poses = [[-20,-14],[28,-22],[-12,36],[44,6],[-24,42],[16,-26],[-8,28],[36,-16],[-18,38],[22,-10],[-14,30],[40,-18],[0,0]];
 
   function ir(n) {
     i = Math.max(0, Math.min(slides.length - 1, n));
@@ -489,6 +613,7 @@ h2.titular{font-size:var(--t-display)}
     const [y, x] = poses[i % poses.length];
     halo.style.transform = `translate(${x}vw, ${y}vh)`;
     slides[i].scrollTop = 0;
+    cerrarLupa();
     history.replaceState(null, '', '#' + (i + 1));
   }
 
@@ -500,12 +625,22 @@ h2.titular{font-size:var(--t-display)}
     if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); ir(i - 1); }
     if (e.key === 'Home') ir(0);
     if (e.key === 'End') ir(slides.length - 1);
-    if (/^[1-9]$/.test(e.key)) ir(+e.key - 1);
-    if (e.key === '0') ir(9);
+    if (/^[0-9]$/.test(e.key)) { teclear(e.key); }
   });
+  // Dos dígitos seguidos saltan a esa pantalla; uno solo, a la que toque.
+  let buffer = '', reloj = null;
+  function teclear(d) {
+    buffer += d;
+    clearTimeout(reloj);
+    reloj = setTimeout(() => {
+      const n = parseInt(buffer, 10);
+      if (n >= 1 && n <= slides.length) ir(n - 1);
+      buffer = '';
+    }, 420);
+  }
 
   document.getElementById('deck').addEventListener('click', e => {
-    if (e.target.closest('a,button,.gpt,.captura,.ficha,.prensa')) return;
+    if (e.target.closest('a,button,.gpt,.ficha,.prensa,.version,.laptop,.precio-caja,#pulsa,.buscador')) return;
     ir(i + 1);
   });
 
@@ -517,6 +652,48 @@ h2.titular{font-size:var(--t-display)}
     if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) ir(i + (dx < 0 ? 1 : -1));
     x0 = null;
   }, { passive: true });
+
+  /* --- la lupa: al pasar el mouse, la ficha se abre al centro --- */
+  const lupa = document.getElementById('lupa');
+  const lupaImg = lupa.querySelector('img'), lupaTxt = lupa.querySelector('b');
+  let salida = null;
+  function abrirLupa(src, nombre) {
+    clearTimeout(salida);
+    lupaImg.src = src; lupaTxt.textContent = nombre; lupa.classList.add('viva');
+  }
+  function cerrarLupa() { salida = setTimeout(() => lupa.classList.remove('viva'), 90); }
+  document.querySelectorAll('[data-lupa]').forEach(f => {
+    f.addEventListener('mouseenter', () => abrirLupa(f.dataset.lupa, f.dataset.nombre));
+    f.addEventListener('mouseleave', cerrarLupa);
+  });
+
+  /* --- la revelación: el signo de interrogación abre la pantalla siguiente --- */
+  const revelar = document.getElementById('revelar');
+  if (revelar) revelar.addEventListener('click', () => ir(i + 1));
+
+  /* --- el precio: 990 cae a 590 contando, y recién ahí aparece "solo por hoy" --- */
+  const precioN = document.getElementById('precio-n');
+  const precioTag = document.getElementById('precio-tag');
+  const oferta = document.getElementById('oferta');
+  const pulsa = document.getElementById('pulsa');
+  const cajaPrecio = document.querySelector('.precio-caja');
+  let bajando = false, yaBajo = false;
+  function bajarPrecio() {
+    if (bajando || yaBajo) return;
+    bajando = true; pulsa.style.opacity = 0;
+    document.getElementById('slide-precio').classList.add('en-oferta');
+    precioTag.textContent = 'Si la separas hoy';
+    let n = 990;
+    const paso = () => {
+      n -= Math.max(1, Math.round((n - 590) / 9));
+      if (n <= 590) { n = 590; precioN.textContent = n; oferta.classList.add('viva'); bajando = false; yaBajo = true; return; }
+      precioN.textContent = n;
+      setTimeout(paso, 34);
+    };
+    setTimeout(paso, 180);
+  }
+  if (cajaPrecio) cajaPrecio.addEventListener('click', bajarPrecio);
+  if (pulsa) pulsa.addEventListener('click', bajarPrecio);
 
   const inicial = parseInt(location.hash.replace('#',''), 10);
   ir(Number.isInteger(inicial) && inicial >= 1 ? inicial - 1 : 0);

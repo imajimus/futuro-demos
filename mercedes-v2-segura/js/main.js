@@ -1,4 +1,4 @@
-// Web pública Mercedes Pastelería (Plantilla Segura, heredada de Villa Mascota/Curantis):
+// Web pública Mercedes Pastelería (Plantilla Segura, heredada de Villa Mascota/la referencia aprobada):
 // nav, menú móvil, reveal, idioma, contacto desde config, formulario → WhatsApp y JSON-LD. Sin dependencias.
 import { HOSPITAL } from './config.js';
 import { EN, FRASES, IDIOMAS } from './i18n.js';
@@ -103,7 +103,7 @@ function iniciarNav() {
   const barra = $('.barra-sup');
   if (!nav) return;
   if (!barra || !('IntersectionObserver' in window)) {
-    const alScroll = () => nav.classList.toggle('nav--compacta', scrollY > 24);
+    const alScroll = () => nav.classList.toggle('nav--compacta', scrla referencia aprobada > 24);
     addEventListener('scroll', alScroll, { passive: true });
     return alScroll();
   }
@@ -294,5 +294,5 @@ function iniciar() {
 try { iniciar(); } catch (err) {
   // Si algo falla, nada queda oculto
   raiz.classList.remove('js');
-  console.error('[curantis]', err);
+  console.error('[web]', err);
 }

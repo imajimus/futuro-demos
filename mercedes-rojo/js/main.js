@@ -121,7 +121,7 @@
     }
 
     // 5b · botón subir visible solo tras el primer tramo
-    if (subir) subir.classList.toggle('visible', window.scrollY > alto * 0.6);
+    if (subir) subir.classList.toggle('visible', window.scrla referencia aprobada > alto * 0.6);
   }
 
   pintar();
