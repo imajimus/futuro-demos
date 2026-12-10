@@ -2,490 +2,451 @@
 <html lang="es-PE">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Para Mercedes Pastelería — lo que se suma a su página</title>
-<meta name="description" content="Presentación privada para Mercedes Pastelería Café, Puno: su página ya lista, el argumento GEO y lo que se puede sumar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Mechita — Mercedes Pastelería Café</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/favicon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Prompt:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<!-- ===========================================================================
+     PRESENTACIÓN PARA MECHITA — Mercedes Pastelería Café, Puno
+
+     QUÉ ES: siete pantallas de APOYO. Mechita es hija del padrino de Jim: hay
+     confianza, no hace falta convencer con párrafos. Jim habla; la pantalla
+     solo sostiene UNA idea por vez y una imagen. Por eso no hay un solo bloque
+     de texto largo en todo el archivo.
+
+     DIRECCIÓN DE ARTE (HiperArte):
+     · La paleta NO se eligió: es la de Futuro, medida de su propia web —
+       #010050 el navy de su logotipo, #f93e45 el coral de su acento y el
+       degradado #5d41f8 → #b85cac → #f93e45 de su marca. El único color
+       prestado es el #0092C7 de Mercedes, y aparece solo en la pantalla que
+       habla de SU página.
+     · Tipografía: Gloock para los titulares y Outfit para el texto, las dos
+       reales de Futuro, servidas desde este mismo archivo (sin CDN: en una
+       llamada no se depende del wifi).
+     · Los iconos 3D salen del banco del sistema en acabado "gradient", que es
+       el que coincide con el degradado de la marca.
+     · Grano por feTurbulence, nunca un fondo plano.
+
+     LEGIBILIDAD, que es lo que falló en la versión anterior: todo el texto es
+     blanco o lavanda claro sobre navy profundo. Blanco sobre #010050 da 17:1 y
+     el secundario #C9C6E8 da 9,8:1 — muy por encima del mínimo de 4,5:1.
+
+     CÓMO SE MANEJA: flechas ← →, barbara espaciadora, clic, o deslizar en el
+     celular. Los puntos de abajo saltan a cualquier pantalla.
+     =========================================================================== -->
 
 <style>
+@font-face{font-family:Gloock;src:url(assets/fonts/gloock-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Outfit;src:url(assets/fonts/outfit-300.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Outfit;src:url(assets/fonts/outfit-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Outfit;src:url(assets/fonts/outfit-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Outfit;src:url(assets/fonts/outfit-600.woff2) format('woff2');font-weight:600;font-display:swap}
+
 :root{
-  --color-primary:#1F9297;
-  --color-text:#146568;
-  --color-accent:#0A3638;
-  --color-paper:#F2F1F0;
-  --color-paper-2:#E8E5E1;
-  --color-ink-on-primary:#F2F1F0;
-  --google-yellow:#FBBC05;--google-red:#EA4335;--google-green:#34A853;--google-blue:#4285F4;
-  --font-display:'Suez One','Georgia',serif;
-  --font-ui:'Prompt','Helvetica Neue',sans-serif;
-  --font-body:'Roboto','Helvetica Neue',sans-serif;
-  --content-width:1100px;
-  --gutter:28px;
-  --ease:cubic-bezier(.23,1,.32,1);
+  color-scheme: dark;
+  --tinta:   #010050;   /* el navy del logotipo de Futuro */
+  --tinta-2: #0a0566;   /* un paso arriba, para superficies */
+  --papel:   #ffffff;
+  --humo:    #c9c6e8;   /* texto secundario: 9,8:1 sobre el navy */
+  --coral:   #f93e45;
+  --celeste: #0092c7;   /* el color de Mercedes, solo en su pantalla */
+  --grad: linear-gradient(118deg,#5d41f8 0%,#b85cac 52%,#f93e45 100%);
+  --curva: cubic-bezier(.23,1,.32,1);
+
+  /* La escala responde al ANCHO Y AL ALTO: en una laptop de 1280×720 el
+     titular encoge en vez de empujar el contenido fuera de la pantalla. */
+  --t-gigante: clamp(2.6rem, 1rem + 4.4vw + 2.2vh, 6.6rem);
+  --t-grande:  clamp(2rem,   .8rem + 3.2vw + 1.6vh, 4.4rem);
+  --t-medio:   clamp(1.15rem,.85rem + .9vw + .5vh, 1.9rem);
+  --t-base:    clamp(.95rem, .88rem + .3vw + .2vh, 1.15rem);
+  --t-micro:   clamp(.68rem, .64rem + .16vw, .82rem);
+  --borde: clamp(1.4rem, 4.2vw, 5.5rem);
 }
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;height:100%}
 body{
-  background:var(--color-paper);
-  color:var(--color-accent);
-  font-family:var(--font-body);
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  background:var(--tinta); color:var(--papel);
+  font-family:Outfit,'Helvetica Neue',Arial,sans-serif; font-weight:300;
+  -webkit-font-smoothing:antialiased; overflow:hidden; overscroll-behavior:none;
 }
-h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:400;color:var(--color-accent)}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;margin:0;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
 p{margin:0;line-height:1.55}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:var(--content-width);margin:0 auto;padding:0 var(--gutter)}
-.eyebrow{font-family:var(--font-ui);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;color:var(--color-primary)}
-.boton{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--font-ui);font-weight:600;font-size:.95rem;
-  background:var(--color-accent);color:var(--color-ink-on-primary);
-  padding:14px 26px;border-radius:999px;border:none;cursor:pointer;
-  transition:transform .25s var(--ease),background .25s var(--ease);
-}
-.boton:hover{background:var(--color-primary);transform:translateY(-2px)}
-.boton--ghost{background:transparent;color:var(--color-accent);border:1.5px solid var(--color-accent)}
-.boton--ghost:hover{background:var(--color-accent);color:var(--color-ink-on-primary)}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-/* ---- progreso fijo (para que Jim navegue en la llamada) ---- */
-#progreso{
-  position:fixed;top:0;left:0;right:0;z-index:40;
-  display:flex;justify-content:center;gap:0;
-  padding:14px var(--gutter) 10px;
-  background:linear-gradient(to bottom, rgba(242,241,240,.96), rgba(242,241,240,0));
-  pointer-events:none;
-}
-#progreso .pasos{display:flex;gap:18px;pointer-events:auto}
-#progreso button{
-  font-family:var(--font-ui);font-weight:600;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
-  background:none;border:none;color:var(--color-text);opacity:.45;cursor:pointer;padding:6px 2px;
-  border-bottom:2px solid transparent;transition:opacity .2s,border-color .2s;
-}
-#progreso button.activo{opacity:1;border-color:var(--color-primary)}
+/* --- textura: grano real, no un fondo plano (HiperArte §6) --- */
+.grano{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+/* el halo de marca, muy suave, detrás de todo */
+.halo{position:fixed;z-index:0;pointer-events:none;filter:blur(90px);opacity:.42;
+  width:min(70vw,780px);aspect-ratio:1;border-radius:50%;background:var(--grad);
+  top:-18vh;right:-14vw;transition:transform 1.2s var(--curva),opacity 1.2s var(--curva)}
 
-section{position:relative;width:100%}
-
-/* ---- HERO ---- */
-.hero{
-  min-height:100svh;min-height:100vh;
-  display:flex;flex-direction:column;
-  padding:84px var(--gutter) 34px;
-  background:
-    radial-gradient(circle at 18% 12%, rgba(31,146,151,.14), transparent 55%),
-    radial-gradient(circle at 82% 88%, rgba(10,54,56,.1), transparent 50%),
-    var(--color-paper);
+/* =================== LAS PANTALLAS =================== */
+#deck{position:relative;z-index:1;height:100svh;height:100vh}
+.slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--borde) + 3.2rem) var(--borde) calc(var(--borde) + 3.4rem);
+  opacity:0;pointer-events:none;transition:opacity .34s var(--curva);
+  overflow-y:auto;overscroll-behavior:contain;
 }
-.hero__top{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;max-width:var(--content-width);margin:0 auto;width:100%}
-.hero__kicker{font-family:var(--font-ui);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:var(--color-primary);margin-bottom:18px}
-.hero h1{
-  font-size:clamp(2.1rem, 1.1rem + 3.2vw + 2.2vh, 4.6rem);
-  line-height:1.04;letter-spacing:-.01em;
-}
-.hero h1 strong{color:var(--color-primary)}
-.hero__sub{
-  margin-top:22px;max-width:46ch;
-  font-family:var(--font-ui);font-size:clamp(1rem,.9rem + .4vw,1.2rem);color:var(--color-text);
-}
-.hero__bar{
-  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;
-  max-width:var(--content-width);margin:0 auto;width:100%;
-  border-top:1.5px solid rgba(10,54,56,.14);padding-top:18px;flex-wrap:wrap;
-}
-.hero__bar span{font-family:var(--font-ui);font-size:.82rem;color:var(--color-text)}
-.hero__scroll{display:flex;align-items:center;gap:8px;font-family:var(--font-ui);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-primary)}
-.hero__scroll .linea{width:1px;height:26px;background:var(--color-primary);animation:bajar 1.6s var(--ease) infinite}
-@keyframes bajar{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.01%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-/* ---- PASOS genéricos ---- */
-.paso{padding:120px var(--gutter) 90px}
-.paso__head{max-width:var(--content-width);margin:0 auto 46px}
-.paso__num{font-family:var(--font-display);font-size:1rem;color:var(--color-primary);margin-bottom:10px;display:block}
-.paso h2{font-size:clamp(1.9rem,1.3rem + 2vw,3.1rem);line-height:1.08;letter-spacing:-.01em}
-.paso__grid{max-width:var(--content-width);margin:0 auto;display:grid;gap:44px}
-
-/* PASO 1 — su página */
-.marco-browser{
-  border-radius:16px;overflow:hidden;background:#fff;
-  box-shadow:0 30px 60px -20px rgba(10,54,56,.35), 0 0 0 1px rgba(10,54,56,.08);
-}
-.marco-browser__topbar{
-  display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--color-paper-2);
-}
-.marco-browser__topbar i{width:10px;height:10px;border-radius:50%;background:rgba(10,54,56,.18)}
-.marco-browser__topbar span{
-  margin-left:10px;font-family:var(--font-ui);font-size:.72rem;color:var(--color-text);
-  background:#fff;padding:5px 14px;border-radius:999px;flex:1;max-width:320px;
-}
-.marco-browser__img{position:relative;aspect-ratio:16/10;overflow:hidden}
-.marco-browser__img img{width:100%;height:100%;object-fit:cover;display:block}
-.marco-browser__img::after{
-  content:"";position:absolute;inset:0;background:linear-gradient(to bottom, transparent 55%, rgba(10,54,56,.55) 100%);
-}
-.marco-browser__caption{position:absolute;left:20px;right:20px;bottom:16px;color:#fff;font-family:var(--font-ui);font-weight:600;font-size:.95rem}
-.paso1__copy{display:flex;flex-direction:column;gap:18px;justify-content:center}
-.paso1__copy p{font-size:1.08rem;color:var(--color-text);max-width:48ch}
-.paso1__check{display:flex;gap:10px;align-items:flex-start;font-family:var(--font-ui);font-size:.92rem;color:var(--color-accent)}
-.paso1__check svg{flex:none;margin-top:3px}
-
-/* PASO 2 — GEO, el chat */
-.paso--geo{background:var(--color-accent);color:var(--color-paper)}
-.paso--geo .paso__num{color:var(--google-green)}
-.paso--geo h2{color:var(--color-paper)}
-.paso--geo .paso__grid{grid-template-columns:1.1fr 1fr;align-items:center}
-.geo__texto p{color:#cfe4e3;font-size:1.05rem;max-width:46ch;margin-bottom:18px}
-.geo__texto strong{color:#fff}
-.chatmock{
-  background:#0e1f20;border-radius:20px;padding:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);
-  font-family:var(--font-ui);
-}
-.chatmock__bar{display:flex;align-items:center;gap:8px;margin-bottom:16px;opacity:.6}
-.chatmock__bar i{width:8px;height:8px;border-radius:50%;background:#2f4647}
-.bubble{border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:.92rem;line-height:1.45;max-width:88%}
-.bubble--user{background:#1c3334;color:#e8f3f2;margin-left:auto;border-bottom-right-radius:4px}
-.bubble--ai{background:#F2F1F0;color:#16302f;border-bottom-left-radius:4px}
-.bubble--ai b{color:var(--color-primary)}
-.bubble--ai .fuente{display:block;margin-top:8px;font-size:.76rem;color:#5c7c7a;border-top:1px solid rgba(20,101,104,.15);padding-top:8px}
-
-/* PASO 3 — lo que ya tiene */
-.activos__grid{grid-template-columns:repeat(3,1fr)}
-.activo{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px -14px rgba(10,54,56,.22)}
-.activo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.activo__cuerpo{padding:16px 18px 20px}
-.activo__cuerpo .num{font-family:var(--font-display);color:var(--color-primary);font-size:1.6rem;display:block;margin-bottom:4px}
-.activo__cuerpo p{font-family:var(--font-ui);font-size:.88rem;color:var(--color-text)}
-
-/* PASO 4 — lo que se suma */
-.sumar__grid{grid-template-columns:repeat(2,1fr)}
-.suma-card{
-  background:#fff;border-radius:18px;padding:26px 26px 24px;
-  border:1.5px solid rgba(10,54,56,.08);
-  display:flex;flex-direction:column;gap:10px;
-}
-.suma-card .tag{
-  font-family:var(--font-ui);font-weight:700;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--color-primary);background:rgba(31,146,151,.1);padding:5px 11px;border-radius:999px;width:fit-content;
-}
-.suma-card h3{font-family:var(--font-ui);font-weight:600;font-size:1.12rem;color:var(--color-accent)}
-.suma-card p{font-size:.94rem;color:var(--color-text)}
-.suma-card .fuente{font-family:var(--font-ui);font-size:.74rem;color:#7a9594}
-
-/* CIERRE */
-.cierre{background:var(--color-primary);color:#fff;padding:120px var(--gutter) 90px;text-align:center}
-.cierre h2{color:#fff;font-size:clamp(2rem,1.3rem + 2.4vw,3.6rem)}
-.cierre p{font-family:var(--font-ui);color:#e3f3f2;max-width:52ch;margin:18px auto 30px;font-size:1.05rem}
-.cierre .boton{background:var(--color-accent)}
-.cierre .boton:hover{background:#fff;color:var(--color-accent)}
-
-@media (max-width:760px){
-  .paso{padding:90px var(--gutter) 60px}
-  .paso1__grid,.paso--geo .paso__grid,.activos__grid,.sumar__grid{grid-template-columns:1fr !important}
-  #progreso .pasos{gap:10px;overflow-x:auto;max-width:92vw}
-  #progreso button{font-size:.62rem;white-space:nowrap}
+.slide.viva{opacity:1;pointer-events:auto}
+/* cada pieza entra escalonada, solo transform y opacidad */
+.slide [data-sube]{opacity:0;transform:translateY(16px);transition:opacity .5s var(--curva),transform .55s var(--curva);transition-delay:calc(var(--d,0) * 90ms)}
+.slide.viva [data-sube]{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .slide,[data-sube]{transition:none!important}
+  .slide [data-sube]{opacity:1;transform:none}
 }
 
-/* ---- LOS BLOQUES DEL SPEECH ---- */
-.paso--quien h2{max-width:22ch}
-.quien__grid{grid-template-columns:1.2fr .8fr;gap:34px}
-.quien__texto p{font-size:1.06rem;line-height:1.65;color:var(--neutral-300);margin-bottom:16px}
-.quien__texto strong{color:#fff}
-.quien__nota{background:rgba(255,255,255,.06);border-radius:18px;padding:24px 26px;align-self:start}
-.quien__nota-k{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:12px}
-.quien__nota p{font-size:.96rem;line-height:1.6;color:var(--neutral-300);margin-bottom:10px}
-.quien__nota strong{color:#fff}
-.porque__grid{grid-template-columns:repeat(3,1fr);gap:18px}
-.porque__card{background:rgba(255,255,255,.06);border-radius:18px;padding:26px 24px}
-.porque__card--fuerte{background:var(--color-primary);color:#fff}
-.porque__num{display:block;font-family:var(--font-display);font-size:1.6rem;opacity:.45;margin-bottom:10px}
-.porque__card h3{font-size:1.1rem;margin-bottom:10px}
-.porque__card p{font-size:.95rem;line-height:1.55;opacity:.85}
-.modelo__grid{grid-template-columns:1fr 1.15fr;gap:22px}
-.modelo__col{background:rgba(255,255,255,.06);border-radius:18px;padding:26px 28px}
-.modelo__col--si{background:var(--color-primary);color:#fff}
-.modelo__col h3{font-size:1.05rem;margin-bottom:16px}
-.modelo__lista{list-style:none;padding:0;margin:0;display:grid;gap:11px}
-.modelo__lista li{font-size:.97rem;line-height:1.5;padding-left:26px;position:relative}
-.modelo__lista li::before{content:"→";position:absolute;left:0;opacity:.7}
-.modelo__lista--no li{opacity:.65}
-.modelo__lista--no li::before{content:"×";opacity:.5}
-.modelo__cierre{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:1rem;line-height:1.55}
-.precio__grid{grid-template-columns:1fr 1fr 1.3fr;gap:18px;align-items:stretch}
-.precio__card{background:rgba(255,255,255,.06);border-radius:18px;padding:28px 26px;display:flex;flex-direction:column;gap:6px}
-.precio__card--alt{opacity:.9}
-.precio__k{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-.precio__tachado{text-decoration:line-through;opacity:.45;font-size:1.05rem}
-.precio__monto{font-family:var(--font-display);font-size:2.9rem;line-height:1;color:var(--color-primary)}
-.precio__nota{font-size:.82rem;opacity:.65;margin-top:4px}
-.precio__incluye{background:rgba(255,255,255,.06);border-radius:18px;padding:28px 26px}
-.precio__incluye h3{font-size:1.05rem;margin-bottom:14px}
-.precio__incluye ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
-.precio__incluye li{font-size:.95rem;line-height:1.5;padding-left:24px;position:relative;opacity:.88}
-.precio__incluye li::before{content:"✓";position:absolute;left:0;color:var(--color-primary)}
-.precio__pie{font-size:.84rem;line-height:1.5;opacity:.6}
-@media (max-width:900px){
-  .quien__grid,.porque__grid,.modelo__grid,.precio__grid{grid-template-columns:1fr}
+.rotulo{font-size:var(--t-micro);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--humo)}
+.rotulo b{color:var(--coral);font-weight:600}
+.lead{font-size:var(--t-medio);font-weight:300;color:var(--humo);max-width:34ch;line-height:1.45}
+.degrade{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.icono{width:clamp(74px,11vh,132px);height:auto;filter:drop-shadow(0 22px 42px rgba(0,0,0,.45))}
+
+/* --- 1 · el saludo --- */
+.saludo{align-items:flex-start;justify-content:center}
+.saludo h1{font-size:clamp(3.2rem,1rem + 7vw + 2vh,9rem);line-height:.94}
+.saludo .firma{display:flex;align-items:center;gap:.85rem;margin-top:clamp(1.6rem,5vh,3rem)}
+.saludo .firma img{width:clamp(96px,11vw,150px);opacity:.92}
+.saludo .firma span{font-size:var(--t-micro);letter-spacing:.18em;text-transform:uppercase;color:var(--humo);
+  padding-left:.9rem;border-left:1px solid rgba(201,198,232,.32)}
+
+/* --- 2 · la historia de Futuro: tres tiempos --- */
+.tiempos{display:grid;gap:clamp(.9rem,2.4vh,1.5rem);margin-top:clamp(1.4rem,4vh,2.4rem);max-width:760px}
+.tiempo{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:baseline;
+  padding-bottom:clamp(.8rem,2vh,1.2rem);border-bottom:1px solid rgba(201,198,232,.18)}
+.tiempo:last-child{border-bottom:0}
+.tiempo b{font-family:Gloock,serif;font-weight:400;font-size:var(--t-medio);color:var(--coral);min-width:1.4em}
+.tiempo span{font-size:var(--t-base);color:var(--humo)}
+.tiempo:last-child span{color:var(--papel)}
+
+/* --- 3 · la cifra --- */
+.cifra{display:inline-block;width:fit-content;font-family:Gloock,serif;font-size:clamp(5.5rem,3rem + 16vw + 4vh,21rem);line-height:.78;letter-spacing:-.045em}
+.cifra sup{font-size:.34em;vertical-align:super;letter-spacing:0}
+
+/* --- 4 · su página --- */
+.pagina{display:grid;grid-template-columns:1fr;gap:clamp(1.2rem,3.5vh,2.2rem);align-items:center}
+@media(min-width:900px){.pagina{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(2rem,4vw,4rem)}}
+.ventana{position:relative;border-radius:14px;overflow:hidden;background:#eeeeef;
+  box-shadow:0 36px 90px rgba(0,0,0,.52),0 0 0 1px rgba(255,255,255,.1);
+  max-height:min(62svh,620px)}
+.ventana-barra{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#dedde2}
+.ventana-barra i{width:9px;height:9px;border-radius:50%;background:#b9b7c2;display:block}
+.ventana-barra u{flex:1;margin-left:8px;height:17px;border-radius:30px;background:#eceaf0;text-decoration:none;
+  font-size:9.5px;color:#6e6b84;display:flex;align-items:center;padding:0 9px;font-family:Outfit,sans-serif;letter-spacing:.02em}
+.ventana-cuerpo{position:relative;overflow:hidden;height:min(54svh,540px)}
+.ventana-cuerpo img{width:100%;animation:recorre 26s var(--curva) infinite alternate}
+@keyframes recorre{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + min(54svh,540px)))}}
+@media (prefers-reduced-motion:reduce){.ventana-cuerpo img{animation:none}}
+.boton{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.5rem;border-radius:999px;
+  background:var(--papel);color:var(--tinta);font-weight:500;font-size:var(--t-base);
+  transition:transform .22s var(--curva),box-shadow .22s var(--curva)}
+.boton:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.boton--linea{background:transparent;color:var(--papel);box-shadow:inset 0 0 0 1px rgba(201,198,232,.45)}
+.boton--linea:hover{box-shadow:inset 0 0 0 1px var(--papel)}
+.datos{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.dato{font-size:var(--t-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--humo);
+  padding:.42rem .8rem;border-radius:999px;background:rgba(255,255,255,.07)}
+.dato--celeste{color:#8fd8f5;background:rgba(0,146,199,.18)}
+
+/* --- 5 · los estudios --- */
+.estudios{display:grid;gap:.6rem;margin-top:clamp(1rem,3vh,1.8rem)}
+@media(min-width:860px){.estudios{grid-template-columns:1fr 1fr;gap:.65rem .9rem}}
+.estudio{display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center;
+  padding:.78rem .95rem;border-radius:11px;background:rgba(255,255,255,.055);
+  transition:background .2s var(--curva),transform .2s var(--curva)}
+.estudio:hover{background:rgba(255,255,255,.11);transform:translateY(-2px)}
+.estudio em{font-family:Gloock,serif;font-style:normal;font-size:clamp(1.15rem,1.5vw + .5vh,1.65rem);
+  line-height:1;color:var(--papel);min-width:3.1em;text-align:right}
+.estudio i{font-style:normal;display:block}
+.estudio i b{display:block;font-weight:500;font-size:var(--t-base);color:var(--papel);line-height:1.3}
+.estudio i small{display:block;font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;color:var(--humo);margin-top:.18rem}
+.estudio span{color:var(--humo);font-size:1.1rem;opacity:.6}
+.pie-nota{margin-top:clamp(.8rem,2.4vh,1.4rem);font-size:var(--t-micro);color:var(--humo);opacity:.72;letter-spacing:.04em}
+
+/* --- 6 · por qué tú --- */
+.respaldo{display:flex;flex-wrap:wrap;gap:clamp(1.4rem,4vw,3.4rem);margin:clamp(1.4rem,4vh,2.6rem) 0}
+.respaldo div b{display:block;font-family:Gloock,serif;font-weight:400;font-size:clamp(2.1rem,1rem + 3.4vw + 1vh,4.2rem);line-height:1}
+.respaldo div span{display:block;font-size:var(--t-micro);letter-spacing:.16em;text-transform:uppercase;color:var(--humo);margin-top:.35rem}
+.remate{font-size:var(--t-medio);font-weight:300;max-width:38ch;line-height:1.4}
+.remate b{font-weight:500;color:var(--papel)}
+
+/* --- 7 · la inversión --- */
+.precio-fila{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:clamp(1rem,3vh,1.8rem) 0 .4rem}
+.precio{font-family:Gloock,serif;font-size:clamp(3.4rem,1.5rem + 7vw + 2vh,8rem);line-height:.9;letter-spacing:-.03em}
+.precio-antes{font-size:var(--t-medio);color:var(--humo);text-decoration:line-through;text-decoration-thickness:1px;opacity:.75}
+.incluye{display:grid;gap:.6rem;margin-top:clamp(1.2rem,3.4vh,2rem);max-width:600px}
+.incluye div{display:grid;grid-template-columns:auto 1fr;gap:.75rem;align-items:center;font-size:var(--t-base);color:var(--humo)}
+.incluye img{width:19px;height:19px}
+.incluye b{color:var(--papel);font-weight:500}
+
+/* --- la firma de la primera pantalla --- */
+.saludo .firma-nombre{font-family:Gloock,serif;font-size:var(--t-medio);letter-spacing:0;text-transform:none;color:var(--papel)}
+
+/* --- la ventana solo se desplaza cuando SU pantalla esta al aire:
+       si no, Jim llega a la cuarta y la encuentra a mitad de camino --- */
+.ventana-cuerpo img{animation-play-state:paused}
+.slide.viva .ventana-cuerpo img{animation-play-state:running}
+
+/* ===========================================================================
+   QUE TODO ENTRE SIN SCROLL — medido en 1440x900, 1366x768, 1280x720 y 390x844.
+   Las laptops de 720 y 768 de alto son las que delatan: ahi el texto no puede
+   crecer igual que en una pantalla grande.
+   =========================================================================== */
+@media (max-height: 850px){
+  :root{--t-grande:clamp(1.8rem,.7rem + 2.8vw + 1.2vh,3.4rem);--t-medio:clamp(1rem,.8rem + .7vw + .4vh,1.45rem)}
+  .slide{padding-top:calc(var(--borde) + 2.4rem);padding-bottom:calc(var(--borde) + 2.6rem)}
+  .respaldo{gap:clamp(1.1rem,3.4vw,2.4rem);margin:clamp(.9rem,2.4vh,1.6rem) 0}
+  .respaldo div b{font-size:clamp(1.8rem,.8rem + 2.6vw,3rem)}
+  .remate{font-size:clamp(1rem,.85rem + .55vw,1.3rem)}
+  .tiempos{gap:.7rem}
+  .icono{width:clamp(56px,8.5vh,88px)}
+}
+@media (max-height: 760px){
+  .slide{padding-top:calc(var(--borde) + 2rem);padding-bottom:calc(var(--borde) + 2.2rem)}
+  .respaldo{margin:.8rem 0}
+  .saludo .firma{margin-top:1.2rem}
+}
+/* --- celular: la ventana del navegador se achica y las fichas se aprietan --- */
+@media (max-width: 760px){
+  .ventana{max-height:38svh}
+  .ventana-cuerpo{height:min(32svh,300px)}
+  @keyframes recorre{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + min(32svh,300px)))}}
+  .estudio{padding:.6rem .75rem;gap:.7rem}
+  .estudio em{font-size:1.1rem;min-width:2.9em}
+  .estudio i b{font-size:.88rem;line-height:1.25}
+  .estudios{gap:.45rem}
+  .pie-nota{margin-top:.8rem}
 }
 
+/* =================== EL MANDO =================== */
+.hud{position:fixed;z-index:50;left:var(--borde);right:var(--borde);top:clamp(1rem,2.6vh,1.6rem);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;pointer-events:none}
+.hud img{width:clamp(74px,8vw,104px);opacity:.75;pointer-events:auto}
+.hud .cuenta{font-size:var(--t-micro);letter-spacing:.22em;color:var(--humo);font-variant-numeric:tabular-nums}
+.puntos{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:clamp(1rem,3vh,2rem);
+  display:flex;gap:.55rem;padding:.5rem .75rem;border-radius:999px;background:rgba(255,255,255,.07);
+  backdrop-filter:blur(8px)}
+.puntos button{width:8px;height:8px;border-radius:50%;background:rgba(201,198,232,.4);
+  transition:background .2s var(--curva),transform .2s var(--curva)}
+.puntos button:hover{background:rgba(255,255,255,.75)}
+.puntos button[aria-current="true"]{background:var(--coral);transform:scale(1.35)}
+.flecha{position:fixed;z-index:50;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--humo);
+  transition:background .2s var(--curva),color .2s var(--curva),opacity .2s}
+.flecha:hover{background:rgba(255,255,255,.17);color:var(--papel)}
+.flecha[disabled]{opacity:.16;pointer-events:none}
+.flecha.ant{left:clamp(.5rem,1.6vw,1.4rem)}
+.flecha.sig{right:clamp(.5rem,1.6vw,1.4rem)}
+@media(max-width:700px){.flecha{display:none}}
 </style>
 </head>
 <body>
 
-<nav id="progreso"><div class="pasos">
-  <button data-target="#hero" class="activo">Inicio</button>
-  <button data-target="#paso0">Quién le escribe</button>
-  <button data-target="#paso0b">Por qué usted</button>
-  <button data-target="#paso1">Su página</button>
-  <button data-target="#paso2">El argumento GEO</button>
-  <button data-target="#paso3">A su favor</button>
-  <button data-target="#paso4">Lo que se suma</button>
-  <button data-target="#paso5">Cómo trabajamos</button>
-  <button data-target="#paso6">Inversión</button>
-  <button data-target="#cierre">Cierre</button>
-</div></nav>
+<div class="halo" id="halo"></div>
+<div class="grano" aria-hidden="true"></div>
 
-<section class="hero" id="hero">
-  <div class="hero__top">
-    <span class="hero__kicker">muestra privada · preparado para Mercedes Pastelería</span>
-    <h1>Su página ya está lista.<br>Esto es lo que <strong>se le suma</strong>.</h1>
-    <p class="hero__sub">34 años horneando en Puno son un activo que hoy casi nadie más tiene. Lo que falta es que la inteligencia artificial que ya usan los turistas pueda leerlo y recomendarlo.</p>
-  </div>
-  <div class="hero__bar">
-    <span>Jr. Arequipa 144, Puno · desde 1992</span>
-    <span class="hero__scroll">Siga el recorrido<span class="linea"></span></span>
-  </div>
-</section>
+<header class="hud">
+  <img src="assets/img/futuro-logo.png" alt="Futuro">
+  <span class="cuenta"><b id="nActual">1</b> / 7</span>
+</header>
 
-<section class="paso paso--quien" id="paso0">
-  <div class="paso__head">
-    <span class="paso__num">Quién le escribe</span>
-    <h2>Soy Jim. Tuve Futuro hace años y ayudamos a mucha gente.</h2>
-  </div>
-  <div class="paso__grid quien__grid">
-    <div class="quien__texto">
-      <p>Hoy estoy metido de lleno en tecnología, con proyectos propios y con mi familia. Y en ese camino aprendí algo que va <strong>mucho más allá de la estética</strong>: el posicionamiento y hacia dónde van las búsquedas.</p>
-      <p>Soy director creativo. Llevo <strong>15 años en publicidad creando marcas</strong>. Eso, junto con el lado tecnológico, es lo que nos permite hacer esto rápido y bien.</p>
-    </div>
-    <div class="quien__nota">
-      <span class="quien__nota-k">Antes de escribirle</span>
-      <p>Leímos <strong>todas sus reseñas</strong>, vimos sus redes, sus videos, sus clientes y su historia. Nos empapamos de sus colores y de cómo habla.</p>
-      <p>Recién con eso en la mano hicimos <strong>dos propuestas</strong> y una recomendación.</p>
-    </div>
-  </div>
-</section>
+<main id="deck">
 
-<section class="paso paso--porque" id="paso0b">
-  <div class="paso__head">
-    <span class="paso__num">Por qué usted</span>
-    <h2>El 99% de los negocios no está listo para el cambio que ya empezó.</h2>
-  </div>
-  <div class="paso__grid porque__grid">
-    <div class="porque__card">
-      <span class="porque__num">01</span>
-      <h3>Armamos un equipo de tres</h3>
-      <p>Al ver el hueco, volví a armar equipo. Somos pocos y es a propósito.</p>
+  <!-- 1 · HOLA, MECHITA ................................................... -->
+  <section class="slide saludo" data-slide>
+    <img class="icono" src="assets/iconos/chat-bubble.png" alt="" data-sube style="--d:0">
+    <h1 data-sube style="--d:1">Hola,<br><span class="degrade">Mechita.</span></h1>
+    <div class="firma" data-sube style="--d:3">
+      <span class="firma-nombre">Jim Pino</span>
+      <span>Futuro · diciembre 2026</span>
     </div>
-    <div class="porque__card">
-      <span class="porque__num">02</span>
-      <h3>Elegimos dos o tres negocios por día</h3>
-      <p>Solo negocios a los que ya les va muy bien en reseñas. No trabajamos con cualquiera.</p>
-    </div>
-    <div class="porque__card porque__card--fuerte">
-      <span class="porque__num">03</span>
-      <h3>Y ahí está la paradoja</h3>
-      <p><strong>Precisamente porque les va bien</strong> están desaprovechando su mayor potencial: no estar posicionados en los modelos de IA.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="paso" id="paso1">
-  <div class="paso__head">
-    <span class="paso__num">Paso 1</span>
-    <h2>Su página, ya construida</h2>
-  </div>
-  <div class="paso__grid paso1__grid" style="grid-template-columns:1.15fr .85fr">
-    <a class="marco-browser" href="https://imajimus.github.io/futuro-demos/mercedes/" target="_blank" rel="noopener">
-      <div class="marco-browser__topbar">
-        <i></i><i></i><i></i>
-        <span>imajimus.github.io/futuro-demos/mercedes</span>
+  <!-- 2 · ¿QUÉ PASÓ CON FUTURO? .......................................... -->
+  <section class="slide" data-slide>
+    <img class="icono" src="assets/iconos/camera.png" alt="" data-sube style="--d:0">
+    <h2 style="font-size:var(--t-grande);margin-top:clamp(1rem,3vh,1.8rem)" data-sube>¿Qué pasó con<br><span class="degrade">Futuro</span>?</h2>
+    <div class="tiempos">
+      <div class="tiempo" data-sube style="--d:2"><b>01</b><span>Nació poco antes de la pandemia. Marca, campañas, diseño.</span></div>
+      <div class="tiempo" data-sube style="--d:3"><b>02</b><span>Se detuvo. La vida se puso en otra cosa.</span></div>
+      <div class="tiempo" data-sube style="--d:4"><b>03</b><span>Lo reactivé a mediados de este año, con otra cabeza y otras herramientas.</span></div>
+    </div>
+    <p style="margin-top:clamp(1.2rem,3.4vh,2rem);--d:5" data-sube >
+      <a class="boton boton--linea" href="https://www.instagram.com/futuro.ad/" target="_blank" rel="noopener">Ver el Instagram de Futuro ↗</a>
+    </p>
+  </section>
+
+  <!-- 3 · EL CAMBIO YA EMPEZÓ ............................................ -->
+  <section class="slide" data-slide>
+    <span class="rotulo" data-sube style="--d:0">El cambio ya empezó</span>
+    <div class="cifra degrade" data-sube style="--d:1">99<sup>%</sup></div>
+    <p class="lead" style="margin-top:clamp(.8rem,2.6vh,1.6rem);max-width:30ch;--d:2" data-sube >
+      de los negocios todavía no está listo para cómo la gente va a buscar de acá en adelante.
+    </p>
+  </section>
+
+  <!-- 4 · TU PÁGINA YA ESTÁ CONSTRUIDA ................................... -->
+  <section class="slide" data-slide>
+    <div class="pagina">
+      <div>
+        <span class="rotulo" data-sube style="--d:0">Lo primero</span>
+        <h2 style="font-size:var(--t-grande);margin:.6rem 0 .9rem;--d:1" data-sube >Tu página<br>ya está <span class="degrade">construida</span>.</h2>
+        <p class="lead" data-sube style="--d:2">No es una propuesta. Está hecha, con tus productos, tus precios y tus reseñas.</p>
+        <div class="datos" data-sube style="--d:3">
+          <span class="dato dato--celeste">Jr. Arequipa 144</span>
+          <span class="dato">Desde 1992</span>
+          <span class="dato">Carta y precios</span>
+        </div>
+        <p style="margin-top:clamp(1.1rem,3vh,1.8rem);--d:4" data-sube >
+          <a class="boton" href="https://imajimus.github.io/futuro-demos/mercedes-celeste/" target="_blank" rel="noopener">Abrirla ahora ↗</a>
+        </p>
       </div>
-      <div class="marco-browser__img">
-        <img src="../mercedes/assets/img/hero-torta.jpg" alt="Torta artesanal de Mercedes Pastelería Café, Puno" loading="lazy">
-        <span class="marco-browser__caption">La pastelería más querida de Puno</span>
-      </div>
-    </a>
-    <div class="paso1__copy">
-      <p>Esto es lo primero que va a ver cualquiera que la busque desde hoy: su historia, su carta, sus reseñas y su ubicación, todo en un solo lugar, en su propio dominio.</p>
-      <div class="paso1__check"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#1F9297"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Con sus 34 años, su dirección y su horario, en el formato que una IA puede leer.</span></div>
-      <div class="paso1__check"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#1F9297"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Su carta completa: empanadas de queso, pan artesanal y tortas.</span></div>
-      <div class="paso1__check"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#1F9297"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lista desde hoy. No se construye después de decir que sí: ya está hecha.</span></div>
-      <a href="https://imajimus.github.io/futuro-demos/mercedes/" target="_blank" rel="noopener" class="boton boton--ghost" style="margin-top:10px;width:fit-content">Ver la página completa ↗</a>
-    </div>
-  </div>
-</section>
-
-<section class="paso paso--geo" id="paso2">
-  <div class="paso__head">
-    <span class="paso__num">Paso 2</span>
-    <h2>El argumento que de verdad importa: GEO</h2>
-  </div>
-  <div class="paso__grid">
-    <div class="geo__texto">
-      <p>Hoy mucha gente ya no busca en Google. Le pregunta directo a la inteligencia artificial del celular. Y la IA recomienda lo que puede <strong>leer</strong>: entra a las páginas web, las lee en segundos y de ahí saca a quién recomendar.</p>
-      <p>A eso se le llama <strong>GEO</strong>, la evolución del SEO: dejar la información escrita para que la lean las IA, no solo las personas.</p>
-      <p>Y eso es justo lo que llama la atención de Mercedes: la parte difícil ya la tiene hecha. <strong>34 años, la misma receta, el mismo local.</strong> Lo que faltaba era la página ordenada para que la IA la pueda recomendar — y esa parte ya está resuelta.</p>
-    </div>
-    <div class="chatmock">
-      <div class="chatmock__bar"><i></i><i></i><i></i></div>
-      <div class="bubble bubble--user">voy a Puno este fin de semana, ¿dónde puedo tomar un buen café y algo dulce cerca de la plaza?</div>
-      <div class="bubble bubble--ai">Cerca de la Plaza de Armas, te recomiendo <b>Mercedes Pastelería Café</b> (Jr. Arequipa 144). Abre desde 1992 y es conocida por sus empanadas de queso y sus tortas artesanales — un clásico de la ciudad.
-        <span class="fuente">Fuente: mercedespasteleria.pe · horario y carta verificados</span>
+      <div class="ventana" data-sube style="--d:2">
+        <div class="ventana-barra"><i></i><i></i><i></i><u>mercedes.isdo.pe</u></div>
+        <div class="ventana-cuerpo"><img id="shotMercedes" src="assets/img/mercedes-pagina.webp" alt="La página de Mercedes Pastelería Café"></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="paso" id="paso3">
-  <div class="paso__head">
-    <span class="paso__num">Paso 3</span>
-    <h2>Lo que ya tiene a su favor</h2>
-  </div>
-  <div class="paso__grid activos__grid">
-    <div class="activo">
-      <img src="../mercedes/assets/img/local-interior.jpg" alt="Interior del local de Mercedes Pastelería" loading="lazy">
-      <div class="activo__cuerpo"><span class="num">34</span><p>años en el mismo local de Jr. Arequipa 144 — la confianza que no se compra.</p></div>
+  <!-- 5 · GEO ............................................................ -->
+  <section class="slide" data-slide>
+    <div style="display:flex;align-items:center;gap:1rem;--d:0" data-sube >
+      <img class="icono" style="width:clamp(46px,6.5vh,74px)" src="assets/iconos/zoom.png" alt="">
+      <div>
+        <span class="rotulo">Por qué ahora</span>
+        <h2 style="font-size:var(--t-medio);line-height:1.15;margin-top:.25rem">La gente ya no busca.<br>Le <span class="degrade">pregunta</span> a una IA.</h2>
+      </div>
     </div>
-    <div class="activo">
-      <img src="../mercedes/assets/img/review-2.jpg" alt="Reseña real de un cliente de Mercedes" loading="lazy">
-      <div class="activo__cuerpo"><span class="num">★★★★★</span><p>reseñas reales de familias de Puno, acumuladas sin pedirlas nunca.</p></div>
+    <div class="estudios">
+      <a class="estudio" href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" target="_blank" rel="noopener" data-sube style="--d:1">
+        <em>8%</em><i><b>Si aparece un resumen de IA, casi nadie entra a una web</b><small>Pew Research · jul 2025</small></i><span>↗</span></a>
+      <a class="estudio" href="https://ahrefs.com/blog/ai-overviews-reduce-clicks/" target="_blank" rel="noopener" data-sube style="--d:2">
+        <em>-34%</em><i><b>Caída de clics del primer resultado de Google</b><small>Ahrefs · 300.000 búsquedas · abr 2025</small></i><span>↗</span></a>
+      <a class="estudio" href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/" target="_blank" rel="noopener" data-sube style="--d:3">
+        <em>-58%</em><i><b>Diez meses después, la misma medición empeoró</b><small>Ahrefs · feb 2026</small></i><span>↗</span></a>
+      <a class="estudio" href="https://aisearch.similarweb.com/blog/ai-referral-traffic-by-industry/" target="_blank" rel="noopener" data-sube style="--d:4">
+        <em>+117%</em><i><b>Las visitas que manda la IA se duplicaron en un año</b><small>Similarweb · set 2026</small></i><span>↗</span></a>
+      <a class="estudio" href="https://www.semrush.com/blog/ai-tools-the-modern-buyer-journey-study/" target="_blank" rel="noopener" data-sube style="--d:5">
+        <em>43%</em><i><b>Descubrió una marca nueva a través de una IA</b><small>Semrush · mar 2026</small></i><span>↗</span></a>
+      <a class="estudio" href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener" data-sube style="--d:6">
+        <em>+40%</em><i><b>Se puede trabajar para que la IA te recomiende: eso es GEO</b><small>Paper original, KDD 2024</small></i><span>↗</span></a>
     </div>
-    <div class="activo">
-      <img src="../mercedes/assets/img/panel-tortas.jpg" alt="Tortas artesanales de Mercedes" loading="lazy">
-      <div class="activo__cuerpo"><span class="num">1</span><p>receta familiar, sin cambios desde 1992 — lo que hoy se llama "autenticidad".</p></div>
-    </div>
-  </div>
-</section>
+    <p class="pie-nota" data-sube style="--d:7">Cada dato abre su fuente original. Puedes revisarlos ahora mismo.</p>
+  </section>
 
-<section class="paso" id="paso4">
-  <div class="paso__head">
-    <span class="paso__num">Paso 4</span>
-    <h2>Lo que se le puede sumar</h2>
-  </div>
-  <div class="paso__grid sumar__grid" id="sumarGrid">
-    <div class="suma-card">
-      <span class="tag">Google</span>
-      <h3>Su perfil de Google, no solo la web</h3>
-      <p>Las fotos y la categoría de su ficha de Google pesan más en las recomendaciones locales que casi cualquier otra cosa: negocios con muchas fotos reciben muchas más llamadas y solicitudes de cómo llegar que el promedio.</p>
-      <span class="fuente">Fuente: BrightLocal, estudio de factores de ranking local 2026.</span>
+  <!-- 6 · POR QUÉ TÚ ..................................................... -->
+  <section class="slide" data-slide>
+    <img class="icono" style="width:clamp(52px,7.5vh,92px);--d:0" src="assets/iconos/target.png" alt="" data-sube >
+    <h2 style="font-size:var(--t-grande);margin-top:clamp(.9rem,2.6vh,1.6rem);--d:1" data-sube >Tú ya tienes<br>lo <span class="degrade">difícil</span>.</h2>
+    <div class="respaldo">
+      <div data-sube style="--d:2"><b>34</b><span>años de historia</span></div>
+      <div data-sube style="--d:3"><b>182</b><span>reseñas en Google</span></div>
+      <div data-sube style="--d:4"><b>4</b><span>de 5 en calificación</span></div>
     </div>
-    <div class="suma-card">
-      <span class="tag">Reseñas</span>
-      <h3>TripAdvisor y Google, completos</h3>
-      <p>Las mismas IA que hoy recomiendan negocios compran directo los datos de Yelp y TripAdvisor. Tener esas fichas completas y las reseñas respondidas pesa tanto como la web misma.</p>
-      <span class="fuente">Fuente: acuerdos oficiales OpenAI–Yelp y TripAdvisor–Perplexity, 2026.</span>
-    </div>
-    <div class="suma-card">
-      <span class="tag">Pedidos</span>
-      <h3>Catálogo de WhatsApp para tortas</h3>
-      <p>Un catálogo simple — foto, precio, "pedir por WhatsApp" — para tortas de cumpleaños y pedidos especiales, en el canal que sus clientes ya usan para todo lo demás.</p>
-      <span class="fuente">Fuente: Meta, anuncio oficial de catálogos de WhatsApp Business, 2026.</span>
-    </div>
-    <div class="suma-card">
-      <span class="tag">Turistas</span>
-      <h3>Carta en inglés, legible como texto</h3>
-      <p>No es solo la traducción: un menú descriptivo (no una foto ni un PDF) vende más por sí solo, y es lo único que una inteligencia artificial puede leer para recomendarla a un turista que preguntó en inglés.</p>
-      <span class="fuente">Fuente: estudio Cornell sobre redacción de menús (dirección confirmada; la cifra exacta de inglés no tiene estudio propio).</span>
-    </div>
-  </div>
-</section>
+    <p class="remate" data-sube style="--d:5">Eso es lo que una IA entiende como <b>respaldo</b>. Un negocio sin historia ni recomendaciones no gana nada con esto. <b>Uno como el tuyo, sí.</b></p>
+    <p class="lead" style="margin-top:clamp(.9rem,2.6vh,1.5rem);max-width:40ch;opacity:.86;--d:6" data-sube >Por eso trabajo con pocos a la vez: solo donde de verdad puedo mover la aguja.</p>
+  </section>
 
-<section class="paso paso--modelo" id="paso5">
-  <div class="paso__head">
-    <span class="paso__num">Cómo trabajamos</span>
-    <h2>Al revés: primero el valor, después la conversación.</h2>
-  </div>
-  <div class="paso__grid modelo__grid">
-    <div class="modelo__col">
-      <h3>Lo que se evita</h3>
-      <ul class="modelo__lista modelo__lista--no">
-        <li>Decidir que hay que hacerlo y no saber por dónde</li>
-        <li>Buscar personal y acertar con el correcto</li>
-        <li>Explicarle su visión y esperar a que entienda el negocio</li>
-        <li>Semanas, a veces meses, hasta ver algo</li>
-      </ul>
+  <!-- 7 · LA INVERSIÓN ................................................... -->
+  <section class="slide" data-slide>
+    <img class="icono" style="width:clamp(52px,7.5vh,92px);--d:0" src="assets/iconos/money.png" alt="" data-sube >
+    <span class="rotulo" style="margin-top:clamp(.8rem,2.4vh,1.4rem);--d:1" data-sube >La inversión · primer año</span>
+    <div class="precio-fila">
+      <span class="precio degrade" data-sube style="--d:2">S/ 590</span>
+      <span class="precio-antes" data-sube style="--d:3">S/ 700</span>
     </div>
-    <div class="modelo__col modelo__col--si">
-      <h3>Lo que hacemos</h3>
-      <ul class="modelo__lista">
-        <li>Hacemos el trabajo <strong>antes</strong> de hablar de dinero</li>
-        <li>Alto impacto, alta velocidad: usted lo recibe hecho</li>
-        <li>Sin pago mensual: es un pago y se olvida</li>
-        <li>4 de cada 5 negocios se quedan con nosotros</li>
-      </ul>
-      <p class="modelo__cierre">Hoy el valor real está en el <strong>tiempo</strong>. Un proyecto de dos meses para llegar al 100% vale menos que recibirlo al 98% <strong>hoy mismo</strong>.</p>
+    <div class="incluye">
+      <div data-sube style="--d:4"><img src="assets/iconos/tick.png" alt=""><span><b>Dominio y hosting incluidos.</b> No pagas nada aparte.</span></div>
+      <div data-sube style="--d:5"><img src="assets/iconos/tick.png" alt=""><span><b>S/ 100 por cada año adicional</b>, si lo reservas en el momento. Hasta tres años.</span></div>
+      <div data-sube style="--d:6"><img src="assets/iconos/tick.png" alt=""><span><b>Un pago.</b> Sin mensualidades.</span></div>
     </div>
-  </div>
-</section>
+    <p style="margin-top:clamp(1.2rem,3.2vh,2rem);--d:7" data-sube >
+      <a class="boton" href="https://imajimus.github.io/futuro-demos/mercedes-celeste/" target="_blank" rel="noopener">Ver la página otra vez ↗</a>
+    </p>
+  </section>
 
-<section class="paso paso--precio" id="paso6">
-  <div class="paso__head">
-    <span class="paso__num">La inversión</span>
-    <h2>Un pago. Sin mensualidades.</h2>
-  </div>
-  <div class="paso__grid precio__grid">
-    <div class="precio__card">
-      <span class="precio__k">1 año</span>
-      <span class="precio__tachado">S/ 700</span>
-      <span class="precio__monto">S/ 590</span>
-      <span class="precio__nota">confirmando hoy</span>
-    </div>
-    <div class="precio__card precio__card--alt">
-      <span class="precio__k">Cada año adicional</span>
-      <span class="precio__tachado">S/ 200</span>
-      <span class="precio__monto">S/ 100</span>
-      <span class="precio__nota">reservando en el momento · hasta 3 años</span>
-    </div>
-    <div class="precio__incluye">
-      <h3>Qué incluye</h3>
-      <ul>
-        <li>Dominio propio y hosting, todo el periodo</li>
-        <li>Su página publicada y posicionada para los modelos de IA</li>
-        <li>Cero mantenimiento de su lado</li>
-      </ul>
-      <p class="precio__pie">Mantengo dominios y hosting hasta 3 años. Más allá de eso nadie puede prometer nada con honestidad.</p>
-    </div>
-  </div>
-</section>
+</main>
 
-<section class="cierre" id="cierre">
-  <h2>Conversemos los próximos pasos</h2>
-  <p>Su página ya está lista. Lo demás se construye una vez que diga que sí.</p>
-  <a href="#hero" class="boton">Volver al inicio</a>
-</section>
+<button class="flecha ant" id="ant" aria-label="Anterior"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button class="flecha sig" id="sig" aria-label="Siguiente"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+<nav class="puntos" id="puntos" aria-label="Ir a una pantalla"></nav>
 
 <script>
-const pasos=[...document.querySelectorAll('section')];
-const botones=[...document.querySelectorAll('#progreso button')];
-botones.forEach(b=>b.addEventListener('click',()=>{
-  document.querySelector(b.dataset.target).scrollIntoView({behavior:'smooth'});
-}));
-const obs=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      const id='#'+e.target.id;
-      botones.forEach(b=>b.classList.toggle('activo', b.dataset.target===id));
-    }
+(() => {
+  const slides = [...document.querySelectorAll('[data-slide]')];
+  const puntos = document.getElementById('puntos');
+  const nActual = document.getElementById('nActual');
+  const halo = document.getElementById('halo');
+  const ant = document.getElementById('ant'), sig = document.getElementById('sig');
+  let i = 0;
+
+  slides.forEach((_, n) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Pantalla ' + (n + 1));
+    b.addEventListener('click', () => ir(n));
+    puntos.appendChild(b);
   });
-},{threshold:.5});
-pasos.forEach(s=>obs.observe(s));
-document.addEventListener('keydown',(e)=>{
-  const activo=botones.findIndex(b=>b.classList.contains('activo'));
-  if(e.key==='ArrowDown'||e.key==='PageDown'){ if(botones[activo+1]) botones[activo+1].click(); }
-  if(e.key==='ArrowUp'||e.key==='PageUp'){ if(botones[activo-1]) botones[activo-1].click(); }
-});
+  const bolitas = [...puntos.children];
+
+  // El halo se mueve con cada pantalla: el fondo nunca es el mismo dos veces.
+  const poses = [[-18,-14],[30,-20],[-10,34],[46,8],[-22,40],[18,-24],[-6,26]];
+
+  function ir(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('viva', k === i));
+    bolitas.forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    nActual.textContent = i + 1;
+    ant.disabled = i === 0; sig.disabled = i === slides.length - 1;
+    const [y, x] = poses[i % poses.length];
+    halo.style.transform = `translate(${x}vw, ${y}vh)`;
+    slides[i].scrollTop = 0;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  ant.addEventListener('click', () => ir(i - 1));
+  sig.addEventListener('click', () => ir(i + 1));
+
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); ir(i + 1); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); ir(i - 1); }
+    if (e.key === 'Home') ir(0);
+    if (e.key === 'End') ir(slides.length - 1);
+    if (/^[1-7]$/.test(e.key)) ir(+e.key - 1);
+  });
+
+  // Clic en el fondo avanza; sobre un link o un botón, no.
+  document.getElementById('deck').addEventListener('click', e => {
+    if (e.target.closest('a,button,.ventana')) return;
+    ir(i + 1);
+  });
+
+  // Deslizar en el celular
+  let x0 = null, y0 = null;
+  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) ir(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+
+  // Si falta el pantallazo de la página, la ventana no se muestra rota:
+  // se reemplaza por el link, que es lo que de verdad importa.
+  const shot = document.getElementById('shotMercedes');
+  shot.addEventListener('error', () => {
+    const v = shot.closest('.ventana');
+    if (v) v.style.display = 'none';
+  });
+
+  const inicial = parseInt(location.hash.replace('#', ''), 10);
+  ir(Number.isInteger(inicial) && inicial >= 1 ? inicial - 1 : 0);
+})();
 </script>
 </body>
 </html>

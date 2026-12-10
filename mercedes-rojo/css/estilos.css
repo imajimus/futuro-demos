@@ -825,7 +825,6 @@ body { overflow-x: clip; }
 }
 .cta--resenas:hover { background: var(--crema); color: var(--rojo-vivo); }
 .g-logo--cta { width: 50px; height: 17px; margin: 0; }
-.cta--resenas:hover .g-logo--cta path { fill: currentColor; }
 
 /* ---- EL FUNDADOR SE PARA SOBRE ALGO ----
    Un recorte cortado no puede flotar: lleva su propio piso. La línea va del
@@ -848,3 +847,19 @@ body { overflow-x: clip; }
 .firma cite .firma-guion { display: none; }
 .firma-retrato { margin-bottom: -1px; }
 .firma-figura { margin-bottom: 1.5rem; }
+
+/* ---- La nota de Google: 4 de 5 estrellas, dibujadas (Jim, 10-dic) ----------
+   Una sola estrella junto a un decimal no se lee como calificación. Se dibujan
+   las cinco: cuatro llenas y la quinta vacía, que es el lenguaje que la gente
+   ya reconoce de Google. El número deja de ser 4.9 (era un supuesto, no un
+   dato) y pasa a ser 4. */
+.estrellas-fila { display: inline-flex; gap: 2px; margin-right: .2rem; }
+.estrella--vacia { fill: color-mix(in srgb, var(--crema) 32%, transparent); }
+
+/* ---- El botón de Google va SIEMPRE sobre blanco (Jim, 10-dic) -------------
+   El logotipo de Google es multicolor y esos colores no sobreviven sobre un
+   fondo saturado: se apagan. Antes el blanco solo aparecía en hover. Ahora es
+   el estado permanente y el hover solo lo levanta. */
+.cta--resenas { background: #fff; border-color: #fff; color: var(--rojo-vivo); }
+.cta--resenas:hover { background: #fff; color: var(--rojo-vivo); transform: translateY(-2px); }
+.cta--resenas { transition: background .25s var(--curva), color .25s var(--curva), transform .25s var(--curva); }
