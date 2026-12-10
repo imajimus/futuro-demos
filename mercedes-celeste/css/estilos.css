@@ -879,3 +879,23 @@ body { overflow-x: clip; }
 .cta--resenas { background: #fff; border-color: #fff; color: var(--rojo-vivo); }
 .cta--resenas:hover { background: #fff; color: var(--rojo-vivo); transform: translateY(-2px); }
 .cta--resenas { transition: background .25s var(--curva), color .25s var(--curva), transform .25s var(--curva); }
+
+/* ---------------------------------------------------------------------------
+   PANETÓN · los dos bloques se juntan (Jim, 10-dic)
+   La cinta crema dejaba una línea blanca fina entre el texto y la foto a
+   sangre. El bloque de color y la foto ahora se tocan.
+   --------------------------------------------------------------------------- */
+.bloque-gigante--rojo .cinta { display: none; }
+
+/* ---------------------------------------------------------------------------
+   LA CITA DE JULIO · crece para que sea el momento del bloque (Jim, 10-dic)
+   Es la única frase del fundador en toda la página: tiene que pesar. La medida
+   está calculada para que caiga en tres líneas en una pantalla de escritorio.
+   --------------------------------------------------------------------------- */
+.firma p {
+  font-size: clamp(1.9rem, 0.9rem + 3.2vw + 1.1vh, 4.7rem);
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  max-width: 27ch;
+}
+@media (min-width: 720px) { .firma p { max-width: 27ch; } }

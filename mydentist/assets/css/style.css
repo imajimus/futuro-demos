@@ -446,3 +446,39 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
    original), y la pasada que la convirtió en dos columnas fue la que él
    calificó de "arruinada". .hero__bg::after (el velo de tinte sobre la foto)
    SÍ existe de nuevo — ver bloque HERO arriba. */
+
+/* =========================================================================
+   PORTADA · vuelta a la referencia (10-dic)
+   El calco abre con la persona GRANDE a la derecha y una zona oscura a la
+   izquierda donde cae el titular. Lo que se había perdido: ella quedaba chica
+   en un plano abierto y el texto caía sobre su ropa clara, ilegible.
+
+   Dos piezas:
+   1 · el encuadre nuevo (hero-smile-v4) la acerca y la corre a la derecha;
+   2 · el velo deja de ser solo vertical y entra desde la IZQUIERDA, que es por
+       donde se lee. El lado de ella queda limpio: la foto es el fondo, no un
+       rectángulo con bordes.
+   ========================================================================= */
+.hero__bg img{object-position:62% 30%;}
+.hero__bg::after{
+  background:
+    linear-gradient(97deg, rgba(20,21,24,.84) 0%, rgba(20,21,24,.56) 30%, rgba(20,21,24,.14) 56%, rgba(20,21,24,0) 72%),
+    linear-gradient(180deg, rgba(20,21,24,.46) 0%, rgba(20,21,24,.06) 34%, rgba(20,21,24,.52) 100%);
+}
+/* El menú se perdía sobre la foto: ahora apoya sobre su propio velo. */
+/* El párrafo de la portada iba en gris sobre zona clara. */
+.hero__cta-text{color:#fff;opacity:.94;text-shadow:0 1px 16px rgba(20,21,24,.6);}
+.hero__heading .text-display{text-shadow:0 2px 30px rgba(20,21,24,.42);}
+@media (max-width:767px){ .hero__bg img{object-position:66% 26%;} }
+
+/* El menú va sobre la foto: en tinta oscura era invisible. Blanco mientras
+   flota sobre la portada, y vuelve a tinta cuando la barra se vuelve sólida. */
+.header:not(.is-scrolled) .nav-list__link{color:#fff;text-shadow:0 1px 16px rgba(20,21,24,.7);}
+.header:not(.is-scrolled) .nav-list__link:hover{color:#8fe3e6;}
+.header.is-scrolled .nav-list__link{color:var(--ink-80);text-shadow:none;}
+
+/* Las tarjetas de testimonios son el MOLDE: el cliente todavía no entregó sus
+   reseñas de Google. Se dice en la página, no en una nota aparte. */
+.aviso-muestra{display:inline-block;margin-top:.7rem;padding:.38rem .8rem;border-radius:2rem;
+  background:rgba(66,198,202,.14);color:var(--turquoise-ink,#1d8a8d);
+  font-family:var(--f-body);font-size:.8125rem;font-weight:500;letter-spacing:.01em;}
