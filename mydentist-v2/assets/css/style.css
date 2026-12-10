@@ -1,7 +1,7 @@
 /* =========================================================================
    MY DENTIST — Odontología Integral · San Miguel, Lima
-   Calco estructural de la referencia aprobada-dev.la referencia aprobada (About → pie) +
-   banda animada de la referencia aprobadaortho.com (mecánica de marquee) en la 1ra pantalla.
+   Calco estructural de la referencia aprobada (About → pie) +
+   banda animada de la referencia aprobada (mecánica de marquee) en la 1ra pantalla.
    Fuentes y colores: My Dentist. Estructura, grilla, tipografía, espaciado,
    radios y motion: la referencia aprobada. Ver skill /calcar para el método completo.
    ========================================================================= */
@@ -203,7 +203,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
    Fórmulas lineales calibradas para dar el valor ORIGINAL exacto a 900px de
    alto y encoger de ahí hacia abajo (ver memoria del cambio para el álgebra).
    Mobile sigue con height:auto (no puede recortar nada, por construcción).
-   La cinta animada (mecánica de la referencia aprobadaortho.com) sigue PEGADA al borde
+   La cinta animada (mecánica de la referencia aprobada) sigue PEGADA al borde
    inferior del hero, overlay — no suma alto al layout.
    ========================================================================= */
 .hero{position:relative;overflow:hidden;color:var(--paper);height:100svh;min-height:30rem;}
@@ -280,7 +280,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
 .service-card__title{font-family:var(--f-grotesk);font-weight:500;font-size:1.375rem;color:var(--ink);margin-bottom:.5rem;transition:color .2s;}
 .service-card__title b{color:var(--turquoise-ink);font-weight:700;transition:color .2s;}
 .service-card__descr{color:var(--ink-60);}
-/* ---- Interacción medida de la referencia aprobada (la referencia aprobada-dev.la referencia aprobada): la
+/* ---- Interacción medida de la referencia aprobada (la referencia aprobada): la
    descripción va OCULTA por defecto en escritorio y un panel oscuro sube
    al hacer hover, con un cue "Agendar (+)" arriba a la derecha. En mobile
    (media query abajo) todo queda siempre visible — igual que la referencia. */

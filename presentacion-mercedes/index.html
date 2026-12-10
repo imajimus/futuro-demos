@@ -249,14 +249,24 @@ a.marca:hover{background:rgba(255,255,255,.16);color:var(--papel)}
 
 /* 10 · la inversión */
 .inversion{display:grid;grid-template-columns:1fr;gap:clamp(1.4rem,3vw,3.4rem);align-items:center}
-@media(min-width:1000px){.inversion{grid-template-columns:1.05fr .95fr}}
+@media(min-width:1000px){
+  .inversion{grid-template-columns:1fr 1px 1fr;gap:clamp(2rem,3.4vw,4rem);align-items:center}
+  /* La línea separa lo que cuesta de lo que incluye: son dos lecturas.
+     Cada hijo lleva su columna escrita, porque el ::before también ocupa una. */
+  .inversion > div:first-of-type{grid-column:1;grid-row:1}
+  .inversion::before{content:"";grid-column:2;grid-row:1;justify-self:center;width:1px;height:78%;
+    background:linear-gradient(180deg,transparent,rgba(201,198,232,.32) 16%,rgba(201,198,232,.32) 84%,transparent)}
+  .inversion > .incluye{grid-column:3;grid-row:1}
+}
+.inversion > div:first-child{display:flex;flex-direction:column;align-items:flex-start}
 .antes{font-size:var(--t-cuerpo);color:var(--humo)}
 .antes s{opacity:.7}
-.precio-caja{margin:clamp(.8rem,2.4vh,1.4rem) 0 .5rem}
+.precio-caja{margin:clamp(.8rem,2.4vh,1.4rem) 0 .5rem;display:flex;align-items:baseline;gap:clamp(.8rem,1.6vw,1.6rem);flex-wrap:wrap}
+.precio-caja .precio-tag{flex-basis:100%;margin-bottom:.2rem}
 .precio{display:inline-block;font-family:Gloock,serif;font-size:var(--t-cifra);line-height:.88;letter-spacing:-.03em}
 .precio .moneda{font-size:.42em;vertical-align:.5em;letter-spacing:0;margin-right:.1em}
 .precio-tag{display:block;font-size:var(--t-micro);letter-spacing:.2em;text-transform:uppercase;color:var(--humo);margin-bottom:.4rem}
-.oferta-aviso{display:inline-flex;align-items:center;gap:.6rem;margin-top:.9rem;padding:.55rem 1.05rem;
+.oferta-aviso{display:inline-flex;align-items:center;gap:.6rem;margin-top:.2rem;align-self:flex-start;padding:.55rem 1.05rem;
   border-radius:999px;background:rgba(249,62,69,.16);box-shadow:inset 0 0 0 1px rgba(249,62,69,.5);
   color:#ffb3b6;font-size:var(--t-micro);font-weight:600;letter-spacing:.14em;text-transform:uppercase;
   opacity:0;transform:translateY(6px);transition:opacity .4s var(--curva),transform .4s var(--curva)}
@@ -517,8 +527,8 @@ a.marca:hover{background:rgba(255,255,255,.16);color:var(--papel)}
       <div class="precio-caja" data-sube style="--d:2">
         <span class="precio-tag" id="precio-tag">Pago único · todo el primer año</span>
         <span class="precio degrade" id="precio"><span class="moneda">S/</span><span id="precio-n">990</span></span>
+        <span class="oferta-aviso" id="oferta">Solo por hoy</span>
       </div>
-      <div class="oferta-aviso" id="oferta">Solo por hoy</div>
       <div class="pulsa" id="pulsa">⌁ Haz clic en el precio</div>
     </div>
     <div class="incluye">
@@ -527,9 +537,9 @@ a.marca:hover{background:rgba(255,255,255,.16);color:var(--papel)}
       <div data-sube style="--d:4"><img src="assets/iconos/tick.png" alt=""><span><b>Configuración inicial</b> completa, de principio a fin.</span></div>
       <div data-sube style="--d:5"><img src="assets/iconos/tick.png" alt=""><span><b>Hasta dos ajustes al año</b>, cuando cambies algo de la carta o del local.</span></div>
       <div data-sube style="--d:6"><img src="assets/iconos/tick.png" alt=""><span><b>Hosting incluido.</b> La página vive sin que pagues aparte.</span></div>
-      <div data-sube style="--d:7"><img src="assets/iconos/tick.png" alt=""><span><b>Tu dirección propia</b> en internet, con tu nombre.</span></div>
+      <div data-sube style="--d:7"><img src="assets/iconos/tick.png" alt=""><span><b>Un subdominio con tu nombre,</b> corto y fácil de compartir.</span></div>
       <div data-sube style="--d:8"><img src="assets/iconos/tick.png" alt=""><span><b>Posicionamiento SEO</b> para que Google te encuentre.</span></div>
-      <div data-sube style="--d:9"><img src="assets/iconos/tick.png" alt=""><span><b>Posicionamiento GEO</b> para que las IA te recomienden.</span></div>
+      <div data-sube style="--d:9"><img src="assets/iconos/tick.png" alt=""><span><b>Posicionamiento GEO</b>, que es la parte que no se ve.</span></div>
     </div>
   </div>
 </section>
@@ -543,7 +553,7 @@ a.marca:hover{background:rgba(255,255,255,.16);color:var(--papel)}
       <div data-sube style="--d:2"><img src="assets/iconos/tick.png" alt=""><span><b>Un punto de referencia</b> para el turista que llega de fuera.</span></div>
       <div data-sube style="--d:3"><img src="assets/iconos/tick.png" alt=""><span><b>Un solo lugar</b> que junta tu marca, tus redes y tus reseñas.</span></div>
       <div data-sube style="--d:4"><img src="assets/iconos/tick.png" alt=""><span><b>Tu carta y tus productos</b> en catálogo.</span></div>
-      <div data-sube style="--d:5"><img src="assets/iconos/tick.png" alt=""><span><b>El GEO:</b> el sistema invisible que empuja todo lo de arriba y se lo deja servido a las IA.</span></div>
+      <div data-sube style="--d:5"><img src="assets/iconos/tick.png" alt=""><span><b>Que las IA te recomienden</b> cuando alguien pregunte por una cafetería en Puno.</span></div>
     </div>
   </div>
 </section>
@@ -560,7 +570,7 @@ a.marca:hover{background:rgba(255,255,255,.16);color:var(--papel)}
           <div>
             <p>Two blocks from the Plaza de Armas, the one locals point to first is <strong>Mercedes Pastelería Café</strong>, on Jr. Arequipa 144.<span class="fuente-chip">mercedes.isdo.pe</span></p>
             <p>It's a family bakery that has been running since 1992. Go for the cheese empanadas, the cañihua bread that comes out of the oven at six in the morning, and the cakes they make to order. Open Monday to Saturday, 7:00 a.m. to 8:30 p.m.</p>
-            <p>You can call ahead on <strong>051 354904</strong> if you want a whole cake — they ask for a day's notice.</p>
+            <p>You can call ahead on <strong>+51 993 747 829</strong> if you want a whole cake — they ask for a day's notice.</p>
           </div>
         </div>
       </div>
@@ -614,6 +624,7 @@ a.marca:hover{background:rgba(255,255,255,.16);color:var(--papel)}
     halo.style.transform = `translate(${x}vw, ${y}vh)`;
     slides[i].scrollTop = 0;
     cerrarLupa();
+    reiniciarPrecio(i);
     history.replaceState(null, '', '#' + (i + 1));
   }
 
@@ -694,6 +705,21 @@ a.marca:hover{background:rgba(255,255,255,.16);color:var(--papel)}
   }
   if (cajaPrecio) cajaPrecio.addEventListener('click', bajarPrecio);
   if (pulsa) pulsa.addEventListener('click', bajarPrecio);
+
+  /* Cada vez que se vuelve a la pantalla del precio, vuelve a 990: en una
+     llamada se pasa por ella más de una vez y el efecto tiene que repetirse. */
+  function reiniciarPrecio(n) {
+    if (!precioN) return;
+    const suya = slides.indexOf(document.getElementById('slide-precio'));
+    if (n === suya) {
+      bajando = false; yaBajo = false;
+      precioN.textContent = '990';
+      precioTag.textContent = 'Pago único · todo el primer año';
+      oferta.classList.remove('viva');
+      document.getElementById('slide-precio').classList.remove('en-oferta');
+      pulsa.style.opacity = '';
+    }
+  }
 
   const inicial = parseInt(location.hash.replace('#',''), 10);
   ir(Number.isInteger(inicial) && inicial >= 1 ? inicial - 1 : 0);

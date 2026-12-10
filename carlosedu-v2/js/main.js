@@ -36,7 +36,7 @@ function iniciarNav() {
   const barra = $('.barra-sup');
   if (!nav) return;
   if (!barra || !('IntersectionObserver' in window)) {
-    const alScroll = () => nav.classList.toggle('nav--compacta', scrla referencia aprobada > 24);
+    const alScroll = () => nav.classList.toggle('nav--compacta', scrollY > 24);
     addEventListener('scroll', alScroll, { passive: true });
     return alScroll();
   }

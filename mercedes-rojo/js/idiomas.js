@@ -53,6 +53,7 @@
     'Dónde': 'Where', 'Puno 21001, Perú': 'Puno 21001, Peru', 'Contacto': 'Contact',
     'Ver la carta': 'See the menu', 'Haz tu pedido': 'Place your order',
     '© 2026 Mercedes Pastelería Café. Puno.': '© 2026 Mercedes Bakery & Café. Puno.', 'Desde 1992.': 'Since 1992.',
+    'Cómo me hubiera gustado ser empanada de queso.': 'How I wish I had been a cheese empanada.',
     'Síguenos': 'Follow us', 'Idioma': 'Language',
   };
 
@@ -100,11 +101,40 @@
     'Dónde': '地址', 'Jr. Arequipa 144': '阿雷基帕街144号', 'Puno 21001, Perú': '秘鲁 普诺 21001',
     'Contacto': '联系', 'Ver la carta': '查看菜单', 'Haz tu pedido': '立即订购',
     '© 2026 Mercedes Pastelería Café. Puno.': '© 2026 梅赛德斯烘焙咖啡馆 · 普诺', 'Desde 1992.': '始于1992年。',
+    'Cómo me hubiera gustado ser empanada de queso.': '真希望我生来就是一个芝士馅饼。',
     'Síguenos': '关注我们', 'Idioma': '语言',
   };
 
   const DICCIONARIOS = { es: null, en: EN, zh: ZH };
   const ETIQUETAS = { es: 'ES', en: 'EN', zh: '中文' };
+
+
+  /* -------------------------------------------------------------------------
+     EL MANIFIESTO Y LA CITA SE PARTEN EN PALABRAS
+     main.js convierte cada palabra en un <span class="rev"> para encenderlas
+     una por una al pasar el scroll. Por eso el recorrido de nodos de texto ve
+     palabras sueltas y no encontraba la frase en el diccionario: el manifiesto
+     se quedaba en español. Se tratan como UNA unidad — se lee la frase entera,
+     se traduce y se vuelve a partir, conservando cuáles ya estaban encendidas.
+     ------------------------------------------------------------------------- */
+  const partidos = [...document.querySelectorAll('[data-revelar]')].map(el => ({
+    el, es: el.textContent.replace(/\s+/g, ' ').trim()
+  }));
+
+  function repartir(el, texto) {
+    const encendidas = el.querySelectorAll('.rev.on').length;
+    const total = el.querySelectorAll('.rev').length;
+    const razon = total ? encendidas / total : 1;
+    const palabras = texto.split(' ');
+    el.textContent = '';
+    palabras.forEach((p, i) => {
+      const s = document.createElement('span');
+      s.className = 'rev';
+      s.textContent = p + (i < palabras.length - 1 ? ' ' : '');
+      if (i < Math.round(razon * palabras.length)) s.classList.add('on');
+      el.appendChild(s);
+    });
+  }
 
   // Se memoriza el español de cada nodo UNA sola vez, al cargar.
   const nodos = [];
@@ -114,6 +144,7 @@
       const p = n.parentElement;
       if (!p || ['SCRIPT', 'STYLE', 'SVG'].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
       if (p.closest('[data-sin-traducir]')) return NodeFilter.FILTER_REJECT;
+      if (p.closest('[data-revelar]')) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }
   });
@@ -131,6 +162,11 @@
     document.documentElement.lang = idioma === 'zh' ? 'zh-Hans' : (idioma === 'en' ? 'en' : 'es-PE');
     document.documentElement.classList.toggle('en-chino', idioma === 'zh');
     actual = idioma;
+    // los bloques partidos en palabras se rearman con su traducción
+    for (const { el, es } of partidos) {
+      const t = d ? d[es] : null;
+      repartir(el, t || es);
+    }
     document.querySelectorAll('[data-idioma]').forEach(b => {
       b.setAttribute('aria-current', b.dataset.idioma === idioma ? 'true' : 'false');
     });

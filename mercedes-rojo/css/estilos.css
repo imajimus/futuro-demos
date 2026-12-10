@@ -676,7 +676,7 @@ body { overflow-x: clip; }
 .sello .linea.viva { transform: translateX(-50%) scaleY(1); }
 
 /* ---- M2 + M3 · la carta: los recortes al tamaño de la referencia ----
-   Medido en vivo sobre la referencia aprobada.it: su recorte ocupa 728px de ancho en una
+   Medido en vivo sobre la referencia aprobada: su recorte ocupa 728px de ancho en una
    ventana de 1440 (el mío iba a 310) y sangra el borde. Y su titular respira:
    line-height 185px sobre 150px de cuerpo = 1.23, no 1.0. */
 .carta h2 { line-height: 1.23; }
@@ -887,37 +887,37 @@ body { overflow-x: clip; }
 /* ---------------------------------------------------------------------------
    EL PIE JUNTA LO QUE ESTABA DISPERSO (Jim, 10-dic)
    Redes + idioma. La página es el único sitio al que hay que llegar: desde acá
-   sale todo lo demás.
+   sale todo lo demás. Los iconos van del tamaño del resto del pie, no de un
+   botón de sistema: 52px, que es lo que se ve bien al lado de un logotipo.
    --------------------------------------------------------------------------- */
-.pie-col--redes h4 { margin-bottom: .8rem; }
-.redes { display: flex; gap: .55rem; }
+.pie-col--redes h4 { margin-bottom: .9rem; }
+.pie-col--redes .h4-idioma { margin-top: 1.9rem; }
+.redes { display: flex; gap: .7rem; flex-wrap: wrap; }
 .red {
-  width: 40px; height: 40px; border-radius: 50%;
+  width: 52px; height: 52px; border-radius: 50%;
   display: grid; place-items: center;
-  background: color-mix(in srgb, var(--crema) 14%, transparent);
+  background: color-mix(in srgb, var(--crema) 15%, transparent);
   color: var(--crema);
-  transition: background .22s var(--curva), transform .22s var(--curva);
+  transition: background .22s var(--curva), color .22s var(--curva), transform .22s var(--curva);
 }
-.red svg { width: 19px; height: 19px; fill: currentColor; }
-.red:hover { background: var(--crema); color: var(--rojo-vivo); transform: translateY(-2px); }
+.red svg { width: 26px; height: 26px; fill: currentColor; display: block; }
+.red:hover { background: var(--crema); color: var(--rojo-vivo); transform: translateY(-3px); }
 /* Las que todavía no existen se ven, pero apagadas: muestran el sitio que les
    espera sin fingir una cuenta que no hay. */
-.red--apagada { opacity: .34; cursor: default; }
-.red--apagada:hover { background: color-mix(in srgb, var(--crema) 14%, transparent); color: var(--crema); transform: none; }
+.red--apagada { opacity: .32; cursor: default; }
+.red--apagada:hover { background: color-mix(in srgb, var(--crema) 15%, transparent); color: var(--crema); transform: none; }
 
-.idiomas { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
-  background: color-mix(in srgb, var(--crema) 12%, transparent); }
+.idiomas { display: inline-flex; gap: 3px; padding: 4px; border-radius: 999px;
+  background: color-mix(in srgb, var(--crema) 13%, transparent); }
 .idiomas button {
-  font-family: var(--texto); font-size: .78rem; font-weight: 600; letter-spacing: .06em;
-  padding: .4rem .78rem; border-radius: 999px; border: 0; cursor: pointer;
-  background: transparent; color: color-mix(in srgb, var(--crema) 78%, transparent);
+  font-family: var(--texto); font-size: .82rem; font-weight: 600; letter-spacing: .06em;
+  padding: .5rem .95rem; border-radius: 999px; border: 0; cursor: pointer;
+  background: transparent; color: color-mix(in srgb, var(--crema) 80%, transparent);
   transition: background .2s var(--curva), color .2s var(--curva);
 }
 .idiomas button:hover { color: var(--crema); }
 .idiomas button[aria-current="true"] { background: var(--crema); color: var(--rojo-vivo); }
-/* El chino pide más cuerpo para leerse bien. */
-.idiomas button[lang] { letter-spacing: 0; font-size: .86rem; }
-html.en-chino body { font-synthesis-weight: none; }
+.idiomas button[lang] { letter-spacing: 0; font-size: .92rem; }
 
 /* ---------------------------------------------------------------------------
    EL PAN QUE HABLA (Jim, 10-dic)

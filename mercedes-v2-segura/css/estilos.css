@@ -1,5 +1,5 @@
 /* Villa Mascota Veterinaria — San Borja, Lima
-   Calco estructural de la referencia aprobadavet.com (referencia aprobada): misma grilla,
+   Calco estructural de la referencia aprobada (referencia aprobada): misma grilla,
    misma escala tipográfica, mismo motion. Cambian logotipo, paleta y copy.
    Original:
    Un solo archivo, mobile-first, sin build. Orden de capas fijo. */
@@ -424,7 +424,7 @@
     aspect-ratio: 600 / 620;
     /* 🔴 Jim, 8-dic-2026 (corregido el mismo día — orden verbatim: "MANÉJALAS
        EXACTAMENTE COMO la referencia aprobada, DENTRO DE LA CINTA"): medido en vivo sobre
-       la referencia aprobadavet.com (getBoundingClientRect, 1440×900 y 390×844) — el borde
+       la referencia aprobada (getBoundingClientRect, 1440×900 y 390×844) — el borde
        inferior de .hero__mascota--perro y --gato coincide EXACTAMENTE con el
        borde INFERIOR de su .marquesina (84px en desktop, 60px en mobile: el
        alto completo de la cinta, misma fórmula clamp() que --alto-marquesina
@@ -459,7 +459,7 @@
        ocupar el alto entero de .hero. Con la fila ahora del alto real,
        align-items:end + el margin-bottom negativo de .hero__visual (ver
        abajo) sí llegan exactos al borde inferior de la marquesina — medido
-       con Playwright contra la referencia aprobadavet.com (0.0px de diferencia ahí) y
+       con Playwright contra la referencia aprobada (0.0px de diferencia ahí) y
        replicado acá a 0px (antes: 13.1px de hueco a 1440×900). */
     .hero { display: flex; flex-direction: column; }
     .hero__rejilla { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; gap: 3rem; }
