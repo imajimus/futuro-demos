@@ -30,9 +30,9 @@
 
   <link rel="preload" href="assets/fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/livvic-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/objetos/charlie-recorte.png" as="image" type="image/png" fetchpriority="high">
+  <link rel="preload" href="assets/objetos/charlie-brazos.png" as="image" type="image/png" fetchpriority="high">
 
-  <link rel="stylesheet" href="css/estilos.css?v=8">
+  <link rel="stylesheet" href="css/estilos.css?v=11">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -227,8 +227,8 @@ html.fp-bloqueado{overflow:hidden}
           </svg>
           <button class="hero__swap" type="button" data-hero-swap aria-label="Cambiar la foto" title="Clic para cambiar la foto">
             <img class="hero__objeto hero__objeto--grande" id="heroRecorte"
-                 src="assets/objetos/charlie-recorte.png" data-toma="charlie"
-                 data-tomas="assets/objetos/charlie-recorte.png|assets/objetos/coach-recorte.png|assets/objetos/charlie-brazos.png"
+                 src="assets/objetos/charlie-brazos.png" data-toma="brazos"
+                 data-tomas="assets/objetos/charlie-brazos.png|assets/objetos/charlie-recorte.png|assets/objetos/coach-recorte.png"
                  alt="Carlos Edu" width="1418" height="2277" fetchpriority="high" decoding="async">
           </button>
         </div>
@@ -719,7 +719,7 @@ html.fp-bloqueado{overflow:hidden}
     <div class="contenedor pie__rejilla">
       <div class="pie__marca">
         <span class="pie__lockup"><img src="assets/brand/isotipo-white.png" alt="" width="214" height="207" loading="lazy" decoding="async"><span class="marca-texto marca-texto--claro"><b>CARLOS EDU</b><i>TRAINER</i></span></span>
-        <p>Tu mejor versión, con Carlos Edu.</p>
+        <p class="pie__lema">Tu mejor versión, con Carlos Edu.</p>
       </div>
       <nav class="pie__col" aria-labelledby="pie-explora">
         <h2 class="pie__titulo" id="pie-explora">Explora</h2>
@@ -815,7 +815,7 @@ html.fp-bloqueado{overflow:hidden}
   const b=document.querySelector('[data-hero-swap]'); if(!b) return;
   const img=b.querySelector('img');
   const tomas=(img.dataset.tomas||'').split('|').filter(Boolean);
-  const nombres=['charlie','modelo','brazos'];
+  const nombres=['brazos','charlie','modelo'];
   let i=0;
   b.addEventListener('click',()=>{
     i=(i+1)%tomas.length;

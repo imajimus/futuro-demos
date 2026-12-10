@@ -1388,3 +1388,88 @@
 @media (prefers-reduced-motion:reduce){
   .hero__ctas .btn--contorno::before,.btn--whatsapp::before{animation:none}
 }
+
+/* ===========================================================================
+   10-dic · quinta vuelta de la v1 (la definitiva)
+   =========================================================================== */
+@font-face{font-family:"Clash Display";src:url(../assets/fonts/clash-display-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Clash Display";src:url(../assets/fonts/clash-display-700.woff2) format("woff2");font-weight:700;font-display:swap}
+
+/* ---- LAS TRES TOMAS, CADA UNA CON SU MEDIDA ----
+   Brazos cruzados es la que mejor lo presenta, así que abre por default; pero
+   es la más alta de las tres, y su cabeza llegaba al titular. Baja un punto y
+   queda con el tope por debajo del botón. */
+.hero__objeto--grande[data-toma="brazos"]{height:min(66vh,580px);right:-4%}
+.hero__objeto--grande[data-toma="charlie"]{height:min(72vh,645px);right:-14%}
+.hero__objeto--grande[data-toma="modelo"]{height:min(72vh,645px);right:-20%}
+@media (min-width:960px){
+  .hero__objeto--grande[data-toma="brazos"]{right:-2%}
+  .hero__objeto--grande[data-toma="charlie"]{right:-16%}
+}
+
+/* ---- EL MENÚ DEJA DE SER UN CARTEL QUIETO ----
+   Al bajar, la barra se adelgaza y se tiñe del guinda del pie: la página deja
+   de ser un bloque blanco plano y se siente que algo responde. Y cada enlace
+   dibuja su subrayado desde el centro al pasar. */
+.nav{transition:background .45s ease, padding .35s ease, box-shadow .35s ease}
+.nav--compacta{
+  background:var(--pizarra-900);
+  box-shadow:0 10px 30px -18px rgb(7 33 31 / .7);
+}
+.nav--compacta .nav__enlaces a,
+.nav--compacta .marca-texto b{color:var(--crema)}
+.nav--compacta .marca-texto i{color:color-mix(in srgb,var(--crema) 70%,var(--marca))}
+.nav__enlaces a{position:relative;padding-block:.35rem}
+.nav__enlaces a::after{
+  content:"";position:absolute;left:50%;bottom:0;height:2px;width:0;
+  background:var(--marca);border-radius:2px;
+  transform:translateX(-50%);transition:width .28s cubic-bezier(.22,1,.36,1);
+}
+.nav__enlaces a:hover::after{width:100%}
+.nav--compacta .nav__enlaces a::after{background:var(--rojo)}
+
+/* ---- LAS RESEÑAS APROVECHAN EL ESPACIO ----
+   Tarjetas más achatadas y más anchas: mismo contenido, menos aire muerto. */
+@media (min-width:960px){
+  .resenas__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+}
+.resena-tarjeta{padding:1rem 1.1rem;gap:.35rem}
+.resena-tarjeta__texto{font-size:.95rem;line-height:1.38}
+.resena-tarjeta__pie{margin-top:.5rem}
+.resenas .contenedor{padding-inline:clamp(1rem,3vw,2rem)}
+.resenas__cabecera{margin-bottom:clamp(1.2rem,2.5vw,1.8rem)}
+
+/* ---- LA FIGURA DEL CIERRE SE APOYA, NO FLOTA ----
+   Está cortada a la altura de la cadera: su base tiene que coincidir con el
+   piso del bloque crema, si no se lee como un recorte pegado encima. */
+@media (min-width:768px){
+  .banda__visual{top:auto;bottom:0;translate:none;height:clamp(380px,42vw,580px)}
+  .banda__objeto{bottom:0;width:min(88%,420px)}
+}
+
+/* ---- EL LEMA DEL PIE, EN LA TIPOGRAFÍA DE LA MARCA ---- */
+.pie__lema{
+  font-family:"Clash Display",var(--f-display),sans-serif !important;
+  font-style:normal !important;font-weight:600 !important;
+  font-size:clamp(1.3rem,1.1rem+.7vw,1.7rem) !important;
+  letter-spacing:-.02em;line-height:1.15;
+}
+
+/* La figura del cierre se controla por ALTURA, no por ancho: así nunca se sale
+   del bloque por arriba y su base coincide siempre con el piso del crema. */
+.banda__objeto{
+  width:auto !important;height:min(92%,430px);object-fit:contain;object-position:bottom center;
+  left:50%;right:auto;translate:-50% 0;bottom:0;
+}
+@media (min-width:768px){
+  .banda__visual{height:clamp(340px,36vw,480px)}
+  .banda__objeto{height:100%;left:52%}
+}
+
+/* Las tarjetas de reseña se estiraban a la altura de la más larga y dejaban un
+   hueco muerto debajo del texto corto. Cada una mide lo que necesita. */
+.resenas__grid{align-items:start}
+.resena-tarjeta{height:auto}
+.resena-tarjeta__pie{margin-top:.75rem}
+.resena-tarjeta__texto{margin-bottom:0}
+.resenas .cabecera .lead{max-width:46ch;margin-inline:auto}

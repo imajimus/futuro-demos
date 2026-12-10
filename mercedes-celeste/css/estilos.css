@@ -842,3 +842,25 @@ body { overflow-x: clip; }
 .cta--resenas:hover { background: var(--crema); color: var(--rojo-vivo); }
 .g-logo--cta { width: 50px; height: 17px; margin: 0; }
 .cta--resenas:hover .g-logo--cta path { fill: currentColor; }
+
+/* ---- EL FUNDADOR SE PARA SOBRE ALGO ----
+   Un recorte cortado no puede flotar: lleva su propio piso. La línea va del
+   ancho de sus hombros y él se apoya encima, sin un pixel de aire en medio. */
+.firma-figura { position: relative; display: block; width: fit-content; margin: 0 auto .9rem; }
+.firma-retrato {
+  display: block; width: clamp(118px, 13vw, 168px); height: auto; margin: 0;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .7s var(--curva) .2s, transform .7s var(--curva) .2s;
+}
+.firma-piso {
+  display: block; height: 1px; width: 76%; margin: 0 auto;
+  background: currentColor; opacity: 0;
+  transform: scaleX(0); transform-origin: center;
+  transition: opacity .5s var(--curva) .55s, transform .7s var(--curva) .55s;
+}
+.firma.viva .firma-retrato, .viva .firma-retrato { opacity: .95; transform: none; }
+.firma.viva .firma-piso, .viva .firma-piso { opacity: .85; transform: scaleX(1); }
+/* Con el retrato y su piso, el guion sobra: eran dos rayas haciendo lo mismo. */
+.firma cite .firma-guion { display: none; }
+.firma-retrato { margin-bottom: -1px; }
+.firma-figura { margin-bottom: 1.5rem; }
