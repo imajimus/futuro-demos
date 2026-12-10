@@ -143,16 +143,63 @@ section{position:relative;width:100%}
   #progreso .pasos{gap:10px;overflow-x:auto;max-width:92vw}
   #progreso button{font-size:.62rem;white-space:nowrap}
 }
+
+/* ---- LOS BLOQUES DEL SPEECH ---- */
+.paso--quien h2{max-width:22ch}
+.quien__grid{grid-template-columns:1.2fr .8fr;gap:34px}
+.quien__texto p{font-size:1.06rem;line-height:1.65;color:var(--neutral-300);margin-bottom:16px}
+.quien__texto strong{color:#fff}
+.quien__nota{background:rgba(255,255,255,.06);border-radius:18px;padding:24px 26px;align-self:start}
+.quien__nota-k{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:12px}
+.quien__nota p{font-size:.96rem;line-height:1.6;color:var(--neutral-300);margin-bottom:10px}
+.quien__nota strong{color:#fff}
+.porque__grid{grid-template-columns:repeat(3,1fr);gap:18px}
+.porque__card{background:rgba(255,255,255,.06);border-radius:18px;padding:26px 24px}
+.porque__card--fuerte{background:var(--color-primary);color:#fff}
+.porque__num{display:block;font-family:var(--font-display);font-size:1.6rem;opacity:.45;margin-bottom:10px}
+.porque__card h3{font-size:1.1rem;margin-bottom:10px}
+.porque__card p{font-size:.95rem;line-height:1.55;opacity:.85}
+.modelo__grid{grid-template-columns:1fr 1.15fr;gap:22px}
+.modelo__col{background:rgba(255,255,255,.06);border-radius:18px;padding:26px 28px}
+.modelo__col--si{background:var(--color-primary);color:#fff}
+.modelo__col h3{font-size:1.05rem;margin-bottom:16px}
+.modelo__lista{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.modelo__lista li{font-size:.97rem;line-height:1.5;padding-left:26px;position:relative}
+.modelo__lista li::before{content:"→";position:absolute;left:0;opacity:.7}
+.modelo__lista--no li{opacity:.65}
+.modelo__lista--no li::before{content:"×";opacity:.5}
+.modelo__cierre{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:1rem;line-height:1.55}
+.precio__grid{grid-template-columns:1fr 1fr 1.3fr;gap:18px;align-items:stretch}
+.precio__card{background:rgba(255,255,255,.06);border-radius:18px;padding:28px 26px;display:flex;flex-direction:column;gap:6px}
+.precio__card--alt{opacity:.9}
+.precio__k{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.precio__tachado{text-decoration:line-through;opacity:.45;font-size:1.05rem}
+.precio__monto{font-family:var(--font-display);font-size:2.9rem;line-height:1;color:var(--color-primary)}
+.precio__nota{font-size:.82rem;opacity:.65;margin-top:4px}
+.precio__incluye{background:rgba(255,255,255,.06);border-radius:18px;padding:28px 26px}
+.precio__incluye h3{font-size:1.05rem;margin-bottom:14px}
+.precio__incluye ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.precio__incluye li{font-size:.95rem;line-height:1.5;padding-left:24px;position:relative;opacity:.88}
+.precio__incluye li::before{content:"✓";position:absolute;left:0;color:var(--color-primary)}
+.precio__pie{font-size:.84rem;line-height:1.5;opacity:.6}
+@media (max-width:900px){
+  .quien__grid,.porque__grid,.modelo__grid,.precio__grid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
 
 <nav id="progreso"><div class="pasos">
   <button data-target="#hero" class="activo">Inicio</button>
-  <button data-target="#paso1">1 · Su página</button>
+  <button data-target="#paso0">Quién le escribe</button>
+  <button data-target="#paso0b">Por qué usted</button>
+  <button data-target="#paso1">Su página</button>
   <button data-target="#paso2">2 · Su calendario</button>
-  <button data-target="#paso3">3 · A su favor</button>
-  <button data-target="#paso4">4 · Lo que se suma</button>
+  <button data-target="#paso3">A su favor</button>
+  <button data-target="#paso4">Lo que se suma</button>
+  <button data-target="#paso5">Cómo trabajamos</button>
+  <button data-target="#paso6">Inversión</button>
   <button data-target="#cierre">Cierre</button>
 </div></nav>
 
@@ -165,6 +212,48 @@ section{position:relative;width:100%}
   <div class="hero__bar">
     <span>Gimnasio Enzo · Av. San Borja Sur 225, San Borja</span>
     <span class="hero__scroll">Siga el recorrido<span class="linea"></span></span>
+  </div>
+</section>
+
+<section class="paso paso--quien" id="paso0">
+  <div class="paso__head">
+    <span class="paso__num">Quién le escribe</span>
+    <h2>Soy Jim. Tuve Futuro hace años y ayudamos a mucha gente.</h2>
+  </div>
+  <div class="paso__grid quien__grid">
+    <div class="quien__texto">
+      <p>Hoy estoy metido de lleno en tecnología, con proyectos propios y con mi familia. Y en ese camino aprendí algo que va <strong>mucho más allá de la estética</strong>: el posicionamiento y hacia dónde van las búsquedas.</p>
+      <p>Soy director creativo. Llevo <strong>15 años en publicidad creando marcas</strong>. Eso, junto con el lado tecnológico, es lo que nos permite hacer esto rápido y bien.</p>
+    </div>
+    <div class="quien__nota">
+      <span class="quien__nota-k">Antes de escribirle</span>
+      <p>Leímos <strong>todas sus reseñas</strong>, vimos sus redes, sus videos, sus clientes y su historia. Nos empapamos de sus colores y de cómo habla.</p>
+      <p>Recién con eso en la mano hicimos <strong>dos propuestas</strong> y una recomendación.</p>
+    </div>
+  </div>
+</section>
+
+<section class="paso paso--porque" id="paso0b">
+  <div class="paso__head">
+    <span class="paso__num">Por qué usted</span>
+    <h2>El 99% de los negocios no está listo para el cambio que ya empezó.</h2>
+  </div>
+  <div class="paso__grid porque__grid">
+    <div class="porque__card">
+      <span class="porque__num">01</span>
+      <h3>Armamos un equipo de tres</h3>
+      <p>Al ver el hueco, volví a armar equipo. Somos pocos y es a propósito.</p>
+    </div>
+    <div class="porque__card">
+      <span class="porque__num">02</span>
+      <h3>Elegimos dos o tres negocios por día</h3>
+      <p>Solo negocios a los que ya les va muy bien en reseñas. No trabajamos con cualquiera.</p>
+    </div>
+    <div class="porque__card porque__card--fuerte">
+      <span class="porque__num">03</span>
+      <h3>Y ahí está la paradoja</h3>
+      <p><strong>Precisamente porque les va bien</strong> están desaprovechando su mayor potencial: no estar posicionados en los modelos de IA.</p>
+    </div>
   </div>
 </section>
 
@@ -265,6 +354,64 @@ section{position:relative;width:100%}
       <h3>Pedir el referido, no esperarlo</h3>
       <p>La mayoría de sus alumnos satisfechos lo recomendaría si se le pide — pero casi nadie lo hace sin que se le pida. Un link simple después de cada sesión lo convierte en sistema.</p>
       <span class="fuente">Fuente: benchmarks de la industria fitness en programas de referidos, 2026.</span>
+    </div>
+  </div>
+</section>
+
+<section class="paso paso--modelo" id="paso5">
+  <div class="paso__head">
+    <span class="paso__num">Cómo trabajamos</span>
+    <h2>Al revés: primero el valor, después la conversación.</h2>
+  </div>
+  <div class="paso__grid modelo__grid">
+    <div class="modelo__col">
+      <h3>Lo que se evita</h3>
+      <ul class="modelo__lista modelo__lista--no">
+        <li>Decidir que hay que hacerlo y no saber por dónde</li>
+        <li>Buscar personal y acertar con el correcto</li>
+        <li>Explicarle su visión y esperar a que entienda el negocio</li>
+        <li>Semanas, a veces meses, hasta ver algo</li>
+      </ul>
+    </div>
+    <div class="modelo__col modelo__col--si">
+      <h3>Lo que hacemos</h3>
+      <ul class="modelo__lista">
+        <li>Hacemos el trabajo <strong>antes</strong> de hablar de dinero</li>
+        <li>Alto impacto, alta velocidad: usted lo recibe hecho</li>
+        <li>Sin pago mensual: es un pago y se olvida</li>
+        <li>4 de cada 5 negocios se quedan con nosotros</li>
+      </ul>
+      <p class="modelo__cierre">Hoy el valor real está en el <strong>tiempo</strong>. Un proyecto de dos meses para llegar al 100% vale menos que recibirlo al 98% <strong>hoy mismo</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="paso paso--precio" id="paso6">
+  <div class="paso__head">
+    <span class="paso__num">La inversión</span>
+    <h2>Un pago. Sin mensualidades.</h2>
+  </div>
+  <div class="paso__grid precio__grid">
+    <div class="precio__card">
+      <span class="precio__k">1 año</span>
+      <span class="precio__tachado">S/ 700</span>
+      <span class="precio__monto">S/ 490</span>
+      <span class="precio__nota">confirmando hoy</span>
+    </div>
+    <div class="precio__card precio__card--alt">
+      <span class="precio__k">Cada año adicional</span>
+      <span class="precio__tachado">S/ 200</span>
+      <span class="precio__monto">S/ 100</span>
+      <span class="precio__nota">reservando en el momento · hasta 3 años</span>
+    </div>
+    <div class="precio__incluye">
+      <h3>Qué incluye</h3>
+      <ul>
+        <li>Dominio propio y hosting, todo el periodo</li>
+        <li>Su página publicada y posicionada para los modelos de IA</li>
+        <li>Cero mantenimiento de su lado</li>
+      </ul>
+      <p class="precio__pie">Mantengo dominios y hosting hasta 3 años. Más allá de eso nadie puede prometer nada con honestidad.</p>
     </div>
   </div>
 </section>
