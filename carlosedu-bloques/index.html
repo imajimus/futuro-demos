@@ -8,26 +8,28 @@
 <link rel="icon" href="img/futuro.png">
 
 <!-- ===========================================================================
-     CARLOS EDU WEBKIT · el armador de bloques
+     CARLOS EDU WEBKIT v2 · la web desarmada, de arriba hacia abajo
 
-     QUÉ ES: la web donde Charlie decide CÓMO queda su página. No es un
-     formulario: es su página desarmada en piezas que él reordena, quita y
-     comenta. Primero se fija la estructura; recién sobre la estructura final
-     se le pide la información de cada bloque.
+     QUÉ ES: la página donde Charlie decide CÓMO queda su web. No es un
+     formulario: es su página real, partida en bloques, que él reordena, quita
+     y comenta. Primero se fija la estructura; recién sobre la estructura final
+     se le pide el contenido de cada bloque.
 
-     POR QUÉ ASÍ Y NO UN DOCUMENTO: una lista escrita obliga a imaginar el
-     orden. Acá el orden se ve, y lo que él mueve es exactamente lo que se va a
-     construir, sin traducción de por medio.
+     LO QUE CAMBIÓ EN v2 (pedidos de Jim, 17-dic):
+     · ancho completo, imagen al 62% del viewport (antes miniatura de 168px)
+     · las imágenes EMPALMAN: mismo ancho exacto (1600px), cero gap vertical,
+       se lee como una infografía hacia abajo donde se ve la web armándose
+     · la explicación va a la DERECHA, al costado de su imagen
+     · NINGÚN bloque está cerrado: los nombres son provisionales y todos se
+       mueven. Cada bloque dice qué PUEDE ir ahí (sugerencias), no qué va
+     · botón de pantalla completa por bloque + visor con flechas
+     · "lo envío después" por bloque · adjuntar fotos desde la misma página
+     · autoguardado en vivo: no hay que apretar enviar
+     · simulador de la web real al 60/68/75%, escena por escena
 
-     DOS BLOQUES NO SE MUEVEN: la portada y los tres beneficios ya quedaron
-     aprobados. Van anclados arriba, no se arrastran ni se quitan.
-
-     CÓMO SE ORDENA: arrastrando en computadora, y con flechas en cualquier
-     dispositivo. En celular el arrastre nativo no existe, así que las flechas
-     no son el respaldo: ahí son el camino principal.
-
-     Lo que escribe se guarda en su propio navegador y al final arma un mensaje
-     de WhatsApp con su versión completa.
+     GUARDADO: cada cambio viaja a la Edge Function `webkit-guardar` de
+     Supabase (que escribe con service_role del lado servidor; la página NO
+     lleva llave de base de datos). localStorage queda como respaldo offline.
      =========================================================================== -->
 
 <style>
@@ -38,21 +40,23 @@
 @font-face{font-family:Outfit;src:url(fonts/outfit-600.woff2) format('woff2');font-weight:600;font-display:swap}
 
 :root{
-  --tinta:#010050; --papel:#fff; --humo:#c9c6e8; --coral:#f93e45; --verde:#7ee0a8;
-  --curva:cubic-bezier(.23,1,.32,1); --borde:clamp(1rem,3.2vw,3.4rem); --ancho:1180px;
+  --tinta:#010050; --tinta-2:#05036e; --papel:#fff; --humo:#c9c6e8; --coral:#f93e45; --verde:#7ee0a8;
+  --curva:cubic-bezier(.23,1,.32,1);
+  --borde:clamp(.9rem,2.2vw,2.4rem);
+  --col-img:62fr; --col-txt:38fr;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--tinta);color:var(--papel);font-family:Outfit,'Helvetica Neue',Arial,sans-serif;
-  font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;min-height:100%}
-h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.015em}
+  font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.015em}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-.halo{position:fixed;z-index:0;pointer-events:none;filter:blur(120px);opacity:.34;
-  width:min(70vw,780px);aspect-ratio:1;border-radius:50%;
-  background:linear-gradient(118deg,#5d41f8,#b85cac 52%,#f93e45);top:-24vh;right:-18vw}
-.grano{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+.halo{position:fixed;z-index:0;pointer-events:none;filter:blur(130px);opacity:.3;
+  width:min(70vw,860px);aspect-ratio:1;border-radius:50%;
+  background:linear-gradient(118deg,#5d41f8,#b85cac 52%,#f93e45);top:-26vh;right:-16vw}
+.grano{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 .degrade{background:linear-gradient(118deg,#5d41f8 0%,#b85cac 38%,#f93e45 62%,#b85cac 82%,#5d41f8 100%);
   background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -61,108 +65,185 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   50%{background-position:100% 50%}75%{background-position:40% 85%}100%{background-position:0% 50%}}
 @media (prefers-reduced-motion:reduce){.degrade{animation:none}}
 
-.barra{position:sticky;top:0;z-index:50;background:rgba(1,0,80,.9);backdrop-filter:blur(14px);
+/* ---------- barra ---------- */
+.barra{position:sticky;top:0;z-index:70;background:rgba(1,0,80,.92);backdrop-filter:blur(16px);
   border-bottom:1px solid rgba(201,198,232,.16)}
-.barra .dentro{max-width:var(--ancho);margin:0 auto;padding:.8rem var(--borde);
-  display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.barra img{width:84px;opacity:.85}
-.barra nav{display:flex;gap:1.3rem;font-size:.86rem;color:var(--humo)}
+.barra .dentro{padding:.7rem var(--borde);display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.barra img{width:78px;opacity:.85}
+.barra nav{display:flex;gap:1.1rem;font-size:.85rem;color:var(--humo);margin-left:auto}
 .barra nav a{color:inherit;text-decoration:none;transition:color .2s var(--curva)}
 .barra nav a:hover{color:var(--papel)}
-@media(max-width:760px){.barra nav{display:none}}
-.cuenta{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--humo);white-space:nowrap}
+@media(max-width:860px){.barra nav{display:none}}
+.cuenta{font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--humo);white-space:nowrap}
 .cuenta b{color:var(--papel);font-variant-numeric:tabular-nums}
+.estado-guardado{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--verde);
+  white-space:nowrap;opacity:0;transition:opacity .3s var(--curva)}
+.estado-guardado.visible{opacity:.9}
+.estado-guardado.falla{color:#ffb3b6}
+.btn-sim{padding:.5rem 1rem;border-radius:999px;background:var(--papel);color:var(--tinta);
+  font-weight:600;font-size:.83rem;white-space:nowrap;transition:transform .18s var(--curva)}
+.btn-sim:hover{transform:translateY(-1px)}
 
-.marco{position:relative;z-index:1;max-width:var(--ancho);margin:0 auto;padding:0 var(--borde) 6rem}
-.intro{padding:clamp(2.4rem,7vh,4.6rem) 0 clamp(1.4rem,3.5vh,2.4rem)}
-.rotulo{display:block;font-size:.76rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--humo)}
-.intro h1{font-size:clamp(2.4rem,1rem + 5vw,4.6rem);margin:.5rem 0 1rem}
-.intro p{font-size:clamp(1rem,.94rem + .35vw,1.2rem);color:var(--humo);max-width:56ch;line-height:1.5}
-.intro p + p{margin-top:.6rem}
+/* ---------- intro ---------- */
+.intro{position:relative;z-index:1;padding:clamp(2rem,6vh,4rem) var(--borde) clamp(1.2rem,3vh,2rem);
+  max-width:1500px}
+.rotulo{display:block;font-size:.74rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--humo)}
+.intro h1{font-size:clamp(2.3rem,1rem + 4.4vw,4.4rem);margin:.5rem 0 1rem}
+.intro p{font-size:clamp(1rem,.94rem + .32vw,1.18rem);color:var(--humo);max-width:62ch;line-height:1.5}
+.intro p + p{margin-top:.55rem}
 .intro b{color:var(--papel);font-weight:500}
-
-.pasos{display:grid;grid-template-columns:1fr;gap:.7rem;margin-top:clamp(1.3rem,3.6vh,2.2rem)}
+.aviso{margin-top:1.2rem;padding:.95rem 1.15rem;border-radius:14px;max-width:72ch;
+  background:rgba(249,62,69,.1);box-shadow:inset 0 0 0 1px rgba(249,62,69,.34);
+  font-size:.95rem;line-height:1.5;color:#ffd9db}
+.aviso b{color:#fff}
+.pasos{display:grid;grid-template-columns:1fr;gap:.65rem;margin-top:1.3rem;max-width:1100px}
 @media(min-width:760px){.pasos{grid-template-columns:1fr 1fr}}
-.paso-guia{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;
-  padding:.95rem 1.1rem;border-radius:14px;background:rgba(255,255,255,.055)}
-.paso-guia em{font-style:normal;font-family:Gloock,serif;font-size:1.45rem;line-height:1;color:var(--coral)}
-.paso-guia b{display:block;font-weight:500;font-size:.98rem;margin-bottom:.2rem}
-.paso-guia span{font-size:.9rem;color:var(--humo);line-height:1.4}
+.paso-guia{display:grid;grid-template-columns:auto 1fr;gap:.85rem;align-items:start;
+  padding:.9rem 1.05rem;border-radius:14px;background:rgba(255,255,255,.055)}
+.paso-guia em{font-style:normal;font-family:Gloock,serif;font-size:1.4rem;line-height:1;color:var(--coral)}
+.paso-guia b{display:block;font-weight:500;font-size:.96rem;margin-bottom:.18rem}
+.paso-guia span{font-size:.89rem;color:var(--humo);line-height:1.4}
 
-.seccion{margin-top:clamp(2.2rem,6vh,4rem);scroll-margin-top:5rem}
-.seccion > h2{font-size:clamp(1.5rem,1rem + 1.6vw,2.3rem)}
-.seccion > p.bajada{font-size:.96rem;color:var(--humo);margin-top:.5rem;max-width:62ch;line-height:1.45}
+.titulo-seccion{position:relative;z-index:1;padding:clamp(1.6rem,4vh,2.6rem) var(--borde) 1rem}
+.titulo-seccion h2{font-size:clamp(1.5rem,1rem + 1.5vw,2.2rem)}
+.titulo-seccion p{font-size:.95rem;color:var(--humo);margin-top:.45rem;max-width:68ch;line-height:1.45}
 
-.lista{display:flex;flex-direction:column;gap:.72rem;margin-top:1.3rem}
-.ficha{display:grid;grid-template-columns:auto 168px 1fr auto;gap:1rem;align-items:center;
-  padding:.8rem;border-radius:15px;background:rgba(255,255,255,.055);
-  box-shadow:inset 0 0 0 1px rgba(201,198,232,.12);
-  transition:background .2s var(--curva),box-shadow .2s var(--curva),transform .18s var(--curva)}
-.ficha:hover{background:rgba(255,255,255,.085)}
-.ficha.arrastrando{opacity:.36;transform:scale(.99)}
-.ficha.destino{box-shadow:inset 0 0 0 2px var(--coral)}
-.ficha.fija{background:rgba(126,224,168,.08);box-shadow:inset 0 0 0 1px rgba(126,224,168,.38)}
-@media(max-width:860px){
-  .ficha{grid-template-columns:auto 1fr;grid-template-areas:"mango cuerpo" "mini mini" "acc acc" "nota nota";gap:.7rem}
-  .ficha .mango{grid-area:mango}.ficha .mini{grid-area:mini}
-  .ficha .cuerpo{grid-area:cuerpo}.ficha .acciones{grid-area:acc;justify-self:start}
-  .ficha .nota{grid-area:nota}
-}
-.mango{display:flex;flex-direction:column;align-items:center;gap:.25rem;color:var(--humo)}
-.mango .orden{font-family:Gloock,serif;font-size:1.2rem;line-height:1;color:var(--papel);
-  font-variant-numeric:tabular-nums;min-width:1.4em;text-align:center}
-.mango .agarre{font-size:1rem;opacity:.5;cursor:grab;user-select:none;letter-spacing:-2px}
-.ficha.fija .mango .agarre{opacity:.18;cursor:default}
-.mini{border-radius:9px;overflow:hidden;background:#0a0566;aspect-ratio:16/8;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.mini img{width:100%;height:100%;object-fit:cover;object-position:top center}
-.cuerpo b{display:block;font-weight:500;font-size:1rem;margin-bottom:.18rem;line-height:1.25}
-.cuerpo span{display:block;font-size:.87rem;color:var(--humo);line-height:1.36}
-.sello-fijo{display:inline-block;margin-top:.4rem;font-size:.66rem;font-weight:600;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--verde);padding:.2rem .55rem;border-radius:999px;background:rgba(126,224,168,.14)}
-.acciones{display:flex;gap:.3rem;align-items:center}
-.acciones button{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
-  background:rgba(255,255,255,.08);color:var(--humo);font-size:.95rem;line-height:1;
+/* ---------- el carril: imagen izquierda + explicación derecha, SIN gap vertical ---------- */
+.carril{position:relative;z-index:1;padding:0 var(--borde)}
+.bloque{display:grid;grid-template-columns:var(--col-img) var(--col-txt);align-items:stretch;
+  transition:opacity .18s var(--curva)}
+.bloque.arrastrando{opacity:.35}
+.bloque.destino .lamina{box-shadow:inset 0 0 0 3px var(--coral)}
+/* la lámina: cero radio y cero margen, para que la de abajo EMPALME al milímetro */
+.lamina{position:relative;background:var(--relleno,#0a0566);overflow:hidden;line-height:0}
+.lamina img{width:100%;height:auto;aspect-ratio:var(--ar,16/9)}
+.lamina .cinta{position:absolute;top:0;left:0;display:flex;align-items:center;gap:.5rem;
+  padding:.4rem .7rem;background:rgba(1,0,80,.78);backdrop-filter:blur(8px);
+  border-bottom-right-radius:12px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--humo);line-height:1.2}
+.lamina .cinta b{color:var(--papel);font-variant-numeric:tabular-nums;font-weight:600}
+.lamina .lupa{position:absolute;right:.6rem;bottom:.6rem;width:40px;height:40px;border-radius:11px;
+  display:grid;place-items:center;background:rgba(1,0,80,.72);backdrop-filter:blur(8px);
+  color:var(--papel);font-size:1.05rem;opacity:0;transition:opacity .2s var(--curva),transform .2s var(--curva)}
+.lamina:hover .lupa{opacity:1}
+.lamina .lupa:hover{transform:scale(1.06)}
+.bloque.fuera-de-juego .lamina img{filter:grayscale(1) brightness(.6)}
+
+.panel{position:relative;padding:.72rem .95rem .8rem;border-left:1px solid rgba(201,198,232,.17);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.cabeza{display:grid;grid-template-columns:auto 1fr;gap:.6rem;align-items:baseline;min-width:0}
+.panel .orden{font-family:Gloock,serif;font-size:1.3rem;line-height:1;color:var(--coral);
+  font-variant-numeric:tabular-nums}
+.panel h3{font-size:1.05rem;line-height:1.2}
+.provisional{display:inline-block;font-size:.6rem;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--humo);padding:.12rem .44rem;border-radius:999px;
+  background:rgba(201,198,232,.14);margin-left:.4rem;vertical-align:.12em}
+.panel .que-es{font-size:.845rem;color:var(--humo);line-height:1.38;margin-top:.15rem}
+.panel .senal{font-size:.7rem;color:var(--verde);letter-spacing:.06em}
+
+.acciones{display:flex;gap:.28rem;flex-wrap:wrap;align-items:center;margin-top:auto}
+.acciones button{height:31px;min-width:31px;padding:0 .5rem;border-radius:8px;display:inline-grid;
+  place-items:center;background:rgba(255,255,255,.085);color:var(--humo);font-size:.84rem;line-height:1;
   transition:background .18s var(--curva),color .18s var(--curva)}
 .acciones button:hover{background:rgba(255,255,255,.2);color:var(--papel)}
 .acciones button.sacar:hover{background:rgba(249,62,69,.28);color:#ffb3b6}
-.acciones button[disabled]{opacity:.2;pointer-events:none}
-.nota{grid-column:1/-1}
-.nota textarea{width:100%;min-height:58px;resize:vertical;border-radius:11px;padding:.65rem .8rem;
-  background:rgba(0,0,0,.26);color:var(--papel);border:1px solid rgba(201,198,232,.18);
-  font:400 .9rem/1.45 Outfit,sans-serif}
-.nota textarea::placeholder{color:rgba(201,198,232,.48)}
-.nota textarea:focus{outline:0;border-color:rgba(201,198,232,.5)}
+.acciones button[disabled]{opacity:.22;pointer-events:none}
+.acciones .texto{font-size:.75rem;letter-spacing:.02em;gap:.3rem;display:inline-flex}
+.acciones .activo{background:rgba(126,224,168,.2);color:var(--verde)}
+.acciones .abrir{background:rgba(249,62,69,.18);color:#ffc4c7}
+.acciones .abrir.con-nota{background:rgba(126,224,168,.2);color:var(--verde)}
+.agarre{cursor:grab;user-select:none;letter-spacing:-2px;opacity:.55}
 
-#listaFuera .ficha{opacity:.5;background:rgba(255,255,255,.03)}
-#listaFuera .ficha:hover{opacity:.88}
-#listaFuera .mini{filter:grayscale(1)}
-.vacio{margin-top:1.3rem;padding:1.4rem;border-radius:14px;border:1px dashed rgba(201,198,232,.26);
-  color:var(--humo);font-size:.93rem;text-align:center}
+/* el detalle FLOTA: se abre encima, nunca estira la fila (si estirara, aparecería una
+   banda entre una imagen y la siguiente, que es justo lo que no puede pasar) */
+.detalle{position:absolute;top:0;left:0;right:0;z-index:30;padding:.9rem 1rem 1rem;
+  background:#0a0768;box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 0 0 1px rgba(201,198,232,.22);
+  border-radius:0 0 14px 14px;display:flex;flex-direction:column;gap:.6rem}
+.detalle[hidden]{display:none}
+.detalle .cerrar{position:absolute;top:.5rem;right:.6rem;width:28px;height:28px;border-radius:8px;
+  background:rgba(255,255,255,.1);color:var(--humo);display:grid;place-items:center;font-size:.8rem}
+.detalle .cerrar:hover{background:rgba(255,255,255,.22);color:var(--papel)}
+.detalle > h4{font-family:Gloock,serif;font-weight:400;font-size:1rem;padding-right:2rem}
+.sugiere{border-radius:12px;background:rgba(0,0,0,.26);padding:.65rem .75rem}
+.sugiere > b{display:block;font-size:.64rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--verde);margin-bottom:.3rem}
+.sugiere ul{list-style:none;display:flex;flex-direction:column;gap:.26rem}
+.sugiere li{font-size:.845rem;color:var(--humo);line-height:1.36;padding-left:.8rem;position:relative}
+.sugiere li::before{content:'·';position:absolute;left:.12rem;color:var(--coral);font-weight:700}
+.detalle textarea{width:100%;min-height:72px;resize:vertical;border-radius:11px;padding:.6rem .75rem;
+  background:rgba(0,0,0,.3);color:var(--papel);border:1px solid rgba(201,198,232,.2);
+  font:400 .88rem/1.45 Outfit,sans-serif}
+.detalle textarea::placeholder{color:rgba(201,198,232,.46)}
+.detalle textarea:focus{outline:0;border-color:rgba(201,198,232,.55)}
+.detalle textarea:disabled{opacity:.4}
+.adjuntos{display:flex;flex-wrap:wrap;gap:.4rem}
+.adjuntos figure{width:54px;height:54px;border-radius:9px;overflow:hidden;position:relative;background:#0a0566}
+.adjuntos img{width:100%;height:100%;object-fit:cover}
+.adjuntos .ok{position:absolute;right:2px;bottom:2px;font-size:.6rem;color:var(--verde)}
+.adjuntos .doc{display:grid;place-items:center;height:100%;font-size:.58rem;color:var(--humo);text-align:center;padding:.2rem}
 
-.cierre{margin-top:clamp(2.2rem,6vh,4rem);padding:clamp(1.4rem,4vw,2.5rem);border-radius:20px;
+@media(max-width:1000px){
+  .bloque{grid-template-columns:1fr}
+  .panel{border-left:0;border-top:1px solid rgba(201,198,232,.17)}
+  .lamina .lupa{opacity:1}
+}
+
+.vacio{margin:1.2rem var(--borde);padding:1.3rem;border-radius:14px;border:1px dashed rgba(201,198,232,.26);
+  color:var(--humo);font-size:.92rem;text-align:center;position:relative;z-index:1}
+
+/* ---------- cierre ---------- */
+.cierre{position:relative;z-index:1;margin:clamp(2rem,5vh,3.4rem) var(--borde);
+  padding:clamp(1.4rem,3.4vw,2.4rem);border-radius:20px;max-width:1100px;
   background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(201,198,232,.16);scroll-margin-top:5rem}
-.cierre h2{font-size:clamp(1.4rem,1rem + 1.4vw,2.1rem)}
-.cierre > p{font-size:.96rem;color:var(--humo);margin-top:.55rem;line-height:1.45;max-width:58ch}
-.campos{display:grid;grid-template-columns:1fr;gap:.7rem;margin-top:1.2rem}
+.cierre h2{font-size:clamp(1.4rem,1rem + 1.3vw,2rem)}
+.cierre > p{font-size:.95rem;color:var(--humo);margin-top:.5rem;line-height:1.45;max-width:60ch}
+.campos{display:grid;grid-template-columns:1fr;gap:.65rem;margin-top:1.1rem}
 @media(min-width:680px){.campos{grid-template-columns:1fr 1fr}}
-.campos label{display:block;font-size:.72rem;font-weight:600;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--humo);margin-bottom:.35rem}
-.campos input,.campos textarea{width:100%;border-radius:11px;padding:.7rem .85rem;
-  background:rgba(0,0,0,.26);color:var(--papel);border:1px solid rgba(201,198,232,.18);
-  font:400 .94rem/1.45 Outfit,sans-serif}
-.campos textarea{min-height:84px;resize:vertical;grid-column:1/-1}
+.campos label{display:block;font-size:.7rem;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--humo);margin-bottom:.3rem}
+.campos input,.campos textarea{width:100%;border-radius:11px;padding:.65rem .8rem;
+  background:rgba(0,0,0,.28);color:var(--papel);border:1px solid rgba(201,198,232,.18);
+  font:400 .92rem/1.45 Outfit,sans-serif}
+.campos textarea{min-height:80px;resize:vertical;grid-column:1/-1}
 .campos input:focus,.campos textarea:focus{outline:0;border-color:rgba(201,198,232,.5)}
-.enviar{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.25rem;padding:.9rem 1.7rem;
-  border-radius:999px;background:var(--papel);color:var(--tinta);font-weight:600;font-size:1rem;
+.enviar{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.1rem;padding:.85rem 1.6rem;
+  border-radius:999px;background:var(--papel);color:var(--tinta);font-weight:600;font-size:.98rem;
   transition:transform .2s var(--curva),box-shadow .2s var(--curva)}
 .enviar:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.42)}
-.guardado{margin-top:.85rem;font-size:.82rem;color:var(--humo);opacity:.78}
+.guardado{margin-top:.8rem;font-size:.8rem;color:var(--humo);opacity:.78}
 
-footer{position:relative;z-index:1;max-width:var(--ancho);margin:0 auto;
-  padding:2rem var(--borde) 3rem;border-top:1px solid rgba(201,198,232,.14);
-  display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
-footer img{width:110px;opacity:.8}
-footer span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--humo)}
+footer{position:relative;z-index:1;padding:2rem var(--borde) 3rem;border-top:1px solid rgba(201,198,232,.14);
+  display:flex;align-items:center;gap:1.05rem;flex-wrap:wrap}
+footer img{width:104px;opacity:.8}
+footer span{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--humo)}
+
+/* ---------- visores ---------- */
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100%;height:100%}
+dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
+.visor{width:100%;height:100%;display:flex;flex-direction:column;background:rgba(1,0,60,.6)}
+.visor-barra{display:flex;align-items:center;gap:.8rem;padding:.7rem var(--borde);flex-wrap:wrap;
+  border-bottom:1px solid rgba(201,198,232,.16);background:rgba(1,0,80,.86)}
+.visor-barra h3{font-size:1rem;color:var(--papel)}
+.visor-barra .meta{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--humo)}
+.visor-barra .der{margin-left:auto;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.visor-barra button{height:34px;padding:0 .8rem;border-radius:9px;background:rgba(255,255,255,.1);
+  color:var(--humo);font-size:.82rem}
+.visor-barra button:hover{background:rgba(255,255,255,.22);color:var(--papel)}
+.visor-barra button.activo{background:var(--papel);color:var(--tinta);font-weight:600}
+.visor-cuerpo{flex:1;overflow:auto;display:block;background:#0a0566}
+.visor-cuerpo img{width:100%;height:auto}
+.escenas{display:flex;gap:.35rem;overflow-x:auto;padding:.55rem var(--borde);
+  border-bottom:1px solid rgba(201,198,232,.12);background:rgba(1,0,80,.6)}
+.escenas button{flex:0 0 auto;height:30px;padding:0 .7rem;border-radius:999px;font-size:.76rem;
+  background:rgba(255,255,255,.08);color:var(--humo);white-space:nowrap}
+.escenas button:hover{background:rgba(255,255,255,.2);color:var(--papel)}
+.escenas button.activo{background:var(--coral);color:#fff;font-weight:600}
+/* el simulador: la web REAL dentro de un marco, encogida al % que se elija */
+.lienzo{flex:1;overflow:auto;background:#0a0566;display:grid;place-items:start center;padding:1rem}
+.marco-sim{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.6);
+  transform-origin:top center}
+.marco-sim iframe{display:block;border:0;background:#fff}
 </style>
 </head>
 <body>
@@ -171,153 +252,339 @@ footer span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color
 <header class="barra">
   <div class="dentro">
     <img src="img/futuro.png" alt="Futuro">
+    <span class="cuenta"><b id="nDentro">0</b> bloques · <b id="nFuera">0</b> fuera</span>
+    <span class="estado-guardado" id="estadoGuardado">guardado</span>
     <nav>
       <a href="#dentro">Tu web</a>
       <a href="#fuera-sec">Descartados</a>
-      <a href="#enviar">Enviar</a>
+      <a href="#enviar">Cerrar</a>
     </nav>
-    <span class="cuenta"><b id="nDentro">0</b> bloques · <b id="nFuera">0</b> fuera</span>
+    <button class="btn-sim" id="btnSimulador">Ver la web completa ⛶</button>
   </div>
 </header>
 
-<main class="marco">
-  <section class="intro">
-    <span class="rotulo">Carlos Edu · WebKit</span>
-    <h1>Arma <span class="degrade">tu web.</span></h1>
-    <p>Esta es tu página desarmada en bloques. <b>Mueve los que quieras, saca los que no</b> y deja escrito qué cambiarías en cada uno.</p>
-    <p>Lo que quede acá es exactamente lo que se construye.</p>
-    <div class="pasos">
-      <div class="paso-guia"><em>1</em><div><b>Ordena</b><span>Arrastra desde ⠿, o usa las flechas. En celular, las flechas.</span></div></div>
-      <div class="paso-guia"><em>2</em><div><b>Saca lo que no va</b><span>Con ✕ pasa a Descartados, y desde ahí vuelve cuando quieras.</span></div></div>
-      <div class="paso-guia"><em>3</em><div><b>Comenta</b><span>En cada bloque, qué cambiarías o qué contenido tuyo va ahí.</span></div></div>
-      <div class="paso-guia"><em>4</em><div><b>Envía</b><span>Un botón arma el mensaje con tu versión y lo manda por WhatsApp.</span></div></div>
-    </div>
-  </section>
+<section class="intro">
+  <span class="rotulo">Carlos Edu · WebKit</span>
+  <h1>Arma <span class="degrade">tu web.</span></h1>
+  <p>Esta es tu página desarmada en bloques, <b>en el orden en que se vería</b>. Cada imagen pega con la siguiente: si bajas, ves la web armándose de arriba hacia abajo.</p>
+  <p>Mueve los bloques que quieras, saca los que no van y deja escrito al costado qué cambiarías. Lo que quede acá es exactamente lo que se construye.</p>
 
-  <section class="seccion" id="dentro">
-    <h2>Tu web, en este orden</h2>
-    <p class="bajada">La portada y los tres beneficios ya quedaron aprobados: van anclados arriba y no se mueven. Todo lo demás es tuyo.</p>
-    <div class="lista" id="listaDentro"></div>
-  </section>
+  <div class="aviso">
+    <b>Importante: ningún bloque está cerrado.</b> Los nombres («los tres beneficios», «entrena desde tu nivel real») son <b>títulos provisionales de maqueta</b>, no el contenido final, y <b>todos se mueven</b>. Cada bloque trae sugerencias de qué puede ir ahí: son ideas, no obligaciones. Si quieres otra cosa en ese espacio, escríbelo y se cambia.
+  </div>
 
-  <section class="seccion" id="fuera-sec">
-    <h2>Descartados</h2>
-    <p class="bajada">Lo que saques aparece acá. No se borra: vuelve con ↑ cuando cambies de opinión.</p>
-    <div class="lista" id="listaFuera"></div>
-    <div class="vacio" id="vacioFuera">Por ahora no has descartado nada.</div>
-  </section>
+  <div class="pasos">
+    <div class="paso-guia"><em>1</em><div><b>Ordena</b><span>Arrastra desde ⠿, o usa ↑ ↓. En celular, las flechas.</span></div></div>
+    <div class="paso-guia"><em>2</em><div><b>Mira en grande</b><span>⛶ abre el bloque a pantalla completa. Arriba, «Ver la web completa» la muestra funcionando.</span></div></div>
+    <div class="paso-guia"><em>3</em><div><b>Comenta y adjunta</b><span>Escribe qué va ahí, sube fotos con 📎 o marca «lo envío después».</span></div></div>
+    <div class="paso-guia"><em>4</em><div><b>Listo, no hay que enviar</b><span>Todo se guarda solo mientras escribes. El botón de WhatsApp es solo para avisar que terminaste.</span></div></div>
+  </div>
+</section>
 
-  <section class="cierre" id="enviar">
-    <h2>Mándame tu versión</h2>
-    <p>Se arma un mensaje con el orden que dejaste, lo que descartaste y tus comentarios. Lo revisas antes de enviarlo.</p>
-    <div class="campos">
-      <div><label for="quien">Tu nombre</label><input id="quien" type="text" placeholder="Carlos Edu"></div>
-      <div><label for="colores">Colores y tipografía</label><input id="colores" type="text" placeholder="Códigos de color o la fuente, si los tienes"></div>
-      <div style="grid-column:1/-1"><label for="general">Algo más que deba saber</label><textarea id="general" placeholder="Materiales que vas a mandar, cosas que no quieres que aparezcan, lo que sea"></textarea></div>
-    </div>
-    <button class="enviar" id="btnEnviar">Enviar por WhatsApp &nbsp;↗</button>
-    <p class="guardado">Lo que escribes se guarda solo en este navegador. Puedes cerrar y volver después.</p>
-  </section>
-</main>
+<section class="titulo-seccion" id="dentro">
+  <h2>Tu web, en este orden</h2>
+  <p>La imagen de cada bloque empalma con la de abajo. La explicación va a la derecha, al costado de su imagen.</p>
+</section>
+<div class="carril" id="carrilDentro"></div>
+
+<section class="titulo-seccion" id="fuera-sec">
+  <h2>Descartados</h2>
+  <p>Lo que saques aparece acá, en gris. No se borra: vuelve con ↑ cuando cambies de opinión.</p>
+</section>
+<div class="carril" id="carrilFuera"></div>
+<div class="vacio" id="vacioFuera">Por ahora no has descartado nada.</div>
+
+<section class="cierre" id="enviar">
+  <h2>Un par de datos y listo</h2>
+  <p>Esto ya se está guardando solo. Lo de abajo es lo único que no está en ningún bloque.</p>
+  <div class="campos">
+    <div><label for="quien">Tu nombre</label><input id="quien" type="text" placeholder="Carlos Edu"></div>
+    <div><label for="colores">Colores y tipografía</label><input id="colores" type="text" placeholder="Códigos de color o la fuente, si los tienes"></div>
+    <div style="grid-column:1/-1"><label for="general">Algo más que deba saber</label><textarea id="general" placeholder="Materiales que vas a mandar, cosas que no quieres que aparezcan, lo que sea"></textarea></div>
+  </div>
+  <button class="enviar" id="btnEnviar">Avisar por WhatsApp que terminé &nbsp;↗</button>
+  <p class="guardado" id="pieGuardado">Se guarda solo, mientras escribes.</p>
+</section>
 
 <footer>
   <img src="img/futuro.png" alt="Futuro">
   <span>Carlos Edu WebKit · Diciembre 2026</span>
 </footer>
 
+<!-- visor de un bloque a pantalla completa -->
+<dialog id="visorBloque">
+  <div class="visor">
+    <div class="visor-barra">
+      <h3 id="visorTitulo">Bloque</h3>
+      <span class="meta" id="visorMeta"></span>
+      <div class="der">
+        <button id="visorPrev">← anterior</button>
+        <button id="visorNext">siguiente →</button>
+        <button id="visorCerrar">Cerrar ✕</button>
+      </div>
+    </div>
+    <div class="visor-cuerpo"><img id="visorImg" alt=""></div>
+  </div>
+</dialog>
+
+<!-- simulador: la web real, encogida -->
+<dialog id="visorSim">
+  <div class="visor">
+    <div class="visor-barra">
+      <h3>Tu web funcionando</h3>
+      <span class="meta">es la web real, encogida — se puede hacer clic adentro</span>
+      <div class="der">
+        <button class="escala" data-escala="0.6">60%</button>
+        <button class="escala activo" data-escala="0.68">68%</button>
+        <button class="escala" data-escala="0.75">75%</button>
+        <button id="simCerrar">Cerrar ✕</button>
+      </div>
+    </div>
+    <div class="escenas" id="simEscenas"></div>
+    <div class="lienzo">
+      <div class="marco-sim" id="marcoSim"><iframe id="simIframe" title="Tu web" loading="lazy"></iframe></div>
+    </div>
+  </div>
+</dialog>
+
 <div class="grano" aria-hidden="true"></div>
 
 <script>
 (() => {
-  /* Los 16 bloques que eligió Charlie. `fijo` marca los dos ya aprobados. */
+  /* ===========================================================================
+     LOS BLOQUES
+     `n` = título provisional de la maqueta (NO contenido final)
+     `d` = qué es ese bloque
+     `s` = qué PUEDE ir ahí (sugerencias, no obligaciones)
+     `ancla` = sección equivalente en la web real, para el simulador
+     =========================================================================== */
   const BLOQUES = [
-    {id:'hero', fijo:true, n:'Portada', d:'Su nombre, el titular y los dos botones', img:'hero'},
-    {id:'beneficios', fijo:true, n:'Los tres beneficios y «Entrena desde tu nivel real»', d:'1 a 1 · seguimiento real · resultados que se notan', img:'beneficios'},
-    {id:'empezar', n:'Empezar es simple, y nadie te suelta', d:'La primera sesión y el mismo entrenador de principio a fin', img:'empezar'},
-    {id:'transformaciones', n:'Personas reales, resultados reales', d:'La galería de antes y después, con un testimonio', img:'transformaciones'},
-    {id:'prensa', n:'Apareció en', d:'Los logos de los medios donde salió', img:'prensa'},
-    {id:'clientes', n:'Algunos de mis clientes satisfechos', d:'El carrusel con fotos de sus alumnos', img:'clientes'},
-    {id:'resenas-claro', n:'Reseñas de Google · versión clara', d:'Las seis opiniones sobre fondo blanco', img:'resenas-claro'},
-    {id:'resenas-oscuro', n:'Reseñas de Google · versión oscura', d:'Las mismas seis sobre fondo negro', img:'resenas-oscuro'},
-    {id:'agenda-calendario', n:'Agenda tu sesión · calendario', d:'Elige día y hora, y confirma por WhatsApp', img:'agenda-calendario'},
-    {id:'consejos', n:'Consejos de Carlos', d:'Tres notas cortas sobre entrenamiento', img:'consejos'},
-    {id:'faq-claro', n:'Lo que siempre nos preguntan', d:'Las preguntas frecuentes sobre fondo claro', img:'faq-claro'},
-    {id:'recursos', n:'Recursos gratis', d:'Guía, checklist y plantilla descargables', img:'recursos'},
-    {id:'contacto', n:'Agenda en un minuto · formulario', d:'Nombre, objetivo y nivel, más la dirección', img:'contacto'},
-    {id:'enzo-faq', n:'Entrena en Gimnasio Enzo', d:'El gimnasio, sus ventajas y las preguntas frecuentes', img:'enzo-faq'},
-    {id:'pie-oscuro', n:'Pie · versión oscura', d:'Menú, contacto y la firma de Charlie', img:'pie-oscuro'},
-    {id:'pie-degradado', n:'Pie · con degradado', d:'El mismo pie, con la franja de color arriba', img:'pie-degradado'},
+    {id:'hero', n:'Portada', img:'hero', ancla:'inicio',
+     d:'Lo primero que ve alguien: tu nombre, una frase y dos botones.',
+     s:['Una foto tuya entrenando o un retrato en el gimnasio','La frase con la que te presentas (hoy dice «el entrenador al que le importan tus resultados»)','Los dos botones: WhatsApp y agendar']},
+    {id:'beneficios', n:'Los tres beneficios', img:'beneficios', ancla:'servicios',
+     d:'Las razones por las que alguien te elige, en bloques cortos.',
+     s:['Pueden ser 3, 4 o 6: tú decides cuántas','Hoy están 1 a 1, seguimiento real y resultados que se notan','Acá también vive la idea de «entrena desde tu nivel real» — es un título de prueba, se puede cambiar o sacar']},
+    {id:'empezar', n:'Cómo se empieza', img:'empezar', ancla:'primera-sesion',
+     d:'Qué pasa desde que alguien escribe hasta la primera sesión.',
+     s:['Qué pasa en la primera sesión y cuánto dura','Qué tiene que llevar','Cómo se paga y si hay evaluación previa']},
+    {id:'transformaciones', n:'Antes y después', img:'transformaciones', ancla:'nosotros',
+     d:'La galería de resultados reales, con un testimonio.',
+     s:['De 3 a 6 casos, con foto antes y después (con permiso de la persona)','El tiempo que tomó cada uno','Si no tienes fotos: puede ir con cifras (kilos, meses, fuerza ganada)']},
+    {id:'prensa', n:'Con quién trabajo', img:'prensa', ancla:'gimnasio',
+     d:'Una fila de logos que respalda tu nombre.',
+     s:['Logos de gimnasios y empresas con las que trabajaste: Shots Gym, Roma Coleti Clínica','Medios donde apareciste','Certificaciones y marcas que te auspician']},
+    {id:'clientes', n:'Mis clientes', img:'clientes', ancla:'nosotros',
+     d:'Un carrusel con fotos de tus alumnos.',
+     s:['Fotos de alumnos entrenando (con su permiso)','Capturas de mensajes que te mandaron','Puede ser video corto en vez de foto']},
+    {id:'resenas-claro', n:'Reseñas de Google · fondo claro', img:'resenas-claro', ancla:'resenas',
+     d:'Tus opiniones reales de Google, sobre blanco.',
+     s:['Van las reseñas reales, tal como están en Google','Es una de dos versiones: clara u oscura, se elige una y la otra se descarta']},
+    {id:'resenas-oscuro', n:'Reseñas de Google · fondo oscuro', img:'resenas-oscuro', ancla:'resenas',
+     d:'Las mismas opiniones, sobre negro.',
+     s:['Mismo contenido que la versión clara','Si te gusta esta, saca la otra con ✕']},
+    {id:'agenda-calendario', n:'Agenda con calendario', img:'agenda-calendario', ancla:'agenda',
+     d:'Elige día y hora, y confirma por WhatsApp.',
+     s:['Tus horarios reales y los días que no atiendes','Cuántas sesiones por bloque','Si prefieres que te escriban directo, este bloque se puede sacar']},
+    {id:'consejos', n:'Consejos de Carlos', img:'consejos', ancla:'principios',
+     d:'Notas cortas tuyas sobre entrenamiento.',
+     s:['Los 3 consejos que repites siempre','Pueden ser videos cortos en vez de texto','Sirve para que Google y las IA te vean como el que sabe']},
+    {id:'faq-claro', n:'Preguntas frecuentes', img:'faq-claro', ancla:'preguntas',
+     d:'Las dudas de siempre, resueltas antes de que pregunten.',
+     s:['Las 5 preguntas que más te hacen por WhatsApp','Precio, duración, zona, si hay plan online','Mientras más claras, menos mensajes de ida y vuelta']},
+    {id:'recursos', n:'Recursos gratis', img:'recursos', ancla:'principios',
+     d:'Algo descargable a cambio de un correo.',
+     s:['Guía en PDF, plantilla de rutina, checklist','Te deja una lista de correos para después','Si no quieres regalar nada, este bloque se saca']},
+    {id:'contacto', n:'Formulario de contacto', img:'contacto', ancla:'contacto',
+     d:'Nombre, objetivo y nivel, más tu dirección.',
+     s:['Qué datos quieres pedir (mientras menos, más gente lo llena)','A qué WhatsApp o correo quieres que llegue','Dirección y mapa, si atiendes en un sitio fijo']},
+    {id:'enzo-faq', n:'Entrena en Gimnasio Enzo', img:'enzo-faq', ancla:'gimnasio',
+     d:'El gimnasio donde entrenas, con sus ventajas.',
+     s:['Fotos del gimnasio','Dirección, horarios y qué incluye','Si entrenas en varios sitios, se listan todos']},
+    {id:'pie-oscuro', n:'Pie · versión oscura', img:'pie-oscuro', ancla:'contacto',
+     d:'El cierre de la página: menú, contacto y tu firma.',
+     s:['Solo las redes que de verdad usas','Horario de atención y zona','Una de dos versiones: esta o la del degradado']},
+    {id:'pie-degradado', n:'Pie · con degradado', img:'pie-degradado', ancla:'contacto',
+     d:'El mismo cierre, con una franja de color arriba.',
+     s:['Mismo contenido que el pie oscuro','Si te gusta esta, saca la otra']},
   ];
-  const LLAVE = 'carlosedu-webkit-v1';
-  const WHATSAPP = '51925713315';
 
+  /* color del borde inferior de cada lámina: si el panel de la derecha queda más alto que
+     la imagen, el sobrante se rellena con ESE color y se lee como aire de la propia
+     sección, no como un hueco entre dos bloques */
+  const RELLENO = {"agenda-calendario":"#eeecec","beneficios":"#ffffff","clientes":"#9e7c88",
+    "consejos":"#252323","contacto":"#faf7f5","empezar":"#ffffff","enzo-faq":"#ffffff",
+    "faq-claro":"#ffffff","hero":"#c20839","pie-degradado":"#302225","pie-oscuro":"#111013",
+    "prensa":"#ffffff","recursos":"#e0d6d7","resenas-claro":"#ffffff","resenas-oscuro":"#211a1a",
+    "transformaciones":"#ffffff"};
+
+  /* proporción exacta de cada lámina (ancho 1600) */
+  const PROPORCION = {hero:780, beneficios:697, empezar:536, transformaciones:766, prensa:243,
+    clientes:780, 'resenas-claro':713, 'resenas-oscuro':736, 'agenda-calendario':548, consejos:497,
+    'faq-claro':653, recursos:511, contacto:696, 'enzo-faq':771, 'pie-oscuro':216, 'pie-degradado':340};
+
+  const LLAVE = 'carlosedu-webkit-v2';
+  const WHATSAPP = '51925713315';
+  const SLUG = 'carlosedu';
+  const WEB_REAL = '../carlosedu-v2/';
+  /* La página NO tiene llave de base de datos: solo el pase para llamar a la función
+     que guarda del lado del servidor. */
+  const GUARDA = 'https://zkdvyubhkoyipklrxgnj.supabase.co/functions/v1/webkit-guardar';
+  const PASE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InprZHZ5dWJoa295aXBrbHJ4Z25qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM5Nzk4NzUsImV4cCI6MjA4OTU1NTg3NX0.MP81GTqv-0QjPbyuwMVF1b1COJ42gGUlyPe1jxibbzY';
+
+  /* ---------- estado ---------- */
   let estado = cargar();
   function cargar(){
     try{
-      const g = JSON.parse(localStorage.getItem(LLAVE));
+      const g = JSON.parse(localStorage.getItem(LLAVE) || localStorage.getItem('carlosedu-webkit-v1'));
       if (g && Array.isArray(g.dentro) && Array.isArray(g.fuera)){
-        /* si mañana se agrega un bloque nuevo, entra al final en vez de perderse */
         const vistos = new Set([...g.dentro, ...g.fuera]);
         BLOQUES.forEach(b => { if(!vistos.has(b.id)) g.dentro.push(b.id); });
         g.notas = g.notas || {}; g.campos = g.campos || {};
+        g.despues = Array.isArray(g.despues) ? g.despues : [];
+        g.adjuntos = g.adjuntos || {};
         return g;
       }
     }catch(e){}
-    return { dentro: BLOQUES.map(b=>b.id), fuera: [], notas:{}, campos:{} };
+    return { dentro: BLOQUES.map(b=>b.id), fuera: [], notas:{}, campos:{}, despues:[], adjuntos:{} };
   }
-  function guardar(){ try{ localStorage.setItem(LLAVE, JSON.stringify(estado)); }catch(e){} }
 
+  const elEstado = document.getElementById('estadoGuardado');
+  let reloj = null;
+  function marcar(txt, falla){
+    elEstado.textContent = txt;
+    elEstado.classList.toggle('falla', !!falla);
+    elEstado.classList.add('visible');
+  }
+  function guardar(){
+    try{ localStorage.setItem(LLAVE, JSON.stringify(estado)); }catch(e){}
+    marcar('guardando…');
+    clearTimeout(reloj);
+    reloj = setTimeout(enviarEstado, 900);          /* autoguardado con pausa: no manda en cada tecla */
+  }
+  async function enviarEstado(extra){
+    const cuerpo = {
+      slug: SLUG,
+      cliente: (estado.campos.quien || '').trim() || 'Carlos Edu',
+      orden: estado.dentro, descartados: estado.fuera,
+      notas: estado.notas, despues: estado.despues, campos: estado.campos,
+      ...(extra || {})
+    };
+    try{
+      const r = await fetch(GUARDA, {method:'POST',
+        headers:{'content-type':'application/json','Authorization':'Bearer '+PASE},
+        body: JSON.stringify(cuerpo)});
+      if(!r.ok) throw new Error(r.status);
+      const h = new Date();
+      marcar('guardado ' + String(h.getHours()).padStart(2,'0') + ':' + String(h.getMinutes()).padStart(2,'0'));
+    }catch(e){
+      marcar('sin conexión · guardado en este equipo', true);
+    }
+  }
+
+  /* ---------- pintar ---------- */
   const porId = id => BLOQUES.find(b=>b.id===id);
-  const elDentro = document.getElementById('listaDentro');
-  const elFuera  = document.getElementById('listaFuera');
+  const cDentro = document.getElementById('carrilDentro');
+  const cFuera  = document.getElementById('carrilFuera');
   const vacioFuera = document.getElementById('vacioFuera');
-  const escapar = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-  function ficha(id, i, zona){
+  function bloqueHTML(id, i, zona){
     const b = porId(id); if(!b) return null;
-    const el = document.createElement('div');
-    el.className = 'ficha' + (b.fijo ? ' fija' : '');
+    const dentro = zona === 'dentro';
+    const esperando = estado.despues.includes(id);
+    const nota = (estado.notas[id]||'').trim();
+    const nAdj = (estado.adjuntos[id]||[]).length;
+    const el = document.createElement('article');
+    el.className = 'bloque' + (dentro ? '' : ' fuera-de-juego');
     el.dataset.id = id;
-    el.draggable = !b.fijo && zona === 'dentro';
+    el.draggable = dentro;
+    el.style.setProperty('--relleno', RELLENO[b.img] || '#0a0566');
+    el.style.setProperty('--ar', '1600/' + (PROPORCION[b.img] || 900));
     const total = estado.dentro.length;
-    const acciones = zona === 'dentro'
-      ? `<button class="subir" ${(i<=2||b.fijo)?'disabled':''} title="Subir" aria-label="Subir">↑</button>
-         <button class="bajar" ${(i===total-1||b.fijo)?'disabled':''} title="Bajar" aria-label="Bajar">↓</button>
-         <button class="sacar" ${b.fijo?'disabled':''} title="Sacar" aria-label="Sacar">✕</button>`
-      : `<button class="meter" title="Devolver a tu web" aria-label="Devolver">↑</button>`;
+    const acciones = dentro
+      ? `<button class="agarre" title="Arrastrar" aria-label="Arrastrar">⠿</button>
+         <button class="subir" ${i===0?'disabled':''} title="Subir" aria-label="Subir">↑</button>
+         <button class="bajar" ${i===total-1?'disabled':''} title="Bajar" aria-label="Bajar">↓</button>
+         <button class="sacar" title="Sacar de mi web" aria-label="Sacar">✕</button>
+         <button class="texto abrir ${(nota||nAdj||esperando)?'con-nota':''}">${nota||nAdj ? '✓ anotado' : 'qué va acá / comentar'}</button>`
+      : `<button class="meter texto" title="Devolver a tu web">↑ devolver a mi web</button>`;
     el.innerHTML =
-      `<div class="mango">
-         <span class="orden">${zona==='dentro' ? String(i+1).padStart(2,'0') : '—'}</span>
-         <span class="agarre" aria-hidden="true">⠿</span>
-       </div>
-       <figure class="mini"><img src="img/${b.img}.webp" alt="${escapar(b.n)}" loading="lazy"></figure>
-       <div class="cuerpo">
-         <b>${escapar(b.n)}</b><span>${escapar(b.d)}</span>
-         ${b.fijo ? '<span class="sello-fijo">Ya aprobado · no se mueve</span>' : ''}
-       </div>
-       <div class="acciones">${acciones}</div>
-       ${zona==='dentro' ? `<div class="nota"><textarea data-nota="${id}" placeholder="¿Qué cambiarías de este bloque? ¿Qué contenido tuyo va acá?">${escapar(estado.notas[id]||'')}</textarea></div>` : ''}`;
+      `<figure class="lamina">
+         <img src="img/full/${b.img}.webp" alt="${esc(b.n)}" loading="lazy" decoding="async">
+         <figcaption class="cinta">${dentro ? 'Bloque <b>'+String(i+1).padStart(2,'0')+'</b>' : 'Descartado'}</figcaption>
+         <button class="lupa ver" title="Ver a pantalla completa" aria-label="Ver a pantalla completa">⛶</button>
+       </figure>
+       <div class="panel">
+         <div class="cabeza">
+           <span class="orden">${dentro ? String(i+1).padStart(2,'0') : '—'}</span>
+           <div>
+             <h3>${esc(b.n)}<span class="provisional">nombre provisional</span></h3>
+             <p class="que-es">${esc(b.d)}</p>
+             ${esperando ? '<p class="senal">✓ lo envías después</p>' : ''}
+             ${nAdj ? '<p class="senal">📎 '+nAdj+' archivo(s) adjunto(s)</p>' : ''}
+           </div>
+         </div>
+         <div class="acciones">${acciones}</div>
+         ${dentro ? `<div class="detalle" hidden>
+             <button class="cerrar" title="Cerrar">✕</button>
+             <h4>${esc(b.n)}</h4>
+             <div class="sugiere"><b>Qué puede ir acá</b><ul>${b.s.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>
+             <textarea data-nota="${id}" ${esperando?'disabled':''} placeholder="¿Qué cambiarías de este bloque? ¿Qué contenido tuyo va acá?">${esc(estado.notas[id]||'')}</textarea>
+             <div class="acciones">
+               <button class="texto adjuntar">📎 adjuntar fotos</button>
+               <button class="texto luego ${esperando?'activo':''}">${esperando?'✓ lo envío después':'lo envío después'}</button>
+             </div>
+             <div class="adjuntos" data-adj="${id}"></div>
+             <input type="file" accept="image/*,application/pdf" multiple hidden data-file="${id}">
+           </div>` : ''}
+       </div>`;
     return el;
   }
 
-  function pintar(){
-    elDentro.innerHTML = ''; elFuera.innerHTML = '';
-    estado.dentro.forEach((id,i)=>{ const f = ficha(id,i,'dentro'); if(f) elDentro.appendChild(f); });
-    estado.fuera.forEach((id,i)=>{ const f = ficha(id,i,'fuera'); if(f) elFuera.appendChild(f); });
+  function pintar(reabrir){
+    cDentro.innerHTML = ''; cFuera.innerHTML = '';
+    estado.dentro.forEach((id,i)=>{ const f = bloqueHTML(id,i,'dentro'); if(f) cDentro.appendChild(f); });
+    estado.fuera.forEach((id,i)=>{ const f = bloqueHTML(id,i,'fuera'); if(f) cFuera.appendChild(f); });
     vacioFuera.style.display = estado.fuera.length ? 'none' : '';
     document.getElementById('nDentro').textContent = estado.dentro.length;
     document.getElementById('nFuera').textContent = estado.fuera.length;
+    Object.keys(estado.adjuntos).forEach(pintarAdjuntos);
+    if(reabrir){
+      const d = document.querySelector(`.bloque[data-id="${reabrir}"] .detalle`);
+      if(d) d.hidden = false;
+    }
     guardar();
   }
+  function pintarAdjuntos(id){
+    const caja = document.querySelector(`[data-adj="${id}"]`); if(!caja) return;
+    caja.innerHTML = (estado.adjuntos[id]||[]).map(a =>
+      `<figure title="${esc(a.nombre)}">${a.vista
+        ? `<img src="${a.vista}" alt="${esc(a.nombre)}">`
+        : `<span class="doc">${esc(a.nombre.slice(0,14))}</span>`}<span class="ok">✓</span></figure>`).join('');
+  }
 
-  /* flechas y quitar/devolver: el camino que SIEMPRE funciona, también en celular */
+  /* ---------- acciones ---------- */
   document.addEventListener('click', e=>{
-    const f = e.target.closest('.ficha'); if(!f) return;
-    const id = f.dataset.id, i = estado.dentro.indexOf(id);
-    if (e.target.closest('.subir') && i > 2){ estado.dentro.splice(i,1); estado.dentro.splice(i-1,0,id); pintar(); }
+    const art = e.target.closest('.bloque'); if(!art) return;
+    const id = art.dataset.id, i = estado.dentro.indexOf(id);
+    if (e.target.closest('.subir') && i > 0){ estado.dentro.splice(i,1); estado.dentro.splice(i-1,0,id); pintar(); }
     else if (e.target.closest('.bajar') && i >= 0 && i < estado.dentro.length-1){ estado.dentro.splice(i,1); estado.dentro.splice(i+1,0,id); pintar(); }
     else if (e.target.closest('.sacar') && i >= 0){ estado.dentro.splice(i,1); estado.fuera.push(id); pintar(); }
     else if (e.target.closest('.meter')){ const j = estado.fuera.indexOf(id); if(j>=0){ estado.fuera.splice(j,1); estado.dentro.push(id); pintar(); } }
+    else if (e.target.closest('.ver')){ abrirVisor(id); }
+    else if (e.target.closest('.abrir')){
+      document.querySelectorAll('.detalle').forEach(d=>{ if(d!==art.querySelector('.detalle')) d.hidden = true; });
+      const d = art.querySelector('.detalle'); d.hidden = !d.hidden;
+      if(!d.hidden) d.querySelector('textarea').focus();
+    }
+    else if (e.target.closest('.cerrar')){ art.querySelector('.detalle').hidden = true; }
+    else if (e.target.closest('.adjuntar')){ art.querySelector(`[data-file="${id}"]`).click(); }
+    else if (e.target.closest('.luego')){
+      const j = estado.despues.indexOf(id);
+      if(j>=0) estado.despues.splice(j,1); else estado.despues.push(id);
+      pintar(id);
+    }
   });
 
   document.addEventListener('input', e=>{
@@ -326,37 +593,176 @@ footer span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color
     else if (['quien','colores','general'].includes(t.id)){ estado.campos[t.id] = t.value; guardar(); }
   });
 
-  /* arrastrar: solo en computadora */
+  /* ---------- fotos: se encogen en el navegador y suben por la función ---------- */
+  document.addEventListener('change', async e=>{
+    const inp = e.target; if(!inp.dataset || !inp.dataset.file) return;
+    const id = inp.dataset.file;
+    for (const archivo of Array.from(inp.files||[])){
+      const vista = URL.createObjectURL(archivo);
+      estado.adjuntos[id] = [...(estado.adjuntos[id]||[]), {nombre: archivo.name, vista}];
+      pintarAdjuntos(id);
+      try{
+        const {datos, tipo} = await aBase64(archivo);
+        const r = await fetch(GUARDA, {method:'POST',
+          headers:{'content-type':'application/json','Authorization':'Bearer '+PASE},
+          body: JSON.stringify({slug:SLUG, accion:'adjunto', bloque:id, nombre:archivo.name, tipo, datos})});
+        if(!r.ok) throw new Error(r.status);
+        marcar('foto subida ✓');
+      }catch(err){ marcar('la foto no subió · vuelve a intentar', true); }
+    }
+    inp.value = '';
+    guardar();
+  });
+
+  function aBase64(archivo){
+    return new Promise((ok, mal)=>{
+      if (!/^image\//.test(archivo.type)){                /* pdf u otro: va tal cual */
+        const fr = new FileReader();
+        fr.onload = () => ok({datos: String(fr.result).split(',')[1], tipo: archivo.type});
+        fr.onerror = mal; fr.readAsDataURL(archivo); return;
+      }
+      const im = new Image();
+      im.onload = () => {
+        const max = 1600, k = Math.min(1, max/Math.max(im.width, im.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(im.width*k); c.height = Math.round(im.height*k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        ok({datos: c.toDataURL('image/jpeg', .82).split(',')[1], tipo:'image/jpeg'});
+      };
+      im.onerror = mal;
+      im.src = URL.createObjectURL(archivo);
+    });
+  }
+
+  /* ---------- arrastrar (computadora) ---------- */
   let arrastrado = null;
-  elDentro.addEventListener('dragstart', e=>{
-    const f = e.target.closest('.ficha'); if(!f || !f.draggable){ e.preventDefault(); return; }
+  cDentro.addEventListener('dragstart', e=>{
+    const f = e.target.closest('.bloque'); if(!f || !f.draggable){ e.preventDefault(); return; }
     arrastrado = f; f.classList.add('arrastrando');
     e.dataTransfer.effectAllowed = 'move';
     try{ e.dataTransfer.setData('text/plain', f.dataset.id); }catch(err){}
   });
-  elDentro.addEventListener('dragend', ()=>{
+  cDentro.addEventListener('dragend', ()=>{
     if(arrastrado) arrastrado.classList.remove('arrastrando');
     document.querySelectorAll('.destino').forEach(x=>x.classList.remove('destino'));
     arrastrado = null;
   });
-  elDentro.addEventListener('dragover', e=>{
+  cDentro.addEventListener('dragover', e=>{
     e.preventDefault();
-    const sobre = e.target.closest('.ficha');
+    const sobre = e.target.closest('.bloque');
     document.querySelectorAll('.destino').forEach(x=>x.classList.remove('destino'));
-    if (sobre && sobre !== arrastrado && !porId(sobre.dataset.id).fijo) sobre.classList.add('destino');
+    if (sobre && sobre !== arrastrado) sobre.classList.add('destino');
   });
-  elDentro.addEventListener('drop', e=>{
+  cDentro.addEventListener('drop', e=>{
     e.preventDefault();
-    const sobre = e.target.closest('.ficha');
+    const sobre = e.target.closest('.bloque');
     if(!arrastrado || !sobre || sobre === arrastrado) return;
     const idA = arrastrado.dataset.id, idB = sobre.dataset.id;
-    if (porId(idB).fijo) return;                 /* no se suelta sobre los anclados */
     const a = estado.dentro.indexOf(idA);
     estado.dentro.splice(a,1);
     estado.dentro.splice(estado.dentro.indexOf(idB), 0, idA);
     pintar();
   });
 
+  /* ---------- visor de un bloque ---------- */
+  const dlg = document.getElementById('visorBloque');
+  const vImg = document.getElementById('visorImg');
+  const vTit = document.getElementById('visorTitulo');
+  const vMet = document.getElementById('visorMeta');
+  let visorIdx = 0;
+  function abrirVisor(id){
+    visorIdx = Math.max(0, estado.dentro.indexOf(id));
+    if (estado.dentro.indexOf(id) < 0){ pintarVisorSuelto(id); }
+    else pintarVisor();
+    if(!dlg.open) dlg.showModal();
+  }
+  function pintarVisor(){
+    const id = estado.dentro[visorIdx]; const b = porId(id); if(!b) return;
+    vImg.src = 'img/full/' + b.img + '.webp'; vImg.alt = b.n;
+    vTit.textContent = b.n;
+    vMet.textContent = 'bloque ' + String(visorIdx+1).padStart(2,'0') + ' de ' + estado.dentro.length;
+    document.querySelector('.visor-cuerpo').scrollTop = 0;
+  }
+  function pintarVisorSuelto(id){
+    const b = porId(id);
+    vImg.src = 'img/full/' + b.img + '.webp'; vTit.textContent = b.n; vMet.textContent = 'descartado';
+  }
+  document.getElementById('visorPrev').onclick = ()=>{ if(visorIdx>0){ visorIdx--; pintarVisor(); } };
+  document.getElementById('visorNext').onclick = ()=>{ if(visorIdx<estado.dentro.length-1){ visorIdx++; pintarVisor(); } };
+  document.getElementById('visorCerrar').onclick = ()=> dlg.close();
+  dlg.addEventListener('keydown', e=>{
+    if(e.key==='ArrowLeft') document.getElementById('visorPrev').click();
+    if(e.key==='ArrowRight') document.getElementById('visorNext').click();
+  });
+
+  /* ---------- simulador de la web real ---------- */
+  const sim = document.getElementById('visorSim');
+  const marco = document.getElementById('marcoSim');
+  const ifr = document.getElementById('simIframe');
+  const ANCHO_REAL = 1440;
+  let escala = .68;
+  function dimensionar(){
+    const alto = Math.round(window.innerHeight / escala) - 40;
+    ifr.style.width = ANCHO_REAL + 'px';
+    ifr.style.height = Math.max(760, alto) + 'px';
+    marco.style.transform = 'scale(' + escala + ')';
+    marco.style.width = ANCHO_REAL + 'px';
+    marco.style.height = (ifr.offsetHeight || 900) + 'px';
+    marco.style.marginBottom = -Math.round((ifr.offsetHeight||900) * (1-escala)) + 'px';
+  }
+  document.getElementById('btnSimulador').onclick = ()=>{
+    if(!ifr.src) ifr.src = WEB_REAL;
+    if(!sim.open) sim.showModal();
+    dimensionar();
+    pintarEscenas();
+  };
+  document.getElementById('simCerrar').onclick = ()=> sim.close();
+  sim.querySelectorAll('.escala').forEach(btn=>{
+    btn.onclick = ()=>{
+      sim.querySelectorAll('.escala').forEach(b=>b.classList.remove('activo'));
+      btn.classList.add('activo');
+      escala = parseFloat(btn.dataset.escala);
+      dimensionar();
+    };
+  });
+  function pintarEscenas(){
+    const caja = document.getElementById('simEscenas');
+    caja.innerHTML = estado.dentro.map((id,i)=>{
+      const b = porId(id);
+      return `<button data-ancla="${b.ancla}" data-i="${i}">${String(i+1).padStart(2,'0')} · ${esc(b.n)}</button>`;
+    }).join('');
+    caja.querySelectorAll('button').forEach(btn=>{
+      btn.onclick = ()=>{
+        caja.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));
+        btn.classList.add('activo');
+        irAEscena(btn.dataset.ancla);
+      };
+    });
+  }
+  function irAEscena(ancla){
+    try{
+      const doc = ifr.contentDocument;
+      const destino = doc.getElementById(ancla);
+      if(destino) destino.scrollIntoView({behavior:'smooth', block:'start'});
+    }catch(e){}
+  }
+  /* la web real abre con un velo de «muestra privada»: dentro del simulador se saca solo.
+     Se quita el nodo directamente (no por clic) porque el clic depende de que el script
+     de la otra página ya haya registrado su manejador. */
+  function sacarVelo(){
+    try{
+      const doc = ifr.contentDocument; if(!doc) return;
+      const velo = doc.getElementById('futuro-portada'); if(velo) velo.remove();
+      doc.documentElement.classList.remove('fp-bloqueado');
+    }catch(e){}
+  }
+  ifr.addEventListener('load', ()=>{
+    sacarVelo(); setTimeout(sacarVelo, 400); setTimeout(sacarVelo, 1200);
+    dimensionar();
+  });
+  window.addEventListener('resize', ()=>{ if(sim.open) dimensionar(); });
+
+  /* ---------- aviso final por WhatsApp (ya no es el canal, es solo el aviso) ---------- */
   document.getElementById('btnEnviar').addEventListener('click', ()=>{
     const nombre = (document.getElementById('quien').value||'').trim();
     const L = ['*Mi versión de la web* — Carlos Edu WebKit'];
@@ -364,9 +770,12 @@ footer span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color
     L.push('', '*ESTE ES EL ORDEN:*');
     estado.dentro.forEach((id,i)=>{
       const b = porId(id); if(!b) return;
-      L.push(`${String(i+1).padStart(2,'0')}. ${b.n}${b.fijo?' (ya aprobado)':''}`);
+      const marca = estado.despues.includes(id) ? ' (lo envío después)' : '';
+      L.push(String(i+1).padStart(2,'0') + '. ' + b.n + marca);
       const nota = (estado.notas[id]||'').trim();
-      if(nota) L.push(`      ${nota}`);
+      if(nota) L.push('      ' + nota);
+      const adj = (estado.adjuntos[id]||[]).length;
+      if(adj) L.push('      ' + adj + ' foto(s) adjunta(s)');
     });
     if(estado.fuera.length){
       L.push('', '*FUERA:*');
@@ -376,6 +785,7 @@ footer span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color
     const gen = (document.getElementById('general').value||'').trim();
     if(col) L.push('', '*Colores y tipografía:* ' + col);
     if(gen) L.push('', '*Además:* ' + gen);
+    enviarEstado({enviado:true});
     window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(L.join('\n')), '_blank');
   });
 
