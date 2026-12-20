@@ -1,0 +1,40 @@
+# AVISO POR CORREO cuando un cliente termina su WebKit.
+#
+# Por que asi: GitHub ya le manda correo a Jim cuando un workflow falla (esos correos
+# llegan hoy, verificado). Entonces el aviso viaja por un canal que SI entrega, sin
+# cuentas nuevas ni servicios de terceros. El paso falla a proposito y el asunto del
+# correo dice quien termino. FormSubmit queda como primer intento desde la funcion,
+# pero demostro descartar envios seguidos en silencio (19-dic-2026).
+name: AVISO - un cliente termino su WebKit
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Buscar respuestas terminadas y sin avisar
+        env:
+          SUPA_SRV: ${{ secrets.SUPA_SRV }}
+        run: |
+          set -euo pipefail
+          URL="https://zkdvyubhkoyipklrxgnj.supabase.co/rest/v1/webkit_respuestas"
+          FILAS=$(curl -s "$URL?select=slug,cliente,actualizado_en&enviado=eq.true&avisado=eq.false" \
+            -H "apikey: $SUPA_SRV" -H "Authorization: Bearer $SUPA_SRV")
+          echo "respuesta: $FILAS"
+          if [ "$FILAS" = "[]" ]; then
+            echo "Nada nuevo. Todo en orden."
+            exit 0
+          fi
+          # se marca antes de avisar, para no repetir el correo cada 15 minutos
+          curl -s -X PATCH "$URL?enviado=eq.true&avisado=eq.false" \
+            -H "apikey: $SUPA_SRV" -H "Authorization: Bearer $SUPA_SRV" \
+            -H "content-type: application/json" -H "Prefer: return=minimal" \
+            -d '{"avisado": true}'
+          echo "::error::Un cliente termino su WebKit: $FILAS"
+          echo ""
+          echo "Mira sus respuestas en la tabla webkit_respuestas de Supabase."
+          exit 1
