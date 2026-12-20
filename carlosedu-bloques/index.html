@@ -8,28 +8,29 @@
 <link rel="icon" href="img/futuro.png">
 
 <!-- ===========================================================================
-     CARLOS EDU WEBKIT v2 · la web desarmada, de arriba hacia abajo
+     CARLOS EDU WEBKIT v3 · la web desarmada, de arriba hacia abajo
 
-     QUÉ ES: la página donde Charlie decide CÓMO queda su web. No es un
-     formulario: es su página real, partida en bloques, que él reordena, quita
-     y comenta. Primero se fija la estructura; recién sobre la estructura final
-     se le pide el contenido de cada bloque.
+     QUÉ ES: la página donde Charlie decide CÓMO queda su web y entrega el
+     contenido de cada bloque. No es un formulario: es su página real partida
+     en piezas que él reordena, cambia de versión, quita y completa.
 
-     LO QUE CAMBIÓ EN v2 (pedidos de Jim, 17-dic):
-     · ancho completo, imagen al 62% del viewport (antes miniatura de 168px)
-     · las imágenes EMPALMAN: mismo ancho exacto (1600px), cero gap vertical,
-       se lee como una infografía hacia abajo donde se ve la web armándose
-     · la explicación va a la DERECHA, al costado de su imagen
-     · NINGÚN bloque está cerrado: los nombres son provisionales y todos se
-       mueven. Cada bloque dice qué PUEDE ir ahí (sugerencias), no qué va
-     · botón de pantalla completa por bloque + visor con flechas
-     · "lo envío después" por bloque · adjuntar fotos desde la misma página
-     · autoguardado en vivo: no hay que apretar enviar
-     · simulador de la web real al 60/68/75%, escena por escena
+     LO QUE CAMBIÓ EN v3 (ajustes de Jim, 19-dic):
+     · lámina más chica por defecto (46% del carril) + control de ZOOM arriba
+     · vuelve la SEPARACIÓN entre bloques: línea de corte punteada, muy sutil
+     · cada bloque tiene su color propio (rampa derivada del degradado de Futuro)
+       y tipografía más grande y legible
+     · se arrastra el BLOQUE ENTERO, no solo el asa
+     · fuera las repeticiones: la franja «apareció en» salió de la lámina de
+       clientes y las preguntas frecuentes salieron de la de Gimnasio Enzo
+     · pares que son «uno u otro» (reseñas y pie) van como UNA sola pieza con
+       flecha para cambiar de versión
+     · el panel derecho ya no es el nombre del bloque: es LO QUE HAY QUE
+       ENTREGAR, abierto por defecto, con las recomendaciones concretas
+     · botón de guardar de verdad, con aviso a Futuro
 
      GUARDADO: cada cambio viaja a la Edge Function `webkit-guardar` de
-     Supabase (que escribe con service_role del lado servidor; la página NO
-     lleva llave de base de datos). localStorage queda como respaldo offline.
+     Supabase (escribe con service_role del lado servidor; la página no lleva
+     llave de base de datos). localStorage queda como respaldo offline.
      =========================================================================== -->
 
 <style>
@@ -40,23 +41,24 @@
 @font-face{font-family:Outfit;src:url(fonts/outfit-600.woff2) format('woff2');font-weight:600;font-display:swap}
 
 :root{
-  --tinta:#010050; --tinta-2:#05036e; --papel:#fff; --humo:#c9c6e8; --coral:#f93e45; --verde:#7ee0a8;
+  --tinta:#010050; --papel:#fff; --humo:#cfccec; --humo-vivo:#e4e2f5; --coral:#f93e45; --verde:#7ee0a8;
   --curva:cubic-bezier(.23,1,.32,1);
-  --borde:clamp(.9rem,2.2vw,2.4rem);
-  --col-img:62fr; --col-txt:38fr;
+  --borde:clamp(1rem,2.4vw,2.6rem);
+  --ancho:1660px;
+  --lam:46%;                /* ancho de la lámina · lo mueve el zoom de arriba */
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{background:var(--tinta);color:var(--papel);font-family:Outfit,'Helvetica Neue',Arial,sans-serif;
   font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
-h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.015em}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.015em}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-.halo{position:fixed;z-index:0;pointer-events:none;filter:blur(130px);opacity:.3;
+.halo{position:fixed;z-index:0;pointer-events:none;filter:blur(130px);opacity:.28;
   width:min(70vw,860px);aspect-ratio:1;border-radius:50%;
   background:linear-gradient(118deg,#5d41f8,#b85cac 52%,#f93e45);top:-26vh;right:-16vw}
-.grano{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+.grano{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 .degrade{background:linear-gradient(118deg,#5d41f8 0%,#b85cac 38%,#f93e45 62%,#b85cac 82%,#5d41f8 100%);
   background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -66,117 +68,132 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.degrade{animation:none}}
 
 /* ---------- barra ---------- */
-.barra{position:sticky;top:0;z-index:70;background:rgba(1,0,80,.92);backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(201,198,232,.16)}
-.barra .dentro{padding:.7rem var(--borde);display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-.barra img{width:78px;opacity:.85}
-.barra nav{display:flex;gap:1.1rem;font-size:.85rem;color:var(--humo);margin-left:auto}
-.barra nav a{color:inherit;text-decoration:none;transition:color .2s var(--curva)}
-.barra nav a:hover{color:var(--papel)}
-@media(max-width:860px){.barra nav{display:none}}
-.cuenta{font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--humo);white-space:nowrap}
+.barra{position:sticky;top:0;z-index:70;background:rgba(1,0,80,.93);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(207,204,236,.16)}
+.barra .dentro{max-width:var(--ancho);margin:0 auto;padding:.65rem var(--borde);
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.barra img{width:74px;opacity:.85}
+.cuenta{font-size:.73rem;letter-spacing:.11em;text-transform:uppercase;color:var(--humo);white-space:nowrap}
 .cuenta b{color:var(--papel);font-variant-numeric:tabular-nums}
-.estado-guardado{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--verde);
+.zoom{display:flex;align-items:center;gap:.5rem;margin-left:auto}
+.zoom span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--humo)}
+.zoom input[type=range]{width:clamp(90px,14vw,180px);accent-color:var(--coral);cursor:pointer}
+.zoom b{font-size:.76rem;color:var(--papel);font-variant-numeric:tabular-nums;min-width:3.1em;text-align:right}
+.estado-guardado{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--verde);
   white-space:nowrap;opacity:0;transition:opacity .3s var(--curva)}
-.estado-guardado.visible{opacity:.9}
+.estado-guardado.visible{opacity:.92}
 .estado-guardado.falla{color:#ffb3b6}
 .btn-sim{padding:.5rem 1rem;border-radius:999px;background:var(--papel);color:var(--tinta);
-  font-weight:600;font-size:.83rem;white-space:nowrap;transition:transform .18s var(--curva)}
+  font-weight:600;font-size:.82rem;white-space:nowrap;transition:transform .18s var(--curva)}
 .btn-sim:hover{transform:translateY(-1px)}
+@media(max-width:720px){.zoom{order:3;width:100%;margin-left:0;justify-content:space-between}}
 
 /* ---------- intro ---------- */
-.intro{position:relative;z-index:1;padding:clamp(2rem,6vh,4rem) var(--borde) clamp(1.2rem,3vh,2rem);
-  max-width:1500px}
+.marco{position:relative;z-index:1;max-width:var(--ancho);margin:0 auto;padding:0 var(--borde)}
+.intro{padding:clamp(2rem,5.5vh,3.6rem) 0 clamp(1rem,2.6vh,1.8rem)}
 .rotulo{display:block;font-size:.74rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--humo)}
-.intro h1{font-size:clamp(2.3rem,1rem + 4.4vw,4.4rem);margin:.5rem 0 1rem}
-.intro p{font-size:clamp(1rem,.94rem + .32vw,1.18rem);color:var(--humo);max-width:62ch;line-height:1.5}
-.intro p + p{margin-top:.55rem}
+.intro h1{font-size:clamp(2.2rem,1rem + 3.8vw,4rem);margin:.5rem 0 1rem}
+.intro p{font-size:clamp(1rem,.95rem + .3vw,1.16rem);color:var(--humo-vivo);max-width:64ch;line-height:1.55}
+.intro p + p{margin-top:.5rem}
 .intro b{color:var(--papel);font-weight:500}
-.aviso{margin-top:1.2rem;padding:.95rem 1.15rem;border-radius:14px;max-width:72ch;
+.aviso{margin-top:1.1rem;padding:1rem 1.2rem;border-radius:14px;max-width:78ch;
   background:rgba(249,62,69,.1);box-shadow:inset 0 0 0 1px rgba(249,62,69,.34);
-  font-size:.95rem;line-height:1.5;color:#ffd9db}
+  font-size:.97rem;line-height:1.55;color:#ffdcde}
 .aviso b{color:#fff}
-.pasos{display:grid;grid-template-columns:1fr;gap:.65rem;margin-top:1.3rem;max-width:1100px}
-@media(min-width:760px){.pasos{grid-template-columns:1fr 1fr}}
-.paso-guia{display:grid;grid-template-columns:auto 1fr;gap:.85rem;align-items:start;
-  padding:.9rem 1.05rem;border-radius:14px;background:rgba(255,255,255,.055)}
-.paso-guia em{font-style:normal;font-family:Gloock,serif;font-size:1.4rem;line-height:1;color:var(--coral)}
-.paso-guia b{display:block;font-weight:500;font-size:.96rem;margin-bottom:.18rem}
-.paso-guia span{font-size:.89rem;color:var(--humo);line-height:1.4}
+.pasos{display:grid;grid-template-columns:1fr;gap:.6rem;margin-top:1.2rem}
+@media(min-width:860px){.pasos{grid-template-columns:repeat(4,1fr)}}
+.paso-guia{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:start;
+  padding:.85rem 1rem;border-radius:14px;background:rgba(255,255,255,.055)}
+.paso-guia em{font-style:normal;font-family:Gloock,serif;font-size:1.35rem;line-height:1;color:var(--coral)}
+.paso-guia b{display:block;font-weight:500;font-size:.95rem;margin-bottom:.15rem}
+.paso-guia span{font-size:.875rem;color:var(--humo);line-height:1.42}
 
-.titulo-seccion{position:relative;z-index:1;padding:clamp(1.6rem,4vh,2.6rem) var(--borde) 1rem}
-.titulo-seccion h2{font-size:clamp(1.5rem,1rem + 1.5vw,2.2rem)}
-.titulo-seccion p{font-size:.95rem;color:var(--humo);margin-top:.45rem;max-width:68ch;line-height:1.45}
+.titulo-seccion{padding:clamp(1.5rem,3.5vh,2.4rem) 0 .9rem}
+.titulo-seccion h2{font-size:clamp(1.5rem,1rem + 1.4vw,2.1rem)}
+.titulo-seccion p{font-size:.96rem;color:var(--humo);margin-top:.4rem;max-width:70ch;line-height:1.5}
 
-/* ---------- el carril: imagen izquierda + explicación derecha, SIN gap vertical ---------- */
-.carril{position:relative;z-index:1;padding:0 var(--borde)}
-.bloque{display:grid;grid-template-columns:var(--col-img) var(--col-txt);align-items:stretch;
+/* ---------- los bloques ---------- */
+.carril{display:flex;flex-direction:column}
+.bloque{display:grid;grid-template-columns:var(--lam) 1fr;align-items:start;
+  cursor:grab;position:relative;padding:.55rem 0;
   transition:opacity .18s var(--curva)}
-.bloque.arrastrando{opacity:.35}
-.bloque.destino .lamina{box-shadow:inset 0 0 0 3px var(--coral)}
-/* la lámina: cero radio y cero margen, para que la de abajo EMPALME al milímetro */
-.lamina{position:relative;background:var(--relleno,#0a0566);overflow:hidden;line-height:0}
+.bloque:active{cursor:grabbing}
+.bloque + .bloque{border-top:1px dashed rgba(207,204,236,.26)}
+.bloque.arrastrando{opacity:.3}
+.bloque.destino{border-top:1px dashed var(--coral)}
+.bloque.destino::before{content:'';position:absolute;top:-1px;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--coral),transparent)}
+
+.lamina{position:relative;background:var(--relleno,#0a0566);overflow:hidden;line-height:0;
+  border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .lamina img{width:100%;height:auto;aspect-ratio:var(--ar,16/9)}
-.lamina .cinta{position:absolute;top:0;left:0;display:flex;align-items:center;gap:.5rem;
-  padding:.4rem .7rem;background:rgba(1,0,80,.78);backdrop-filter:blur(8px);
-  border-bottom-right-radius:12px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+.lamina .cinta{position:absolute;top:0;left:0;display:flex;align-items:center;gap:.45rem;
+  padding:.35rem .65rem;background:rgba(1,0,80,.8);backdrop-filter:blur(8px);
+  border-radius:10px 0 12px 0;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
   color:var(--humo);line-height:1.2}
-.lamina .cinta b{color:var(--papel);font-variant-numeric:tabular-nums;font-weight:600}
-.lamina .lupa{position:absolute;right:.6rem;bottom:.6rem;width:40px;height:40px;border-radius:11px;
-  display:grid;place-items:center;background:rgba(1,0,80,.72);backdrop-filter:blur(8px);
-  color:var(--papel);font-size:1.05rem;opacity:0;transition:opacity .2s var(--curva),transform .2s var(--curva)}
+.lamina .cinta b{color:var(--acento,#fff);font-variant-numeric:tabular-nums;font-weight:600}
+.lamina .lupa{position:absolute;right:.55rem;bottom:.55rem;width:38px;height:38px;border-radius:10px;
+  display:grid;place-items:center;background:rgba(1,0,80,.74);backdrop-filter:blur(8px);
+  color:var(--papel);font-size:1rem;opacity:0;transition:opacity .2s var(--curva)}
 .lamina:hover .lupa{opacity:1}
-.lamina .lupa:hover{transform:scale(1.06)}
-.bloque.fuera-de-juego .lamina img{filter:grayscale(1) brightness(.6)}
+.bloque.fuera-de-juego .lamina img{filter:grayscale(1) brightness(.62)}
 
-.panel{position:relative;padding:.72rem .95rem .8rem;border-left:1px solid rgba(201,198,232,.17);
-  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
-  display:flex;flex-direction:column;gap:.5rem;min-width:0}
-.cabeza{display:grid;grid-template-columns:auto 1fr;gap:.6rem;align-items:baseline;min-width:0}
-.panel .orden{font-family:Gloock,serif;font-size:1.3rem;line-height:1;color:var(--coral);
+.panel{position:relative;padding:.85rem 1.1rem 1rem 1.25rem;min-width:0;max-width:78ch;
+  border-left:3px solid var(--acento,#f93e45);
+  background:linear-gradient(100deg,color-mix(in srgb,var(--acento,#f93e45) 13%,transparent),rgba(255,255,255,.03) 62%);
+  border-radius:0 10px 10px 0;display:flex;flex-direction:column;gap:.55rem}
+.cabeza{display:grid;grid-template-columns:auto 1fr auto;gap:.65rem;align-items:start;min-width:0}
+@media(max-width:620px){
+  /* el control de versión no cabe al lado del título en un celular: baja a su línea */
+  .cabeza{grid-template-columns:auto 1fr}
+  .versiones{grid-column:1/-1;justify-self:start;margin-top:.1rem}
+}
+.panel .orden{font-family:Gloock,serif;font-size:1.5rem;line-height:1;color:var(--acento,#f93e45);
   font-variant-numeric:tabular-nums}
-.panel h3{font-size:1.05rem;line-height:1.2}
+.panel h3{font-size:1.22rem;line-height:1.2;color:#fff}
 .provisional{display:inline-block;font-size:.6rem;font-weight:600;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--humo);padding:.12rem .44rem;border-radius:999px;
-  background:rgba(201,198,232,.14);margin-left:.4rem;vertical-align:.12em}
-.panel .que-es{font-size:.845rem;color:var(--humo);line-height:1.38;margin-top:.15rem}
-.panel .senal{font-size:.7rem;color:var(--verde);letter-spacing:.06em}
+  text-transform:uppercase;color:var(--humo);padding:.12rem .45rem;border-radius:999px;
+  background:rgba(207,204,236,.15);margin-left:.45rem;vertical-align:.16em;white-space:nowrap}
+.panel .que-es{font-size:.93rem;color:var(--humo-vivo);line-height:1.5;margin-top:.2rem}
 
-.acciones{display:flex;gap:.28rem;flex-wrap:wrap;align-items:center;margin-top:auto}
-.acciones button{height:31px;min-width:31px;padding:0 .5rem;border-radius:8px;display:inline-grid;
-  place-items:center;background:rgba(255,255,255,.085);color:var(--humo);font-size:.84rem;line-height:1;
+/* cambiar de versión (pares que son uno u otro) */
+.versiones{display:flex;align-items:center;gap:.3rem;background:rgba(0,0,0,.3);border-radius:999px;
+  padding:.2rem;white-space:nowrap;max-width:100%;overflow:hidden}
+.versiones button{width:26px;height:26px;border-radius:999px;display:grid;place-items:center;
+  color:var(--acento,#fff);font-size:.8rem}
+.versiones button:hover{background:rgba(255,255,255,.16)}
+.versiones span{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--humo);padding:0 .25rem}
+
+.pide{border-radius:12px;background:rgba(0,0,0,.26);padding:.75rem .85rem;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acento,#f93e45) 24%,transparent)}
+.pide > b{display:block;font-size:.67rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--acento,#f93e45);margin-bottom:.4rem}
+.pide ul{list-style:none;display:flex;flex-direction:column;gap:.34rem}
+.pide li{font-size:.925rem;color:var(--humo-vivo);line-height:1.46;padding-left:1rem;position:relative}
+.pide li::before{content:'';position:absolute;left:.1rem;top:.55em;width:5px;height:5px;border-radius:50%;
+  background:var(--acento,#f93e45)}
+.pide li b{color:#fff;font-weight:500}
+.ojo{margin-top:.5rem;font-size:.87rem;line-height:1.45;color:#ffd9db;
+  background:rgba(249,62,69,.14);border-radius:9px;padding:.5rem .65rem}
+.ojo b{color:#fff}
+
+.panel textarea{width:100%;min-height:64px;resize:vertical;border-radius:11px;padding:.65rem .8rem;
+  background:rgba(0,0,0,.3);color:var(--papel);border:1px solid rgba(207,204,236,.22);
+  font:400 .93rem/1.5 Outfit,sans-serif}
+.panel textarea::placeholder{color:rgba(207,204,236,.5)}
+.panel textarea:focus{outline:0;border-color:var(--acento,#f93e45)}
+.panel textarea:disabled{opacity:.42}
+
+.acciones{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center;margin-top:auto}
+.acciones button{height:32px;min-width:32px;padding:0 .55rem;border-radius:8px;display:inline-grid;
+  place-items:center;background:rgba(255,255,255,.09);color:var(--humo-vivo);font-size:.85rem;line-height:1;
   transition:background .18s var(--curva),color .18s var(--curva)}
-.acciones button:hover{background:rgba(255,255,255,.2);color:var(--papel)}
-.acciones button.sacar:hover{background:rgba(249,62,69,.28);color:#ffb3b6}
+.acciones button:hover{background:rgba(255,255,255,.22);color:var(--papel)}
+.acciones button.sacar:hover{background:rgba(249,62,69,.3);color:#ffb3b6}
 .acciones button[disabled]{opacity:.22;pointer-events:none}
-.acciones .texto{font-size:.75rem;letter-spacing:.02em;gap:.3rem;display:inline-flex}
-.acciones .activo{background:rgba(126,224,168,.2);color:var(--verde)}
-.acciones .abrir{background:rgba(249,62,69,.18);color:#ffc4c7}
-.acciones .abrir.con-nota{background:rgba(126,224,168,.2);color:var(--verde)}
-.agarre{cursor:grab;user-select:none;letter-spacing:-2px;opacity:.55}
+.acciones .texto{font-size:.78rem;letter-spacing:.02em;gap:.3rem;display:inline-flex}
+.acciones .activo{background:rgba(126,224,168,.22);color:var(--verde)}
 
-/* el detalle FLOTA: se abre encima, nunca estira la fila (si estirara, aparecería una
-   banda entre una imagen y la siguiente, que es justo lo que no puede pasar) */
-.detalle{position:absolute;top:0;left:0;right:0;z-index:30;padding:.9rem 1rem 1rem;
-  background:#0a0768;box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 0 0 1px rgba(201,198,232,.22);
-  border-radius:0 0 14px 14px;display:flex;flex-direction:column;gap:.6rem}
-.detalle[hidden]{display:none}
-.detalle .cerrar{position:absolute;top:.5rem;right:.6rem;width:28px;height:28px;border-radius:8px;
-  background:rgba(255,255,255,.1);color:var(--humo);display:grid;place-items:center;font-size:.8rem}
-.detalle .cerrar:hover{background:rgba(255,255,255,.22);color:var(--papel)}
-.detalle > h4{font-family:Gloock,serif;font-weight:400;font-size:1rem;padding-right:2rem}
-.sugiere{border-radius:12px;background:rgba(0,0,0,.26);padding:.65rem .75rem}
-.sugiere > b{display:block;font-size:.64rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--verde);margin-bottom:.3rem}
-.sugiere ul{list-style:none;display:flex;flex-direction:column;gap:.26rem}
-.sugiere li{font-size:.845rem;color:var(--humo);line-height:1.36;padding-left:.8rem;position:relative}
-.sugiere li::before{content:'·';position:absolute;left:.12rem;color:var(--coral);font-weight:700}
-.detalle textarea{width:100%;min-height:72px;resize:vertical;border-radius:11px;padding:.6rem .75rem;
-  background:rgba(0,0,0,.3);color:var(--papel);border:1px solid rgba(201,198,232,.2);
-  font:400 .88rem/1.45 Outfit,sans-serif}
-.detalle textarea::placeholder{color:rgba(201,198,232,.46)}
-.detalle textarea:focus{outline:0;border-color:rgba(201,198,232,.55)}
-.detalle textarea:disabled{opacity:.4}
 .adjuntos{display:flex;flex-wrap:wrap;gap:.4rem}
 .adjuntos figure{width:54px;height:54px;border-radius:9px;overflow:hidden;position:relative;background:#0a0566}
 .adjuntos img{width:100%;height:100%;object-fit:cover}
@@ -185,61 +202,69 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 @media(max-width:1000px){
   .bloque{grid-template-columns:1fr}
-  .panel{border-left:0;border-top:1px solid rgba(201,198,232,.17)}
+  .lamina{border-radius:10px 10px 0 0}
+  .panel{border-left:0;border-top:3px solid var(--acento,#f93e45);border-radius:0 0 10px 10px;max-width:none}
   .lamina .lupa{opacity:1}
 }
 
-.vacio{margin:1.2rem var(--borde);padding:1.3rem;border-radius:14px;border:1px dashed rgba(201,198,232,.26);
-  color:var(--humo);font-size:.92rem;text-align:center;position:relative;z-index:1}
+.vacio{margin:1rem 0;padding:1.2rem;border-radius:14px;border:1px dashed rgba(207,204,236,.26);
+  color:var(--humo);font-size:.92rem;text-align:center}
 
 /* ---------- cierre ---------- */
-.cierre{position:relative;z-index:1;margin:clamp(2rem,5vh,3.4rem) var(--borde);
-  padding:clamp(1.4rem,3.4vw,2.4rem);border-radius:20px;max-width:1100px;
-  background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(201,198,232,.16);scroll-margin-top:5rem}
+.cierre{margin:clamp(2rem,5vh,3.2rem) 0;padding:clamp(1.4rem,3.2vw,2.3rem);border-radius:20px;
+  background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(207,204,236,.16);scroll-margin-top:5rem}
 .cierre h2{font-size:clamp(1.4rem,1rem + 1.3vw,2rem)}
-.cierre > p{font-size:.95rem;color:var(--humo);margin-top:.5rem;line-height:1.45;max-width:60ch}
-.campos{display:grid;grid-template-columns:1fr;gap:.65rem;margin-top:1.1rem}
+.cierre > p{font-size:.96rem;color:var(--humo-vivo);margin-top:.5rem;line-height:1.5;max-width:64ch}
+.campos{display:grid;grid-template-columns:1fr;gap:.65rem;margin-top:1.1rem;max-width:900px}
 @media(min-width:680px){.campos{grid-template-columns:1fr 1fr}}
 .campos label{display:block;font-size:.7rem;font-weight:600;letter-spacing:.16em;
   text-transform:uppercase;color:var(--humo);margin-bottom:.3rem}
-.campos input,.campos textarea{width:100%;border-radius:11px;padding:.65rem .8rem;
-  background:rgba(0,0,0,.28);color:var(--papel);border:1px solid rgba(201,198,232,.18);
-  font:400 .92rem/1.45 Outfit,sans-serif}
-.campos textarea{min-height:80px;resize:vertical;grid-column:1/-1}
-.campos input:focus,.campos textarea:focus{outline:0;border-color:rgba(201,198,232,.5)}
-.enviar{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.1rem;padding:.85rem 1.6rem;
-  border-radius:999px;background:var(--papel);color:var(--tinta);font-weight:600;font-size:.98rem;
+.campos input,.campos textarea{width:100%;border-radius:11px;padding:.68rem .85rem;
+  background:rgba(0,0,0,.3);color:var(--papel);border:1px solid rgba(207,204,236,.2);
+  font:400 .94rem/1.5 Outfit,sans-serif}
+.campos textarea{min-height:84px;resize:vertical;grid-column:1/-1}
+.campos input:focus,.campos textarea:focus{outline:0;border-color:rgba(207,204,236,.55)}
+.botonera{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1.2rem}
+.enviar{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.7rem;
+  border-radius:999px;background:var(--papel);color:var(--tinta);font-weight:600;font-size:1rem;
   transition:transform .2s var(--curva),box-shadow .2s var(--curva)}
 .enviar:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.42)}
-.guardado{margin-top:.8rem;font-size:.8rem;color:var(--humo);opacity:.78}
+.enviar.ok{background:var(--verde)}
+.segundo{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.3rem;border-radius:999px;
+  background:rgba(255,255,255,.1);color:var(--humo-vivo);font-size:.92rem}
+.segundo:hover{background:rgba(255,255,255,.2);color:#fff}
+.guardado{margin-top:.85rem;font-size:.84rem;color:var(--humo);line-height:1.5}
+.recibo{margin-top:.9rem;padding:.8rem 1rem;border-radius:12px;background:rgba(126,224,168,.14);
+  box-shadow:inset 0 0 0 1px rgba(126,224,168,.4);color:#d6ffe8;font-size:.92rem;line-height:1.5}
+.recibo[hidden]{display:none}
 
-footer{position:relative;z-index:1;padding:2rem var(--borde) 3rem;border-top:1px solid rgba(201,198,232,.14);
-  display:flex;align-items:center;gap:1.05rem;flex-wrap:wrap}
-footer img{width:104px;opacity:.8}
+footer{position:relative;z-index:1;max-width:var(--ancho);margin:0 auto;
+  padding:2rem var(--borde) 3rem;border-top:1px solid rgba(207,204,236,.14);
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+footer img{width:100px;opacity:.8}
 footer span{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--humo)}
 
 /* ---------- visores ---------- */
 dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100%;height:100%}
-dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
+dialog::backdrop{background:rgba(1,0,40,.94);backdrop-filter:blur(6px)}
 .visor{width:100%;height:100%;display:flex;flex-direction:column;background:rgba(1,0,60,.6)}
-.visor-barra{display:flex;align-items:center;gap:.8rem;padding:.7rem var(--borde);flex-wrap:wrap;
-  border-bottom:1px solid rgba(201,198,232,.16);background:rgba(1,0,80,.86)}
+.visor-barra{display:flex;align-items:center;gap:.8rem;padding:.65rem var(--borde);flex-wrap:wrap;
+  border-bottom:1px solid rgba(207,204,236,.16);background:rgba(1,0,80,.88)}
 .visor-barra h3{font-size:1rem;color:var(--papel)}
-.visor-barra .meta{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--humo)}
+.visor-barra .meta{font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:var(--humo)}
 .visor-barra .der{margin-left:auto;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
-.visor-barra button{height:34px;padding:0 .8rem;border-radius:9px;background:rgba(255,255,255,.1);
-  color:var(--humo);font-size:.82rem}
+.visor-barra button{height:33px;padding:0 .8rem;border-radius:9px;background:rgba(255,255,255,.1);
+  color:var(--humo-vivo);font-size:.82rem}
 .visor-barra button:hover{background:rgba(255,255,255,.22);color:var(--papel)}
 .visor-barra button.activo{background:var(--papel);color:var(--tinta);font-weight:600}
-.visor-cuerpo{flex:1;overflow:auto;display:block;background:#0a0566}
+.visor-cuerpo{flex:1;overflow:auto;background:#0a0566}
 .visor-cuerpo img{width:100%;height:auto}
-.escenas{display:flex;gap:.35rem;overflow-x:auto;padding:.55rem var(--borde);
-  border-bottom:1px solid rgba(201,198,232,.12);background:rgba(1,0,80,.6)}
-.escenas button{flex:0 0 auto;height:30px;padding:0 .7rem;border-radius:999px;font-size:.76rem;
+.escenas{display:flex;gap:.35rem;overflow-x:auto;padding:.5rem var(--borde);
+  border-bottom:1px solid rgba(207,204,236,.12);background:rgba(1,0,80,.6)}
+.escenas button{flex:0 0 auto;height:29px;padding:0 .7rem;border-radius:999px;font-size:.75rem;
   background:rgba(255,255,255,.08);color:var(--humo);white-space:nowrap}
 .escenas button:hover{background:rgba(255,255,255,.2);color:var(--papel)}
 .escenas button.activo{background:var(--coral);color:#fff;font-weight:600}
-/* el simulador: la web REAL dentro de un marco, encogida al % que se elija */
 .lienzo{flex:1;overflow:auto;background:#0a0566;display:grid;place-items:start center;padding:1rem}
 .marco-sim{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.6);
   transform-origin:top center}
@@ -254,64 +279,66 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
     <img src="img/futuro.png" alt="Futuro">
     <span class="cuenta"><b id="nDentro">0</b> bloques · <b id="nFuera">0</b> fuera</span>
     <span class="estado-guardado" id="estadoGuardado">guardado</span>
-    <nav>
-      <a href="#dentro">Tu web</a>
-      <a href="#fuera-sec">Descartados</a>
-      <a href="#enviar">Cerrar</a>
-    </nav>
+    <div class="zoom">
+      <span>Zoom</span>
+      <input type="range" id="zoom" min="28" max="78" step="2" value="46" aria-label="Tamaño de las láminas">
+      <b id="zoomVal">46%</b>
+    </div>
     <button class="btn-sim" id="btnSimulador">Ver la web completa ⛶</button>
   </div>
 </header>
 
-<section class="intro">
-  <span class="rotulo">Carlos Edu · WebKit</span>
-  <h1>Arma <span class="degrade">tu web.</span></h1>
-  <p>Esta es tu página desarmada en bloques, <b>en el orden en que se vería</b>. Cada imagen pega con la siguiente: si bajas, ves la web armándose de arriba hacia abajo.</p>
-  <p>Mueve los bloques que quieras, saca los que no van y deja escrito al costado qué cambiarías. Lo que quede acá es exactamente lo que se construye.</p>
+<main class="marco">
+  <section class="intro">
+    <span class="rotulo">Carlos Edu · WebKit</span>
+    <h1>Arma <span class="degrade">tu web.</span></h1>
+    <p>Esta es tu página desarmada en bloques, en el orden en que se vería. <b>Arrastra el bloque completo</b> para moverlo, saca lo que no va y completa al costado lo que falta.</p>
+    <div class="aviso">
+      <b>Dos cosas antes de empezar.</b> Una: el nombre de cada bloque («los tres beneficios», «entrena desde tu nivel real») es un <b>título provisional de maqueta</b> y todos se mueven. Dos: lo que te pedimos adentro de cada bloque <b>no es opcional</b> — es la información con la que se construye tu web. Lo que no mandes, no existe en la página.
+    </div>
+    <div class="pasos">
+      <div class="paso-guia"><em>1</em><div><b>Ordena</b><span>Arrastra el bloque entero desde donde quieras, o usa ↑ ↓.</span></div></div>
+      <div class="paso-guia"><em>2</em><div><b>Elige versión</b><span>Donde dice «1 de 2», con ◀ ▶ cambias entre las dos versiones de ese bloque.</span></div></div>
+      <div class="paso-guia"><em>3</em><div><b>Completa</b><span>Escribe el contenido real, sube fotos o marca «lo envío después».</span></div></div>
+      <div class="paso-guia"><em>4</em><div><b>Guarda</b><span>Se guarda solo mientras escribes. Al final, el botón verde le avisa a Futuro.</span></div></div>
+    </div>
+  </section>
 
-  <div class="aviso">
-    <b>Importante: ningún bloque está cerrado.</b> Los nombres («los tres beneficios», «entrena desde tu nivel real») son <b>títulos provisionales de maqueta</b>, no el contenido final, y <b>todos se mueven</b>. Cada bloque trae sugerencias de qué puede ir ahí: son ideas, no obligaciones. Si quieres otra cosa en ese espacio, escríbelo y se cambia.
-  </div>
+  <section class="titulo-seccion" id="dentro">
+    <h2>Tu web, en este orden</h2>
+    <p>El tamaño de las láminas lo mueves con el zoom de arriba. Para ver una en grande, ⛶.</p>
+  </section>
+  <div class="carril" id="carrilDentro"></div>
 
-  <div class="pasos">
-    <div class="paso-guia"><em>1</em><div><b>Ordena</b><span>Arrastra desde ⠿, o usa ↑ ↓. En celular, las flechas.</span></div></div>
-    <div class="paso-guia"><em>2</em><div><b>Mira en grande</b><span>⛶ abre el bloque a pantalla completa. Arriba, «Ver la web completa» la muestra funcionando.</span></div></div>
-    <div class="paso-guia"><em>3</em><div><b>Comenta y adjunta</b><span>Escribe qué va ahí, sube fotos con 📎 o marca «lo envío después».</span></div></div>
-    <div class="paso-guia"><em>4</em><div><b>Listo, no hay que enviar</b><span>Todo se guarda solo mientras escribes. El botón de WhatsApp es solo para avisar que terminaste.</span></div></div>
-  </div>
-</section>
+  <section class="titulo-seccion" id="fuera-sec">
+    <h2>Descartados</h2>
+    <p>Lo que saques aparece acá, en gris. No se borra: vuelve con ↑ cuando cambies de opinión.</p>
+  </section>
+  <div class="carril" id="carrilFuera"></div>
+  <div class="vacio" id="vacioFuera">Por ahora no has descartado nada.</div>
 
-<section class="titulo-seccion" id="dentro">
-  <h2>Tu web, en este orden</h2>
-  <p>La imagen de cada bloque empalma con la de abajo. La explicación va a la derecha, al costado de su imagen.</p>
-</section>
-<div class="carril" id="carrilDentro"></div>
-
-<section class="titulo-seccion" id="fuera-sec">
-  <h2>Descartados</h2>
-  <p>Lo que saques aparece acá, en gris. No se borra: vuelve con ↑ cuando cambies de opinión.</p>
-</section>
-<div class="carril" id="carrilFuera"></div>
-<div class="vacio" id="vacioFuera">Por ahora no has descartado nada.</div>
-
-<section class="cierre" id="enviar">
-  <h2>Un par de datos y listo</h2>
-  <p>Esto ya se está guardando solo. Lo de abajo es lo único que no está en ningún bloque.</p>
-  <div class="campos">
-    <div><label for="quien">Tu nombre</label><input id="quien" type="text" placeholder="Carlos Edu"></div>
-    <div><label for="colores">Colores y tipografía</label><input id="colores" type="text" placeholder="Códigos de color o la fuente, si los tienes"></div>
-    <div style="grid-column:1/-1"><label for="general">Algo más que deba saber</label><textarea id="general" placeholder="Materiales que vas a mandar, cosas que no quieres que aparezcan, lo que sea"></textarea></div>
-  </div>
-  <button class="enviar" id="btnEnviar">Avisar por WhatsApp que terminé &nbsp;↗</button>
-  <p class="guardado" id="pieGuardado">Se guarda solo, mientras escribes.</p>
-</section>
+  <section class="cierre" id="enviar">
+    <h2>Guardar y avisar</h2>
+    <p>Todo lo que escribes se va guardando solo. Cuando termines, aprieta el botón: le llega el aviso a Futuro con tu versión completa.</p>
+    <div class="campos">
+      <div><label for="quien">Tu nombre</label><input id="quien" type="text" placeholder="Carlos Edu"></div>
+      <div><label for="colores">Colores y tipografía</label><input id="colores" type="text" placeholder="Códigos de color o la fuente, si los tienes"></div>
+      <div style="grid-column:1/-1"><label for="general">Algo más que deba saber</label><textarea id="general" placeholder="Materiales que vas a mandar, cosas que no quieres que aparezcan, lo que sea"></textarea></div>
+    </div>
+    <div class="botonera">
+      <button class="enviar" id="btnGuardar">Guardar mis respuestas y avisar &nbsp;✓</button>
+      <button class="segundo" id="btnCopiar">Copiar mi resumen ⧉</button>
+    </div>
+    <div class="recibo" id="recibo" hidden></div>
+    <p class="guardado">Lo que escribes se guarda en el momento, sin apretar nada. El botón verde solo sirve para avisar que terminaste. El segundo copia todo tu resumen por si lo quieres mandar por tu cuenta.</p>
+  </section>
+</main>
 
 <footer>
   <img src="img/futuro.png" alt="Futuro">
   <span>Carlos Edu WebKit · Diciembre 2026</span>
 </footer>
 
-<!-- visor de un bloque a pantalla completa -->
 <dialog id="visorBloque">
   <div class="visor">
     <div class="visor-barra">
@@ -327,15 +354,15 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
   </div>
 </dialog>
 
-<!-- simulador: la web real, encogida -->
 <dialog id="visorSim">
   <div class="visor">
     <div class="visor-barra">
       <h3>Tu web funcionando</h3>
       <span class="meta">es la web real, encogida — se puede hacer clic adentro</span>
       <div class="der">
-        <button class="escala" data-escala="0.6">60%</button>
-        <button class="escala activo" data-escala="0.68">68%</button>
+        <button class="escala" data-escala="0.5">50%</button>
+        <button class="escala activo" data-escala="0.6">60%</button>
+        <button class="escala" data-escala="0.68">68%</button>
         <button class="escala" data-escala="0.75">75%</button>
         <button id="simCerrar">Cerrar ✕</button>
       </div>
@@ -353,82 +380,121 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
 (() => {
   /* ===========================================================================
      LOS BLOQUES
-     `n` = título provisional de la maqueta (NO contenido final)
-     `d` = qué es ese bloque
-     `s` = qué PUEDE ir ahí (sugerencias, no obligaciones)
-     `ancla` = sección equivalente en la web real, para el simulador
+     n = título provisional de maqueta · d = qué es
+     pide = LO QUE HAY QUE ENTREGAR (no es opcional) · ojo = advertencia del bloque
+     par = bloques que son «uno u otro» (se muestran como una sola pieza)
      =========================================================================== */
   const BLOQUES = [
     {id:'hero', n:'Portada', img:'hero', ancla:'inicio',
-     d:'Lo primero que ve alguien: tu nombre, una frase y dos botones.',
-     s:['Una foto tuya entrenando o un retrato en el gimnasio','La frase con la que te presentas (hoy dice «el entrenador al que le importan tus resultados»)','Los dos botones: WhatsApp y agendar']},
+     d:'Lo primero que ve alguien al entrar: tu nombre, una frase y dos botones.',
+     pide:['Tu <b>foto principal</b> en horizontal, con buena luz: entrenando o retrato en el gimnasio.',
+           'La <b>frase de una línea</b> con la que te presentas. Hoy dice «el entrenador al que le importan tus resultados» — es de prueba.',
+           'El <b>número de WhatsApp</b> al que quieres que escriban.']},
+
     {id:'beneficios', n:'Los tres beneficios', img:'beneficios', ancla:'servicios',
      d:'Las razones por las que alguien te elige, en bloques cortos.',
-     s:['Pueden ser 3, 4 o 6: tú decides cuántas','Hoy están 1 a 1, seguimiento real y resultados que se notan','Acá también vive la idea de «entrena desde tu nivel real» — es un título de prueba, se puede cambiar o sacar']},
+     pide:['Las <b>3 razones escritas por ti</b>, una línea cada una. Hoy están de ejemplo: 1 a 1, seguimiento real, resultados que se notan.',
+           'Pueden ser 3, 4 o 6: dime cuántas y cuáles.',
+           '«Entrena desde tu nivel real» es un <b>título de prueba</b>: cámbialo por el tuyo o dime que lo saque.']},
+
     {id:'empezar', n:'Cómo se empieza', img:'empezar', ancla:'primera-sesion',
-     d:'Qué pasa desde que alguien escribe hasta la primera sesión.',
-     s:['Qué pasa en la primera sesión y cuánto dura','Qué tiene que llevar','Cómo se paga y si hay evaluación previa']},
+     d:'Qué pasa desde que alguien te escribe hasta su primera sesión.',
+     pide:['Los <b>pasos reales</b>, del primero al último (hoy hay 2 de ejemplo).',
+           '<b>Cuánto dura</b> la primera sesión y qué tiene que llevar.',
+           '<b>Cómo se paga</b>: transferencia, Yape, efectivo, y si hay evaluación previa.']},
+
     {id:'transformaciones', n:'Antes y después', img:'transformaciones', ancla:'nosotros',
      d:'La galería de resultados reales, con un testimonio.',
-     s:['De 3 a 6 casos, con foto antes y después (con permiso de la persona)','El tiempo que tomó cada uno','Si no tienes fotos: puede ir con cifras (kilos, meses, fuerza ganada)']},
+     pide:['<b>Fotos antes y después</b> de 3 a 6 alumnos, con su permiso.',
+           'El <b>nombre o inicial</b> de cada uno y <b>cuánto tiempo</b> tomó.',
+           'Una <b>frase de cada alumno</b>, en sus palabras.',
+           'Si no tienes fotos: mándame las <b>cifras</b> (kilos, meses, fuerza) y se arma con números.']},
+
     {id:'prensa', n:'Con quién trabajo', img:'prensa', ancla:'gimnasio',
      d:'Una fila de logos que respalda tu nombre.',
-     s:['Logos de gimnasios y empresas con las que trabajaste: Shots Gym, Roma Coleti Clínica','Medios donde apareciste','Certificaciones y marcas que te auspician']},
+     ojo:'Los logos que ves en la maqueta (El Comercio, Perú 21, Somos, Vida Fitness, NIO Perú) son <b>de relleno, no son tuyos y salen</b>. Van los que de verdad te respaldan.',
+     pide:['Los <b>logos de los gimnasios y empresas</b> con los que trabajaste: <b>Shots Gym</b>, <b>Roma Coleti Clínica</b>, y los que falten.',
+           'Tus <b>certificaciones</b> (y de qué institución).',
+           'Si saliste en algún <b>medio real</b>, dime cuál y el link.']},
+
     {id:'clientes', n:'Mis clientes', img:'clientes', ancla:'nosotros',
-     d:'Un carrusel con fotos de tus alumnos.',
-     s:['Fotos de alumnos entrenando (con su permiso)','Capturas de mensajes que te mandaron','Puede ser video corto en vez de foto']},
-    {id:'resenas-claro', n:'Reseñas de Google · fondo claro', img:'resenas-claro', ancla:'resenas',
-     d:'Tus opiniones reales de Google, sobre blanco.',
-     s:['Van las reseñas reales, tal como están en Google','Es una de dos versiones: clara u oscura, se elige una y la otra se descarta']},
-    {id:'resenas-oscuro', n:'Reseñas de Google · fondo oscuro', img:'resenas-oscuro', ancla:'resenas',
-     d:'Las mismas opiniones, sobre negro.',
-     s:['Mismo contenido que la versión clara','Si te gusta esta, saca la otra con ✕']},
+     d:'Un carrusel con fotos de tus alumnos entrenando.',
+     pide:['De <b>6 a 8 fotos</b> de alumnos entrenando, con su permiso.',
+           'El <b>nombre</b> de cada uno (o su inicial).',
+           'Una o dos <b>frases suyas</b>, como las dijeron.']},
+
+    {id:'resenas', n:'Reseñas de Google', img:'resenas-oscuro', ancla:'resenas',
+     par:[{clave:'resenas-oscuro', img:'resenas-oscuro', etiqueta:'fondo oscuro'},
+          {clave:'resenas-claro',  img:'resenas-claro',  etiqueta:'fondo claro'}],
+     d:'Tus opiniones reales de Google. Es una sola sección: elige en qué fondo la quieres.',
+     pide:['<b>Nada que mandar</b>: se jalan solas de tu ficha de Google.',
+           'Solo dime si <b>las reseñas que salen son las que quieres</b> mostrar.',
+           'Con ◀ ▶ eliges fondo oscuro o claro.']},
+
     {id:'agenda-calendario', n:'Agenda con calendario', img:'agenda-calendario', ancla:'agenda',
-     d:'Elige día y hora, y confirma por WhatsApp.',
-     s:['Tus horarios reales y los días que no atiendes','Cuántas sesiones por bloque','Si prefieres que te escriban directo, este bloque se puede sacar']},
+     d:'El cliente elige día y hora, y confirma por WhatsApp.',
+     pide:['Tus <b>días y horas reales</b> de atención, y los días que no atiendes.',
+           '<b>Cuánto dura</b> cada sesión.',
+           'A qué <b>WhatsApp</b> llega la confirmación.',
+           'Si prefieres que te escriban directo y no quieres calendario, dilo y se saca.']},
+
     {id:'consejos', n:'Consejos de Carlos', img:'consejos', ancla:'principios',
      d:'Notas cortas tuyas sobre entrenamiento.',
-     s:['Los 3 consejos que repites siempre','Pueden ser videos cortos en vez de texto','Sirve para que Google y las IA te vean como el que sabe']},
+     pide:['<b>3 consejos tuyos</b>, de 2 o 3 líneas cada uno: los que repites siempre.',
+           'Si prefieres grabarlos en <b>video corto</b>, también sirve.',
+           'Esto es lo que hace que Google y las IA te reconozcan como el que sabe.']},
+
     {id:'faq-claro', n:'Preguntas frecuentes', img:'faq-claro', ancla:'preguntas',
-     d:'Las dudas de siempre, resueltas antes de que pregunten.',
-     s:['Las 5 preguntas que más te hacen por WhatsApp','Precio, duración, zona, si hay plan online','Mientras más claras, menos mensajes de ida y vuelta']},
+     d:'Las dudas de siempre, resueltas antes de que te escriban.',
+     pide:['Las <b>5 preguntas</b> que más te hacen por WhatsApp.',
+           'La <b>respuesta tuya</b> a cada una: precio, duración, zona, si hay plan online, si hace falta equipo.',
+           'Mientras más claras, menos mensajes de ida y vuelta.']},
+
     {id:'recursos', n:'Recursos gratis', img:'recursos', ancla:'principios',
      d:'Algo descargable a cambio de un correo.',
-     s:['Guía en PDF, plantilla de rutina, checklist','Te deja una lista de correos para después','Si no quieres regalar nada, este bloque se saca']},
+     pide:['El <b>archivo que vas a regalar</b>: guía en PDF, plantilla de rutina o checklist.',
+           'A <b>qué correo</b> quieres que lleguen los datos de quien lo descarga.',
+           'Si no quieres regalar nada, dilo y este bloque se saca.']},
+
     {id:'contacto', n:'Formulario de contacto', img:'contacto', ancla:'contacto',
-     d:'Nombre, objetivo y nivel, más tu dirección.',
-     s:['Qué datos quieres pedir (mientras menos, más gente lo llena)','A qué WhatsApp o correo quieres que llegue','Dirección y mapa, si atiendes en un sitio fijo']},
+     d:'Nombre, objetivo y nivel, más tu dirección y el mapa.',
+     pide:['<b>Qué datos</b> quieres pedir (mientras menos, más gente lo llena).',
+           'A qué <b>WhatsApp o correo</b> llegan los mensajes.',
+           'Tu <b>dirección exacta</b> y si quieres que aparezca el mapa.']},
+
     {id:'enzo-faq', n:'Entrena en Gimnasio Enzo', img:'enzo-faq', ancla:'gimnasio',
      d:'El gimnasio donde entrenas, con sus ventajas.',
-     s:['Fotos del gimnasio','Dirección, horarios y qué incluye','Si entrenas en varios sitios, se listan todos']},
-    {id:'pie-oscuro', n:'Pie · versión oscura', img:'pie-oscuro', ancla:'contacto',
-     d:'El cierre de la página: menú, contacto y tu firma.',
-     s:['Solo las redes que de verdad usas','Horario de atención y zona','Una de dos versiones: esta o la del degradado']},
-    {id:'pie-degradado', n:'Pie · con degradado', img:'pie-degradado', ancla:'contacto',
-     d:'El mismo cierre, con una franja de color arriba.',
-     s:['Mismo contenido que el pie oscuro','Si te gusta esta, saca la otra']},
+     pide:['<b>Fotos del gimnasio</b> (3 o 4, con buena luz).',
+           '<b>Dirección y horarios</b>, y si hay que avisar antes.',
+           'Qué <b>incluye</b> entrenar ahí y si tiene costo aparte.']},
+
+    {id:'pie', n:'Pie de página', img:'pie-degradado', ancla:'contacto',
+     par:[{clave:'pie-degradado', img:'pie-degradado', etiqueta:'con degradado'},
+          {clave:'pie-oscuro',    img:'pie-oscuro',    etiqueta:'oscuro'}],
+     d:'El cierre de la página: menú, contacto y tu firma. Hay dos versiones, va una.',
+     pide:['Las <b>redes que de verdad usas</b>, con su link. Las que no uses, no se ponen.',
+           'Tu <b>horario de atención</b> y la zona donde trabajas.',
+           'Con ◀ ▶ eliges la versión con degradado o la oscura.']},
   ];
 
-  /* color del borde inferior de cada lámina: si el panel de la derecha queda más alto que
-     la imagen, el sobrante se rellena con ESE color y se lee como aire de la propia
-     sección, no como un hueco entre dos bloques */
-  const RELLENO = {"agenda-calendario":"#eeecec","beneficios":"#ffffff","clientes":"#9e7c88",
-    "consejos":"#252323","contacto":"#faf7f5","empezar":"#ffffff","enzo-faq":"#ffffff",
-    "faq-claro":"#ffffff","hero":"#c20839","pie-degradado":"#302225","pie-oscuro":"#111013",
-    "prensa":"#ffffff","recursos":"#e0d6d7","resenas-claro":"#ffffff","resenas-oscuro":"#211a1a",
-    "transformaciones":"#ffffff"};
+  /* color de relleno (borde inferior real de cada lámina) y proporción exacta */
+  const LAMINAS = {
+    hero:{relleno:'#c20839',alto:780}, beneficios:{relleno:'#ffffff',alto:697},
+    empezar:{relleno:'#ffffff',alto:536}, transformaciones:{relleno:'#ffffff',alto:766},
+    prensa:{relleno:'#ffffff',alto:243}, clientes:{relleno:'#9d7b88',alto:590},
+    'resenas-claro':{relleno:'#ffffff',alto:713}, 'resenas-oscuro':{relleno:'#211a1a',alto:736},
+    'agenda-calendario':{relleno:'#eeecec',alto:548}, consejos:{relleno:'#252323',alto:497},
+    'faq-claro':{relleno:'#ffffff',alto:653}, recursos:{relleno:'#e0d6d7',alto:511},
+    contacto:{relleno:'#faf7f5',alto:696}, 'enzo-faq':{relleno:'#0a0a0c',alto:396},
+    'pie-oscuro':{relleno:'#111013',alto:216}, 'pie-degradado':{relleno:'#302225',alto:340}
+  };
+  /* un color por bloque, recorriendo el degradado de Futuro (#5d41f8 → #b85cac → #f93e45) */
+  const ACENTOS = ["#6044f8","#875ae2","#ab69d3","#d369c5","#d46899","#e55773","#f9434a","#fb5d4d",
+                   "#fd7b54","#ff9a5c","#d6b273","#a7da7e","#7ee0a8","#69b3d3","#6876dd","#6044f8"];
 
-  /* proporción exacta de cada lámina (ancho 1600) */
-  const PROPORCION = {hero:780, beneficios:697, empezar:536, transformaciones:766, prensa:243,
-    clientes:780, 'resenas-claro':713, 'resenas-oscuro':736, 'agenda-calendario':548, consejos:497,
-    'faq-claro':653, recursos:511, contacto:696, 'enzo-faq':771, 'pie-oscuro':216, 'pie-degradado':340};
-
-  const LLAVE = 'carlosedu-webkit-v2';
-  const WHATSAPP = '51925713315';
+  const LLAVE = 'carlosedu-webkit-v3';
   const SLUG = 'carlosedu';
   const WEB_REAL = '../carlosedu-v2/';
-  /* La página NO tiene llave de base de datos: solo el pase para llamar a la función
-     que guarda del lado del servidor. */
   const GUARDA = 'https://zkdvyubhkoyipklrxgnj.supabase.co/functions/v1/webkit-guardar';
   const PASE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InprZHZ5dWJoa295aXBrbHJ4Z25qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM5Nzk4NzUsImV4cCI6MjA4OTU1NTg3NX0.MP81GTqv-0QjPbyuwMVF1b1COJ42gGUlyPe1jxibbzY';
 
@@ -436,17 +502,17 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
   let estado = cargar();
   function cargar(){
     try{
-      const g = JSON.parse(localStorage.getItem(LLAVE) || localStorage.getItem('carlosedu-webkit-v1'));
+      const g = JSON.parse(localStorage.getItem(LLAVE));
       if (g && Array.isArray(g.dentro) && Array.isArray(g.fuera)){
         const vistos = new Set([...g.dentro, ...g.fuera]);
         BLOQUES.forEach(b => { if(!vistos.has(b.id)) g.dentro.push(b.id); });
         g.notas = g.notas || {}; g.campos = g.campos || {};
         g.despues = Array.isArray(g.despues) ? g.despues : [];
-        g.adjuntos = g.adjuntos || {};
+        g.adjuntos = g.adjuntos || {}; g.version = g.version || {};
         return g;
       }
     }catch(e){}
-    return { dentro: BLOQUES.map(b=>b.id), fuera: [], notas:{}, campos:{}, despues:[], adjuntos:{} };
+    return { dentro: BLOQUES.map(b=>b.id), fuera: [], notas:{}, campos:{}, despues:[], adjuntos:{}, version:{} };
   }
 
   const elEstado = document.getElementById('estadoGuardado');
@@ -460,58 +526,58 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
     try{ localStorage.setItem(LLAVE, JSON.stringify(estado)); }catch(e){}
     marcar('guardando…');
     clearTimeout(reloj);
-    reloj = setTimeout(enviarEstado, 900);          /* autoguardado con pausa: no manda en cada tecla */
+    reloj = setTimeout(()=>enviarEstado(), 900);
   }
   async function enviarEstado(extra){
     const cuerpo = {
       slug: SLUG,
       cliente: (estado.campos.quien || '').trim() || 'Carlos Edu',
       orden: estado.dentro, descartados: estado.fuera,
-      notas: estado.notas, despues: estado.despues, campos: estado.campos,
+      notas: estado.notas, despues: estado.despues,
+      campos: Object.assign({}, estado.campos, {versiones: estado.version}),
       ...(extra || {})
     };
-    try{
-      const r = await fetch(GUARDA, {method:'POST',
-        headers:{'content-type':'application/json','Authorization':'Bearer '+PASE},
-        body: JSON.stringify(cuerpo)});
-      if(!r.ok) throw new Error(r.status);
-      const h = new Date();
-      marcar('guardado ' + String(h.getHours()).padStart(2,'0') + ':' + String(h.getMinutes()).padStart(2,'0'));
-    }catch(e){
-      marcar('sin conexión · guardado en este equipo', true);
-    }
+    const r = await fetch(GUARDA, {method:'POST',
+      headers:{'content-type':'application/json','Authorization':'Bearer '+PASE},
+      body: JSON.stringify(cuerpo)});
+    if(!r.ok) throw new Error('http ' + r.status);
+    const h = new Date();
+    marcar('guardado ' + String(h.getHours()).padStart(2,'0') + ':' + String(h.getMinutes()).padStart(2,'0'));
+    return r.json().catch(()=>({}));
   }
+  function enviarSuave(){ enviarEstado().catch(()=> marcar('sin conexión · guardado en este equipo', true)); }
 
-  /* ---------- pintar ---------- */
+  /* ---------- helpers ---------- */
   const porId = id => BLOQUES.find(b=>b.id===id);
   const cDentro = document.getElementById('carrilDentro');
   const cFuera  = document.getElementById('carrilFuera');
   const vacioFuera = document.getElementById('vacioFuera');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  /* la versión elegida de un bloque con dos versiones */
+  function versionDe(b){
+    if(!b.par) return {img:b.img, etiqueta:null, i:0, total:1};
+    const clave = estado.version[b.id] || b.par[0].clave;
+    let i = b.par.findIndex(v=>v.clave===clave); if(i<0) i=0;
+    return {img:b.par[i].img, etiqueta:b.par[i].etiqueta, i, total:b.par.length, clave:b.par[i].clave};
+  }
 
   function bloqueHTML(id, i, zona){
     const b = porId(id); if(!b) return null;
     const dentro = zona === 'dentro';
     const esperando = estado.despues.includes(id);
-    const nota = (estado.notas[id]||'').trim();
-    const nAdj = (estado.adjuntos[id]||[]).length;
+    const v = versionDe(b);
+    const lam = LAMINAS[v.img] || {relleno:'#0a0566', alto:900};
+    const idxGlobal = BLOQUES.findIndex(x=>x.id===id);
     const el = document.createElement('article');
     el.className = 'bloque' + (dentro ? '' : ' fuera-de-juego');
     el.dataset.id = id;
-    el.draggable = dentro;
-    el.style.setProperty('--relleno', RELLENO[b.img] || '#0a0566');
-    el.style.setProperty('--ar', '1600/' + (PROPORCION[b.img] || 900));
+    el.style.setProperty('--relleno', lam.relleno);
+    el.style.setProperty('--ar', '1600/' + lam.alto);
+    el.style.setProperty('--acento', ACENTOS[idxGlobal % ACENTOS.length]);
     const total = estado.dentro.length;
-    const acciones = dentro
-      ? `<button class="agarre" title="Arrastrar" aria-label="Arrastrar">⠿</button>
-         <button class="subir" ${i===0?'disabled':''} title="Subir" aria-label="Subir">↑</button>
-         <button class="bajar" ${i===total-1?'disabled':''} title="Bajar" aria-label="Bajar">↓</button>
-         <button class="sacar" title="Sacar de mi web" aria-label="Sacar">✕</button>
-         <button class="texto abrir ${(nota||nAdj||esperando)?'con-nota':''}">${nota||nAdj ? '✓ anotado' : 'qué va acá / comentar'}</button>`
-      : `<button class="meter texto" title="Devolver a tu web">↑ devolver a mi web</button>`;
     el.innerHTML =
       `<figure class="lamina">
-         <img src="img/full/${b.img}.webp" alt="${esc(b.n)}" loading="lazy" decoding="async">
+         <img src="img/full/${v.img}.webp" alt="${esc(b.n)}" loading="lazy" decoding="async" draggable="false">
          <figcaption class="cinta">${dentro ? 'Bloque <b>'+String(i+1).padStart(2,'0')+'</b>' : 'Descartado'}</figcaption>
          <button class="lupa ver" title="Ver a pantalla completa" aria-label="Ver a pantalla completa">⛶</button>
        </figure>
@@ -521,28 +587,35 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
            <div>
              <h3>${esc(b.n)}<span class="provisional">nombre provisional</span></h3>
              <p class="que-es">${esc(b.d)}</p>
-             ${esperando ? '<p class="senal">✓ lo envías después</p>' : ''}
-             ${nAdj ? '<p class="senal">📎 '+nAdj+' archivo(s) adjunto(s)</p>' : ''}
            </div>
+           ${b.par ? `<div class="versiones">
+               <button class="ver-ant" title="Versión anterior" aria-label="Versión anterior">◀</button>
+               <span>${v.i+1} de ${v.total} · ${esc(v.etiqueta)}</span>
+               <button class="ver-sig" title="Otra versión" aria-label="Otra versión">▶</button>
+             </div>` : ''}
          </div>
-         <div class="acciones">${acciones}</div>
-         ${dentro ? `<div class="detalle" hidden>
-             <button class="cerrar" title="Cerrar">✕</button>
-             <h4>${esc(b.n)}</h4>
-             <div class="sugiere"><b>Qué puede ir acá</b><ul>${b.s.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>
-             <textarea data-nota="${id}" ${esperando?'disabled':''} placeholder="¿Qué cambiarías de este bloque? ¿Qué contenido tuyo va acá?">${esc(estado.notas[id]||'')}</textarea>
-             <div class="acciones">
-               <button class="texto adjuntar">📎 adjuntar fotos</button>
-               <button class="texto luego ${esperando?'activo':''}">${esperando?'✓ lo envío después':'lo envío después'}</button>
-             </div>
-             <div class="adjuntos" data-adj="${id}"></div>
-             <input type="file" accept="image/*,application/pdf" multiple hidden data-file="${id}">
-           </div>` : ''}
+         ${dentro ? `
+         <div class="pide">
+           <b>Lo que necesitamos de ti</b>
+           <ul>${b.pide.map(x=>'<li>'+x+'</li>').join('')}</ul>
+           ${b.ojo ? '<p class="ojo">⚠️ '+b.ojo+'</p>' : ''}
+         </div>
+         <textarea data-nota="${id}" ${esperando?'disabled':''} placeholder="Escribe acá el contenido de este bloque, o qué cambiarías">${esc(estado.notas[id]||'')}</textarea>
+         <div class="adjuntos" data-adj="${id}"></div>
+         <input type="file" accept="image/*,application/pdf" multiple hidden data-file="${id}">
+         <div class="acciones">
+           <button class="subir" ${i===0?'disabled':''} title="Subir">↑</button>
+           <button class="bajar" ${i===total-1?'disabled':''} title="Bajar">↓</button>
+           <button class="sacar" title="Sacar de mi web">✕</button>
+           <button class="texto adjuntar">📎 adjuntar fotos</button>
+           <button class="texto luego ${esperando?'activo':''}">${esperando?'✓ lo envío después':'lo envío después'}</button>
+         </div>` : `
+         <div class="acciones"><button class="meter texto">↑ devolver a mi web</button></div>`}
        </div>`;
     return el;
   }
 
-  function pintar(reabrir){
+  function pintar(){
     cDentro.innerHTML = ''; cFuera.innerHTML = '';
     estado.dentro.forEach((id,i)=>{ const f = bloqueHTML(id,i,'dentro'); if(f) cDentro.appendChild(f); });
     estado.fuera.forEach((id,i)=>{ const f = bloqueHTML(id,i,'fuera'); if(f) cFuera.appendChild(f); });
@@ -550,10 +623,6 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
     document.getElementById('nDentro').textContent = estado.dentro.length;
     document.getElementById('nFuera').textContent = estado.fuera.length;
     Object.keys(estado.adjuntos).forEach(pintarAdjuntos);
-    if(reabrir){
-      const d = document.querySelector(`.bloque[data-id="${reabrir}"] .detalle`);
-      if(d) d.hidden = false;
-    }
     guardar();
   }
   function pintarAdjuntos(id){
@@ -567,23 +636,22 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
   /* ---------- acciones ---------- */
   document.addEventListener('click', e=>{
     const art = e.target.closest('.bloque'); if(!art) return;
-    const id = art.dataset.id, i = estado.dentro.indexOf(id);
+    const id = art.dataset.id, i = estado.dentro.indexOf(id), b = porId(id);
     if (e.target.closest('.subir') && i > 0){ estado.dentro.splice(i,1); estado.dentro.splice(i-1,0,id); pintar(); }
     else if (e.target.closest('.bajar') && i >= 0 && i < estado.dentro.length-1){ estado.dentro.splice(i,1); estado.dentro.splice(i+1,0,id); pintar(); }
     else if (e.target.closest('.sacar') && i >= 0){ estado.dentro.splice(i,1); estado.fuera.push(id); pintar(); }
     else if (e.target.closest('.meter')){ const j = estado.fuera.indexOf(id); if(j>=0){ estado.fuera.splice(j,1); estado.dentro.push(id); pintar(); } }
     else if (e.target.closest('.ver')){ abrirVisor(id); }
-    else if (e.target.closest('.abrir')){
-      document.querySelectorAll('.detalle').forEach(d=>{ if(d!==art.querySelector('.detalle')) d.hidden = true; });
-      const d = art.querySelector('.detalle'); d.hidden = !d.hidden;
-      if(!d.hidden) d.querySelector('textarea').focus();
-    }
-    else if (e.target.closest('.cerrar')){ art.querySelector('.detalle').hidden = true; }
     else if (e.target.closest('.adjuntar')){ art.querySelector(`[data-file="${id}"]`).click(); }
+    else if (e.target.closest('.ver-ant') || e.target.closest('.ver-sig')){
+      const v = versionDe(b), paso = e.target.closest('.ver-sig') ? 1 : -1;
+      estado.version[id] = b.par[(v.i + paso + v.total) % v.total].clave;
+      pintar();
+    }
     else if (e.target.closest('.luego')){
       const j = estado.despues.indexOf(id);
       if(j>=0) estado.despues.splice(j,1); else estado.despues.push(id);
-      pintar(id);
+      pintar();
     }
   });
 
@@ -593,7 +661,7 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
     else if (['quien','colores','general'].includes(t.id)){ estado.campos[t.id] = t.value; guardar(); }
   });
 
-  /* ---------- fotos: se encogen en el navegador y suben por la función ---------- */
+  /* ---------- fotos ---------- */
   document.addEventListener('change', async e=>{
     const inp = e.target; if(!inp.dataset || !inp.dataset.file) return;
     const id = inp.dataset.file;
@@ -616,7 +684,7 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
 
   function aBase64(archivo){
     return new Promise((ok, mal)=>{
-      if (!/^image\//.test(archivo.type)){                /* pdf u otro: va tal cual */
+      if (!/^image\//.test(archivo.type)){
         const fr = new FileReader();
         fr.onload = () => ok({datos: String(fr.result).split(',')[1], tipo: archivo.type});
         fr.onerror = mal; fr.readAsDataURL(archivo); return;
@@ -634,35 +702,85 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
     });
   }
 
-  /* ---------- arrastrar (computadora) ---------- */
-  let arrastrado = null;
-  cDentro.addEventListener('dragstart', e=>{
-    const f = e.target.closest('.bloque'); if(!f || !f.draggable){ e.preventDefault(); return; }
-    arrastrado = f; f.classList.add('arrastrando');
-    e.dataTransfer.effectAllowed = 'move';
-    try{ e.dataTransfer.setData('text/plain', f.dataset.id); }catch(err){}
+  /* ---------- arrastrar: el BLOQUE ENTERO, desde donde sea ----------
+     Hecho con pointer events, no con el drag-and-drop del navegador: así se arrastra
+     desde cualquier punto del bloque (imagen, título, texto) y además funciona con el
+     dedo en el celular, donde el arrastre nativo no existe. En táctil pide mantener
+     apretado un momento, para no pelearse con el scroll. */
+  let arr = null;
+  function bloqueEn(x, y){
+    const el = document.elementFromPoint(x, y);
+    const b = el && el.closest ? el.closest('#carrilDentro .bloque') : null;
+    return b;
+  }
+  function limpiarDestinos(){ document.querySelectorAll('.destino').forEach(x=>x.classList.remove('destino')); }
+
+  cDentro.addEventListener('pointerdown', e=>{
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.target.closest('textarea, input, button, a, .versiones')) return;
+    const f = e.target.closest('.bloque'); if(!f) return;
+    arr = { el:f, id:f.dataset.id, x0:e.clientX, y0:e.clientY, activo:false,
+            tactil: e.pointerType === 'touch', idPuntero: e.pointerId };
+    if (arr.tactil){
+      arr.reloj = setTimeout(()=>{ if(arr) arr.listo = true; }, 250);  /* mantener apretado */
+    } else arr.listo = true;
   });
-  cDentro.addEventListener('dragend', ()=>{
-    if(arrastrado) arrastrado.classList.remove('arrastrando');
-    document.querySelectorAll('.destino').forEach(x=>x.classList.remove('destino'));
-    arrastrado = null;
-  });
-  cDentro.addEventListener('dragover', e=>{
+
+  cDentro.addEventListener('pointermove', e=>{
+    if(!arr || !arr.listo) return;
+    const dx = Math.abs(e.clientX-arr.x0), dy = Math.abs(e.clientY-arr.y0);
+    if(!arr.activo){
+      if (dx + dy < 8) return;                       /* todavía es un clic, no un arrastre */
+      arr.activo = true;
+      arr.el.classList.add('arrastrando');
+      try{ arr.el.setPointerCapture(arr.idPuntero); }catch(err){}
+      document.body.style.userSelect = 'none';
+    }
     e.preventDefault();
-    const sobre = e.target.closest('.bloque');
-    document.querySelectorAll('.destino').forEach(x=>x.classList.remove('destino'));
-    if (sobre && sobre !== arrastrado) sobre.classList.add('destino');
-  });
-  cDentro.addEventListener('drop', e=>{
-    e.preventDefault();
-    const sobre = e.target.closest('.bloque');
-    if(!arrastrado || !sobre || sobre === arrastrado) return;
-    const idA = arrastrado.dataset.id, idB = sobre.dataset.id;
-    const a = estado.dentro.indexOf(idA);
-    estado.dentro.splice(a,1);
-    estado.dentro.splice(estado.dentro.indexOf(idB), 0, idA);
-    pintar();
-  });
+    arr.el.style.pointerEvents = 'none';
+    const sobre = bloqueEn(e.clientX, e.clientY);
+    arr.el.style.pointerEvents = '';
+    limpiarDestinos();
+    if (sobre && sobre !== arr.el){ sobre.classList.add('destino'); arr.destino = sobre.dataset.id; }
+    else arr.destino = null;
+    /* si se arrastra cerca del borde, la página acompaña */
+    const margen = 90;
+    if (e.clientY < margen) window.scrollBy(0, -18);
+    else if (e.clientY > window.innerHeight - margen) window.scrollBy(0, 18);
+  }, {passive:false});
+
+  function soltar(){
+    if(!arr) return;
+    clearTimeout(arr.reloj);
+    const movido = arr.activo, idA = arr.id, idB = arr.destino;
+    arr.el.classList.remove('arrastrando');
+    document.body.style.userSelect = '';
+    limpiarDestinos();
+    arr = null;
+    if (movido && idB && idA !== idB){
+      const a = estado.dentro.indexOf(idA);
+      if (a >= 0){
+        estado.dentro.splice(a,1);
+        estado.dentro.splice(estado.dentro.indexOf(idB), 0, idA);
+        pintar();
+      }
+    }
+  }
+  cDentro.addEventListener('pointerup', soltar);
+  cDentro.addEventListener('pointercancel', soltar);
+  window.addEventListener('blur', soltar);
+
+  /* ---------- zoom de las láminas ---------- */
+  const zoom = document.getElementById('zoom'), zoomVal = document.getElementById('zoomVal');
+  function aplicarZoom(v){
+    document.documentElement.style.setProperty('--lam', v + '%');
+    zoomVal.textContent = v + '%';
+    try{ localStorage.setItem('webkit-zoom', v); }catch(e){}
+  }
+  zoom.addEventListener('input', ()=> aplicarZoom(zoom.value));
+  const zGuardado = (()=>{ try{ return localStorage.getItem('webkit-zoom'); }catch(e){ return null; } })();
+  if(zGuardado){ zoom.value = zGuardado; }
+  aplicarZoom(zoom.value);
 
   /* ---------- visor de un bloque ---------- */
   const dlg = document.getElementById('visorBloque');
@@ -671,21 +789,17 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
   const vMet = document.getElementById('visorMeta');
   let visorIdx = 0;
   function abrirVisor(id){
-    visorIdx = Math.max(0, estado.dentro.indexOf(id));
-    if (estado.dentro.indexOf(id) < 0){ pintarVisorSuelto(id); }
-    else pintarVisor();
+    const i = estado.dentro.indexOf(id);
+    if(i < 0){ const b = porId(id); vImg.src = 'img/full/'+versionDe(b).img+'.webp'; vTit.textContent = b.n; vMet.textContent = 'descartado'; }
+    else { visorIdx = i; pintarVisor(); }
     if(!dlg.open) dlg.showModal();
   }
   function pintarVisor(){
     const id = estado.dentro[visorIdx]; const b = porId(id); if(!b) return;
-    vImg.src = 'img/full/' + b.img + '.webp'; vImg.alt = b.n;
+    vImg.src = 'img/full/' + versionDe(b).img + '.webp'; vImg.alt = b.n;
     vTit.textContent = b.n;
     vMet.textContent = 'bloque ' + String(visorIdx+1).padStart(2,'0') + ' de ' + estado.dentro.length;
     document.querySelector('.visor-cuerpo').scrollTop = 0;
-  }
-  function pintarVisorSuelto(id){
-    const b = porId(id);
-    vImg.src = 'img/full/' + b.img + '.webp'; vTit.textContent = b.n; vMet.textContent = 'descartado';
   }
   document.getElementById('visorPrev').onclick = ()=>{ if(visorIdx>0){ visorIdx--; pintarVisor(); } };
   document.getElementById('visorNext').onclick = ()=>{ if(visorIdx<estado.dentro.length-1){ visorIdx++; pintarVisor(); } };
@@ -695,12 +809,12 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
     if(e.key==='ArrowRight') document.getElementById('visorNext').click();
   });
 
-  /* ---------- simulador de la web real ---------- */
+  /* ---------- simulador ---------- */
   const sim = document.getElementById('visorSim');
   const marco = document.getElementById('marcoSim');
   const ifr = document.getElementById('simIframe');
   const ANCHO_REAL = 1440;
-  let escala = .68;
+  let escala = .6;
   function dimensionar(){
     const alto = Math.round(window.innerHeight / escala) - 40;
     ifr.style.width = ANCHO_REAL + 'px';
@@ -713,8 +827,7 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
   document.getElementById('btnSimulador').onclick = ()=>{
     if(!ifr.src) ifr.src = WEB_REAL;
     if(!sim.open) sim.showModal();
-    dimensionar();
-    pintarEscenas();
+    dimensionar(); pintarEscenas();
   };
   document.getElementById('simCerrar').onclick = ()=> sim.close();
   sim.querySelectorAll('.escala').forEach(btn=>{
@@ -729,26 +842,19 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
     const caja = document.getElementById('simEscenas');
     caja.innerHTML = estado.dentro.map((id,i)=>{
       const b = porId(id);
-      return `<button data-ancla="${b.ancla}" data-i="${i}">${String(i+1).padStart(2,'0')} · ${esc(b.n)}</button>`;
+      return `<button data-ancla="${b.ancla}">${String(i+1).padStart(2,'0')} · ${esc(b.n)}</button>`;
     }).join('');
     caja.querySelectorAll('button').forEach(btn=>{
       btn.onclick = ()=>{
         caja.querySelectorAll('button').forEach(b=>b.classList.remove('activo'));
         btn.classList.add('activo');
-        irAEscena(btn.dataset.ancla);
+        try{
+          const d = ifr.contentDocument.getElementById(btn.dataset.ancla);
+          if(d) d.scrollIntoView({behavior:'smooth', block:'start'});
+        }catch(e){}
       };
     });
   }
-  function irAEscena(ancla){
-    try{
-      const doc = ifr.contentDocument;
-      const destino = doc.getElementById(ancla);
-      if(destino) destino.scrollIntoView({behavior:'smooth', block:'start'});
-    }catch(e){}
-  }
-  /* la web real abre con un velo de «muestra privada»: dentro del simulador se saca solo.
-     Se quita el nodo directamente (no por clic) porque el clic depende de que el script
-     de la otra página ya haya registrado su manejador. */
   function sacarVelo(){
     try{
       const doc = ifr.contentDocument; if(!doc) return;
@@ -756,37 +862,68 @@ dialog::backdrop{background:rgba(1,0,40,.93);backdrop-filter:blur(6px)}
       doc.documentElement.classList.remove('fp-bloqueado');
     }catch(e){}
   }
-  ifr.addEventListener('load', ()=>{
-    sacarVelo(); setTimeout(sacarVelo, 400); setTimeout(sacarVelo, 1200);
-    dimensionar();
-  });
+  ifr.addEventListener('load', ()=>{ sacarVelo(); setTimeout(sacarVelo,400); setTimeout(sacarVelo,1200); dimensionar(); });
   window.addEventListener('resize', ()=>{ if(sim.open) dimensionar(); });
 
-  /* ---------- aviso final por WhatsApp (ya no es el canal, es solo el aviso) ---------- */
-  document.getElementById('btnEnviar').addEventListener('click', ()=>{
-    const nombre = (document.getElementById('quien').value||'').trim();
+  /* ---------- guardar de verdad + aviso ---------- */
+  function resumen(){
     const L = ['*Mi versión de la web* — Carlos Edu WebKit'];
+    const nombre = (estado.campos.quien||'').trim();
     if(nombre) L.push('De: ' + nombre);
     L.push('', '*ESTE ES EL ORDEN:*');
     estado.dentro.forEach((id,i)=>{
       const b = porId(id); if(!b) return;
+      const v = versionDe(b);
       const marca = estado.despues.includes(id) ? ' (lo envío después)' : '';
-      L.push(String(i+1).padStart(2,'0') + '. ' + b.n + marca);
+      L.push(String(i+1).padStart(2,'0') + '. ' + b.n + (v.etiqueta ? ' ['+v.etiqueta+']' : '') + marca);
       const nota = (estado.notas[id]||'').trim();
       if(nota) L.push('      ' + nota);
       const adj = (estado.adjuntos[id]||[]).length;
-      if(adj) L.push('      ' + adj + ' foto(s) adjunta(s)');
+      if(adj) L.push('      ' + adj + ' archivo(s) adjunto(s)');
     });
     if(estado.fuera.length){
       L.push('', '*FUERA:*');
       estado.fuera.forEach(id=>{ const b = porId(id); if(b) L.push('— ' + b.n); });
     }
-    const col = (document.getElementById('colores').value||'').trim();
-    const gen = (document.getElementById('general').value||'').trim();
+    const col = (estado.campos.colores||'').trim(), gen = (estado.campos.general||'').trim();
     if(col) L.push('', '*Colores y tipografía:* ' + col);
     if(gen) L.push('', '*Además:* ' + gen);
-    enviarEstado({enviado:true});
-    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(L.join('\n')), '_blank');
+    return L.join('\n');
+  }
+
+  const recibo = document.getElementById('recibo');
+  document.getElementById('btnGuardar').addEventListener('click', async (ev)=>{
+    const btn = ev.currentTarget;
+    btn.textContent = 'Guardando…';
+    try{
+      const res = await enviarEstado({enviado:true, avisar:true, resumen:resumen()});
+      const aviso = res && res.correo && res.correo.ok;
+      btn.textContent = aviso ? 'Guardado y avisado ✓' : 'Guardado ✓';
+      btn.classList.add('ok');
+      const h = new Date();
+      recibo.hidden = false;
+      recibo.innerHTML = '<b>Listo.</b> Tus respuestas quedaron guardadas el ' +
+        h.toLocaleDateString('es-PE') + ' a las ' + h.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'}) +
+        (aviso ? ', y a Futuro ya le llegó el aviso.' : '. El aviso automático no salió, pero tus respuestas están a salvo y Futuro las ve igual.') +
+        ' Puedes seguir editando: todo lo que cambies se guarda igual.';
+    }catch(err){
+      btn.textContent = 'Guardar mis respuestas y avisar ✓';
+      recibo.hidden = false;
+      recibo.style.background = 'rgba(249,62,69,.14)';
+      recibo.innerHTML = '<b>No se pudo avisar.</b> Tus respuestas sí quedaron en este equipo. Revisa tu conexión y vuelve a apretar, o usa el botón de WhatsApp.';
+    }
+  });
+  document.getElementById('btnCopiar').addEventListener('click', async (ev)=>{
+    const btn = ev.currentTarget;
+    try{ await navigator.clipboard.writeText(resumen()); btn.textContent = 'Copiado ✓'; }
+    catch(e){
+      const t = document.createElement('textarea');
+      t.value = resumen(); document.body.appendChild(t); t.select();
+      try{ document.execCommand('copy'); btn.textContent = 'Copiado ✓'; }catch(e2){ btn.textContent = 'No se pudo copiar'; }
+      t.remove();
+    }
+    setTimeout(()=>{ btn.textContent = 'Copiar mi resumen ⧉'; }, 2500);
+    enviarSuave();
   });
 
   ['quien','colores','general'].forEach(k=>{
